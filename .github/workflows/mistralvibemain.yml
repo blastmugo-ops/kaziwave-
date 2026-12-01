@@ -1,1 +1,52 @@
+name: CI
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+      - name: Syntax-check JavaScript
+        run: |
+          for f in js/*.js; do
+            node --check "$f"
+          done
+      - name: Validate job data
+        run: |
+          node -e "
+            const fs = require('fs');
+            const src = fs.readFileSync('js/jobs.js', 'utf8') + '\nglobalThis.J = JOBS;';
+            eval(src);
+            if (!Array.isArray(J) || J.length === 0) throw new Error('No jobs defined');
+            for (const j of J) {
+              for (const k of ['id', 'title', 'company', 'county', 'category', 'email', 'description']) {
+                if (!j[k]) throw new Error('Job ' + j.id + ' missing field: ' + k);
+              }
+              if (!['Casual', 'Corporate', 'Government', 'NGO', 'Internship'].includes(j.category)) {
+                throw new Error('Job ' + j.id + ' has unknown category: ' + j.category);
+              }
+            }
+            const ids = new Set(J.map(j => j.id));
+            if (ids.size !== J.length) throw new Error('Duplicate job ids');
+            console.log('OK: ' + J.length + ' job listings validated');
+          "
+      - name: Check index.html references
+        run: |
+          node -e "
+            const fs = require('fs');
+            const html = fs.readFileSync('index.html', 'utf8');
+            const refs = [...html.matchAll(/(?:src|href)=\"([^\"#][^\"]*)\"/g)].map(m => m[1])
+              .filter(u => !u.startsWith('http') && !u.startsWith('mailto') && !u.startsWith('data:'));
+            for (const r of refs) {
+              if (!fs.existsSync(r)) throw new Error('Missing local file: ' + r);
+            }
+            console.log('OK: all local references resolve');
+          "
