@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KaziWave — Jobs in Kenya | Casual, Corporate, Government & NGO Jobs</title>
+<meta name="description" content="KaziWave lists real jobs across all 47 Kenyan counties — casual, corporate, government and NGO jobs. Apply directly by email. Never pay to get a job." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a7d4f'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#" data-view="home">
+      <span class="brand-mark">K</span>
+      <span class="brand-text">Kazi<span>Wave</span></span>
+    </a>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+      <span class="icon-sun">☀️</span><span class="icon-moon">🌙</span>
+    </button>
+  </div>
+
+  <nav class="main-nav container">
+    <button class="nav-link active" data-view="home">🏠 Jobs</button>
+    <button class="nav-link" data-view="saved">💾 Saved <span id="savedCount" class="badge" hidden>0</span></button>
+    <button class="nav-link" data-view="profile">📄 My CV</button>
+    <button class="nav-link" data-view="employers">📢 Employers</button>
+  </nav>
+</header>
+
+<div class="warning-banner" role="alert">
+  ⚠️ <strong>NEVER PAY to get a job.</strong> KaziWave does not charge job seekers. Anyone asking for money for
+  recruitment, "slot booking", training or processing fees is a <strong>scammer</strong>. Report them:
+  <a href="https://wa.me/254799891192" target="_blank" rel="noopener">WhatsApp us</a>.
+</div>
+
+<main>
+
+<!-- ============ HOME / JOBS VIEW ============ -->
+<section id="view-home" class="view">
+  <div class="container">
+    <div class="hero">
+      <h1>Find your next job in <span class="accent">Kenya</span></h1>
+      <p class="hero-sub">Casual work, corporate roles, government & NGO vacancies — updated daily from newspapers, boards and employer sites.</p>
+    </div>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="🔍 Job title or company…" aria-label="Search job title or company" />
+        <select id="countyFilter" aria-label="Filter by county">
+          <option value="">All 47 Counties</option>
+        </select>
+      </div>
+      <div class="chip-row" id="categoryChips">
+        <button class="chip active" data-cat="">All</button>
+        <button class="chip" data-cat="Casual">Casual</button>
+        <button class="chip" data-cat="Corporate">Corporate</button>
+        <button class="chip" data-cat="Government">Government</button>
+        <button class="chip" data-cat="NGO">NGO</button>
+        <button class="chip" data-cat="Internship">Internship / Graduate</button>
+      </div>
+      <div class="results-meta"><span id="resultCount">0</span> jobs found</div>
+    </div>
+
+    <div id="featuredStrip" class="featured-strip" hidden>
+      <h2 class="section-title">⭐ Featured Listings</h2>
+      <div id="featuredCards" class="job-grid"></div>
+    </div>
+
+    <div id="jobGrid" class="job-grid" aria-live="polite"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      <p class="empty-emoji">🗂️</p>
+      <p>No jobs match your search yet.</p>
+      <p class="muted">Try a different title, county or category.</p>
+    </div>
+
+    <section class="affiliate-section">
+      <h2 class="section-title">📈 Boost your chances</h2>
+      <p class="muted">Handy resources (affiliate links — they support KaziWave at no extra cost to you).</p>
+      <div id="affiliateCards" class="affiliate-grid"></div>
+    </section>
+
+    <section class="social-section">
+      <h2 class="section-title">📲 Never miss a job</h2>
+      <div class="social-cards">
+        <a class="social-card whatsapp" href="https://wa.me/254799891192" target="_blank" rel="noopener">
+          <span class="social-icon">🟢</span>
+          <strong>WhatsApp Channel</strong>
+          <span class="muted">Daily job alerts on WhatsApp</span>
+        </a>
+        <a class="social-card facebook" href="https://www.facebook.com/kaziwave" target="_blank" rel="noopener">
+          <span class="social-icon">🔵</span>
+          <strong>Facebook Page & Group</strong>
+          <span class="muted">Join the KaziWave community</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ SAVED JOBS VIEW ============ -->
+<section id="view-saved" class="view" hidden>
+  <div class="container">
+    <h1>💾 Saved jobs</h1>
+    <p class="muted">Saved on this device. Tap a job to view details and apply.</p>
+    <div id="savedGrid" class="job-grid"></div>
+    <div id="savedEmpty" class="empty-state" hidden>
+      <p class="empty-emoji">💛</p>
+      <p>No saved jobs yet.</p>
+      <p class="muted">Tap the ♡ on any job to save it for later.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE / UPLOADS VIEW ============ -->
+<section id="view-profile" class="view" hidden>
+  <div class="container narrow">
+    <h1>📄 My CV & Passport Photo</h1>
+    <p class="muted">
+      Upload your documents once — they stay <strong>on this device only</strong> (nothing is sent to any server).
+      When you apply by email, keep them handy to attach in your email app.
+    </p>
+
+    <div class="upload-card">
+      <h2>🪪 Passport Photo</h2>
+      <div class="upload-row">
+        <img id="photoPreview" class="photo-preview" alt="Passport photo preview" hidden />
+        <div class="upload-controls">
+          <label class="btn secondary file-label">
+            <input type="file" id="photoInput" accept="image/*" hidden />Choose photo
+          </label>
+          <button id="removePhoto" class="btn ghost" hidden>Remove</button>
+        </div>
+      </div>
+      <p class="hint">JPG/PNG, max 2 MB. Clear background, no cap or sunglasses.</p>
+    </div>
+
+    <div class="upload-card">
+      <h2>📑 Resume / CV</h2>
+      <div class="upload-row">
+        <div id="resumeInfo" class="resume-info" hidden></div>
+        <div class="upload-controls">
+          <label class="btn secondary file-label">
+            <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden />Choose file
+          </label>
+          <button id="removeResume" class="btn ghost" hidden>Remove</button>
+        </div>
+      </div>
+      <p class="hint">PDF recommended, max 4 MB. Keep it 1–2 pages.</p>
+    </div>
+
+    <div class="upload-card">
+      <h2>✍️ Quick profile (used in your email applications)</h2>
+      <input id="fullName" type="text" placeholder="Full name" />
+      <input id="phone" type="tel" placeholder="Phone number e.g. 07XX XXX XXX" />
+      <input id="city" type="text" placeholder="Town / County" />
+      <p class="hint">These are added automatically to the subject and body of your application emails.</p>
+    </div>
+
+    <button id="clearAll" class="btn danger">Delete all my data from this device</button>
+  </div>
+</section>
+
+<!-- ============ EMPLOYERS VIEW ============ -->
+<section id="view-employers" class="view" hidden>
+  <div class="container narrow">
+    <h1>📢 Hire on KaziWave</h1>
+    <p class="muted">Reach thousands of job seekers across all 47 counties.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Standard Listing</h3>
+        <p class="price">KSh 1,000</p>
+        <ul>
+          <li>30 days online</li>
+          <li>County + category listing</li>
+          <li>Email applications</li>
+        </ul>
+        <a class="btn secondary" href="mailto:employers@kaziwave.co.ke?subject=Standard%20Listing%20Request">Post a job</a>
+      </div>
+      <div class="price-card featured-price">
+        <span class="ribbon">MOST POPULAR</span>
+        <h3>⭐ Featured Listing</h3>
+        <p class="price">KSh 3,500</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Top of page + ⭐ badge</li>
+          <li>Highlighted in WhatsApp Channel</li>
+          <li>Social media shout-out</li>
+        </ul>
+        <a class="btn primary" href="mailto:employers@kaziwave.co.ke?subject=Featured%20Listing%20Request">Get featured</a>
+      </div>
+      <div class="price-card">
+        <h3>Bulk / Agency</h3>
+        <p class="price">Custom</p>
+        <ul>
+          <li>Multiple listings</li>
+          <li>Recruitment drives</li>
+          <li>Homepage banner</li>
+        </ul>
+        <a class="btn secondary" href="https://wa.me/254799891192" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="trust-note">
+      ✅ We verify employers where possible. KaziWave never asks job seekers for money — and we remove any employer who does.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ JOB DETAIL MODAL ============ -->
+<div id="jobModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<a class="whatsapp-float" href="https://wa.me/254799891192" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
+    <p class="muted">Jobs are sourced from newspapers (Daily Nation, The Standard), company career pages, government portals and NGO boards. Always apply via the official email listed.</p>
+    <p class="muted">⚠️ KaziWave will NEVER ask job seekers for money. Report fraud: <a href="https://wa.me/254799891192" target="_blank" rel="noopener">+254 799 891 192</a></p>
+  </div>
+</footer>
+
+<script src="js/counties.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
