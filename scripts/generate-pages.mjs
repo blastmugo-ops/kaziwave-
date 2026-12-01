@@ -109,6 +109,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <meta property="og:type" content="website" />
   <link rel="icon" href="${prefix}assets/icon-192.png" />
   <link rel="stylesheet" href="${prefix}css/styles.css" />
+  <meta name="google-site-verification" content="Z6ZKiK97tPHVA-_iEz5wlJaJYpu-hNOgfo4UPhfdVUk" />
   ${ld ? `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }, null, 2)}\n</script>` : ""}
 </head>
 <body>
