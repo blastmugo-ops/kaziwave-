@@ -1,4 +1,4 @@
-const CACHE = "kaziwave-v5";
+const CACHE = "kaziwave-v6";
 const ASSETS = [
   "./",
   "index.html",
@@ -28,18 +28,19 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+/* Pages and assets: network-first (fall back to cache offline) so updates land
+   immediately; only when the network fails do we serve the cached copy. */
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const fetched = fetch(e.request).then((res) => {
+    fetch(e.request)
+      .then((res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy));
         }
         return res;
-      }).catch(() => cached);
-      return cached || fetched;
-    })
+      })
+      .catch(() => caches.match(e.request).then((cached) => cached || caches.match("./")))
   );
 });
