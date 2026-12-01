@@ -272,6 +272,15 @@ html[data-theme="dark"] .closed-tag { filter: none; }
   font-family: inherit;
 }
 .employer-form-card textarea { resize: vertical; }
+.btn.mpesa { background: #3fae49; color: #fff; border-color: #3fae49; font-weight: 600; }
+.btn.mpesa:disabled { opacity: .6; }
+.pay-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .75rem; }
+.pay-status {
+  margin-top: .6rem; padding: .7rem .9rem; border-radius: 10px; font-size: .92rem;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+.pay-status.success { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.pay-status.error { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 .form-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .form-actions .btn { flex: 1; min-width: 160px; }
 .legal-page { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }

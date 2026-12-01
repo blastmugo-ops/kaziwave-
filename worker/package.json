@@ -1,0 +1,5 @@
+{
+  "name": "kaziwave-pay-worker",
+  "private": true,
+  "type": "module"
+}

@@ -66,3 +66,33 @@ posting, record the `source`, and **never** list an employer that charges candid
   privacy, but swap for a real backend when you have hosting.
 - For live auto-sourced jobs, add a small backend/worker that scrapes the sources above and
   regenerates `js/jobs.js`, plus email-based applications and push/WhatsApp notifications.
+
+## M-Pesa payments (Daraja STK Push)
+
+Employer listing payments run through Safaricom Daraja STK Push. The backend is a
+Cloudflare Worker in `worker/` — credentials never touch the static site.
+
+Architecture:
+- Site (GitHub Pages) → `POST https://<worker>/api/stkpush` → Daraja STK Push → employer's phone gets an M-Pesa prompt
+- Daraja → `POST https://<worker>/api/callback` (payment result)
+- Optional KV store enables `GET /api/status` polling so the page shows "Payment received"
+
+Deploy steps:
+1. Install Wrangler: `npm install -g wrangler`, then `wrangler login`.
+2. From `worker/`: `wrangler deploy` (uses `wrangler.toml`).
+3. Add secrets (get sandbox values from https://developer.safaricom.co.ke):
+   - `wrangler secret put DARAJA_CONSUMER_KEY`
+   - `wrangler secret put DARAJA_CONSUMER_SECRET`
+   - `wrangler secret put DARAJA_SHORTCODE` (sandbox: `174379`)
+   - `wrangler secret put DARAJA_PASSKEY` (sandbox test passkey is published in the Daraja "Test Credentials" docs page)
+   - `wrangler secret put CALLBACK_URL` (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev/api/callback`)
+   - `wrangler secret put DARAJA_ENV` (`sandbox` now; `production` when going live)
+   - `wrangler secret put ALLOWED_ORIGIN` (`https://blastmugo-ops.github.io`)
+4. (Recommended) Create a KV namespace for payment status polling — see `worker/wrangler.toml`.
+5. Set the callback URL in your Daraja app dashboard to the same `/api/callback` URL.
+6. In `js/app.js`, set `MPESA_API_BASE` to your worker URL (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev`) and redeploy the site.
+
+Going live: create a production app on Daraja, replace the secrets with production
+values, set `DARAJA_ENV=production`, and use your real Paybill/Till shortcode + passkey.
+No secrets are ever committed to this repository.
+
