@@ -1,5 +1,8 @@
 /* ================= KaziWave app ================= */
 
+const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C";
+const WHATSAPP_CHAT_URL = "https://wa.me/254799891192";
+
 const STORAGE_KEYS = {
   saved: "kaziwave_saved_jobs",
   theme: "kaziwave_theme",
@@ -101,7 +104,7 @@ function filteredJobs() {
       j.title.toLowerCase().includes(q) ||
       j.company.toLowerCase().includes(q) ||
       (j.description || "").toLowerCase().includes(q);
-    const matchCounty = !county || j.county === county || (j.county || "").includes(county);
+    const matchCounty = !county || j.county === county || (j.county || "").includes(county) || j.county === "Nationwide";
     const matchCat = !activeCategory || j.category === activeCategory;
     return matchQ && matchCounty && matchCat;
   }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(b.posted) - new Date(a.posted));
@@ -196,9 +199,10 @@ function openJobModal(id) {
     <p class="posted">${escapeHTML(daysAgo(job.posted))} · Source: ${escapeHTML(job.source || "KaziWave")}</p>
     <div class="modal-desc">${escapeHTML(job.description)}</div>
     <div class="modal-actions">
-      <a class="btn primary" href="${applyMailto(job)}">✉️ Apply by Email</a>
+      ${job.url ? `<a class="btn primary" href="${escapeHTML(job.url)}" target="_blank" rel="noopener">🌐 Apply on Website</a>` : ""}
+      ${job.email ? `<a class="btn ${job.url ? "secondary" : "primary"}" href="${applyMailto(job)}">✉️ Apply by Email</a>` : ""}
       <button class="btn secondary" data-save="${job.id}" id="modalSaveBtn">${saved ? "❤️ Saved" : "🤍 Save Job"}</button>
-      <a class="btn ghost" href="https://wa.me/254799891192?text=${encodeURIComponent(`Hi KaziWave, I have a question about the job: ${job.title} (${job.company})`)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+      <a class="btn ghost" href="${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(`Hi KaziWave, I have a question about the job: ${job.title} (${job.company})`)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
     </div>
     <div class="pay-warning">⚠️ NEVER PAY any fee to get this job. KaziWave and legitimate employers do not charge job seekers. Report demands for money immediately.</div>
     <p class="source-note">Applications go directly to the employer's email above. Attach your CV and passport photo from the "My CV" tab.</p>`;
