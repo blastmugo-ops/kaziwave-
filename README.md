@@ -126,6 +126,31 @@ posting, record the `source`, and **never** list an employer that charges candid
   publishing — a forged callback can only flip a listing to `paid`, never live.
 - **Admin page:** `noindex` + robots.txt disallow; token kept in sessionStorage only.
 
+## TikTok + Jumia affiliate funnel
+
+Turn TikTok viewers into Jumia commission — and job seekers into users:
+
+1. **`deals.html`** — the link-in-bio page: 8 job-seeker product picks (laptops, phones,
+   interview wear…) all pointing at your Jumia affiliate links. Put
+   `https://kaziwave.site/deals.html` in your TikTok bio.
+2. **TikTok post builder** (in `admin.html`) — one tap produces a ready-to-film
+   15-second script + caption with hashtags:
+   - **💼 Job video** — features a live listing from the board (rotates daily)
+   - **🛍 Product video** — features a deal, CTA sends viewers to `kaziwave.site/deals`
+   - **Copy** copies just the caption; the script stays in the preview
+3. Edit products/prices in `js/deals.js`.
+
+**Per-product affiliate links:** for better tracking, replace the shared link in
+`js/deals.js` with individual product links from your JForce dashboard
+(jforce.jumia.co.ke → Promote → pick product → copy link). Affiliate links use
+`rel="sponsored noopener"` and every surface carries an affiliate disclosure —
+keep it that way to stay compliant with Jumia terms and TikTok ad rules.
+
+**Posting rhythm that works:** 1 job video + 1 product video daily (both builders
+rotate automatically, so no two days feel the same). Reply to comments with
+"link in bio". Full TikTok auto-posting would require TikTok developer API
+approval — the builder is the fast, safe route.
+
 ## Automated job fetching (daily)
 
 A GitHub Action (`.github/workflows/autofetch.yml`) runs **every morning ~07:45 EAT**:

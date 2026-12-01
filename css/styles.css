@@ -162,6 +162,8 @@ html[data-theme="dark"] .tag { filter: brightness(.85); color: var(--text); }
 .affiliate-card .emoji { font-size: 1.6rem; }
 .affiliate-card strong { display: block; font-size: .95rem; }
 .affiliate-card .muted { font-size: .8rem; }
+.affiliate-card > span:nth-child(2) { flex: 1; }
+.affiliate-cta { font-size: .8rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
 
 /* ---------- social ---------- */
 .social-cards { display: grid; grid-template-columns: 1fr; gap: .8rem; margin-bottom: 2.5rem; }
