@@ -126,6 +126,28 @@ posting, record the `source`, and **never** list an employer that charges candid
   publishing — a forged callback can only flip a listing to `paid`, never live.
 - **Admin page:** `noindex` + robots.txt disallow; token kept in sessionStorage only.
 
+## Automated job fetching (daily)
+
+A GitHub Action (`.github/workflows/autofetch.yml`) runs **every morning ~07:45 EAT**:
+
+1. `scripts/autofetch.mjs` pulls fresh Kenyan job adverts from public WordPress APIs
+   (Career Point Kenya, Opportunities for Young Kenyans)
+2. Filters: skips fee-charging/scam posts, digest/roundup posts, non-Kenya jobs
+   (Tanzania/Uganda/Rwanda etc.), dedupes against existing listings, max 6 new per run
+3. Prunes listings whose deadline has passed
+4. Appends new entries to `js/jobs.js` with id, county, category, source URL and a
+   description built from the advert excerpt (marked "auto-fetched")
+5. Regenerates landing pages + sitemap, validates the job schema, commits and pushes
+   — which redeploys the site and refreshes SEO pages automatically
+
+Run it manually any time: GitHub repo → Actions → "Daily job fetch" → **Run workflow**,
+or locally: `node scripts/autofetch.mjs --dry-run` (preview) / `node scripts/autofetch.mjs`.
+
+**Review weekly**: auto-fetched jobs carry their source link — open them, confirm the
+advert is real, and fix the county/type/salary fields where you can. Delete anything
+that looks off. Manual listings you add keep working alongside auto ones; auto ids
+start at `kw-101` so they never clash with your own.
+
 ## Custom domain (kaziwave.site)
 
 The site is wired to **https://kaziwave.site** — `CNAME` at the repo root plus canonical,
