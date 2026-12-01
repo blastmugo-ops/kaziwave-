@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kaziwave.site/deals.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kaziwave.site/faq.html</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.6</priority>
@@ -56,11 +61,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/jobs/turkana/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kaziwave.site/jobs/mombasa/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
@@ -81,27 +81,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/companies/ires/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kaziwave.site/companies/kenya-defence-forces-ministry-of-defence/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kenya-revenue-authority-kra/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/lodwar-hills-hospital/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/namo-hospital/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -146,7 +131,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/companies/kenton-college/</loc>
+    <loc>https://kaziwave.site/companies/ires/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -266,11 +251,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/jobs/kisumu/kw-116/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-103/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
@@ -281,17 +261,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/jobs/nationwide/kw-114/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-101/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/jobs/turkana/kw-115/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -307,11 +277,6 @@
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-039/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/jobs/nationwide/kw-113/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -337,16 +302,6 @@
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/kw-055/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/jobs/turkana/kw-117/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/jobs/turkana/kw-118/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
