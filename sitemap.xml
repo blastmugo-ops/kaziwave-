@@ -46,12 +46,37 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/kisumu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/mombasa/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/nakuru/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/siaya/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-defence-forces-ministry-of-defence/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-revenue-authority-kra/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/aga-khan-health-service-kenya-aga-khan-hospital-kisumu/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -62,6 +87,16 @@
   </url>
   <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/companies/cfk-africa/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/county-government-of-mombasa-public-service-board/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/county-government-of-nakuru-public-service-board/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -81,17 +116,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-defence-forces-ministry-of-defence/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-national-council-for-population-and-development-kncpd/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ketraco-kenya-electricity-transmission-co/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kisumu-county-public-service-board/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
