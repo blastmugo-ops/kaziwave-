@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KaziWave — Listing Admin</title>
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .admin-wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .token-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.2rem; margin: 1.2rem 0;
+    }
+    .token-card input {
+      width: 100%; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface-2); color: var(--text); font-size: 1rem; margin-bottom: .7rem;
+    }
+    .listing-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1rem 1.1rem; margin: .9rem 0;
+    }
+    .listing-card h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+    .listing-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .listing-details { font-size: .9rem; white-space: pre-line; color: var(--muted); }
+    .listing-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+    .listing-actions .btn { padding: .5rem .9rem; font-size: .85rem; }
+    .st-awaiting_payment { background: #fff0d6; color: #9a5b00; }
+    .st-paying { background: #e7f0ff; color: #1d4fa1; }
+    .st-paid { background: #eafbea; color: #176b1c; }
+    .st-published { background: var(--primary-soft); color: var(--primary); }
+    .st-rejected { background: var(--danger-soft); color: var(--danger); }
+    .refresh-row { display: flex; gap: .6rem; align-items: center; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <div class="warning-banner">🔒 <strong>Admin area.</strong> This page manages paid employer listings. Keep your admin token private.</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-text">Kazi<span>Wave</span></span></a>
+        <a class="btn ghost" href="index.html">← Back to jobs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <h1>🧾 Listing admin</h1>
+    <p class="muted">Employers who pay appear here. Tap <strong>Publish</strong> to make a paid listing live on the site immediately.</p>
+
+    <div class="token-card" id="tokenCard">
+      <label for="adminToken" style="font-weight:700;font-size:.9rem;">Admin token</label>
+      <input id="adminToken" type="password" placeholder="Paste your ADMIN_TOKEN" />
+      <button id="loadBtn" class="btn primary">Load listings</button>
+      <p class="hint">The token is kept in this browser tab only (session storage) and sent as a request header.</p>
+    </div>
+
+    <div class="refresh-row" id="refreshRow" hidden>
+      <button id="refreshBtn" class="btn secondary">↻ Refresh</button>
+      <button id="logoutBtn" class="btn ghost">Lock again</button>
+    </div>
+
+    <div id="listingList"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
+      <p class="muted"><a href="index.html">Browse jobs</a> · <a href="cv.html">Free CV Builder</a> · <a href="guides.html">Job Guides</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const API = ""; /* set to your worker URL, e.g. "https://kaziwave.blastmugo.workers.dev" */
+    const $ = (s) => document.querySelector(s);
+
+    const STATUS_LABEL = {
+      awaiting_payment: ["⏳ Awaiting payment", "st-awaiting_payment"],
+      paying: ["📱 Payment prompt sent", "st-paying"],
+      paid: ["✅ Paid — needs review", "st-paid"],
+      published: ["🟢 Live on site", "st-published"],
+      rejected: ["❌ Rejected", "st-rejected"]
+    };
+
+    function esc(t) {
+      return String(t ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      return new Date(iso).toLocaleString("en-KE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function load() {
+      const token = sessionStorage.getItem("kw_admin") || $("#adminToken").value.trim();
+      if (!token) return;
+      sessionStorage.setItem("kw_admin", token);
+      $("#refreshRow").hidden = false;
+      $("#listingList").innerHTML = "<p class='muted'>Loading…</p>";
+      try {
+        const res = await fetch(`${API}/api/admin/listings`, { headers: { "X-Admin-Token": token } });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.message || "Failed to load");
+        if (!data.listings.length) {
+          $("#listingList").innerHTML = "<p class='muted'>No listing requests yet.</p>";
+          return;
+        }
+        $("#listingList").innerHTML = data.listings.map((l) => {
+          const [label, cls] = STATUS_LABEL[l.status] || [l.status, ""];
+          return `
+          <div class="listing-card" data-ref="${esc(l.ref)}">
+            <h3>${esc(l.title)}</h3>
+            <div class="company">${esc(l.company)} · ${esc(l.contact)} · ${esc(l.email)} · ${esc(l.phone)}</div>
+            <div class="listing-meta">
+              <span class="tag">${esc(l.ref)}</span>
+              <span class="tag">KSh ${(l.amount || 0).toLocaleString("en-KE")} — ${esc(l.package)}</span>
+              <span class="tag">${esc(l.county)} / ${esc(l.category)}</span>
+              <span class="tag ${cls}">${label}</span>
+            </div>
+            <div class="listing-details">${esc(l.details)}</div>
+            <p class="posted">Created ${fmtDate(l.createdAt)} · Paid ${fmtDate(l.paidAt)} · Published ${fmtDate(l.publishedAt)}</p>
+            <div class="listing-actions">
+              ${l.status !== "published" ? `<button class="btn primary" data-act="published">🟢 Publish</button>` : ""}
+              ${l.status === "paid" ? `<button class="btn secondary" data-act="awaiting_payment">↩ Unpublish (back to paid)</button>` : ""}
+              ${l.status !== "rejected" ? `<button class="btn danger" data-act="rejected">Reject</button>` : ""}
+            </div>
+          </div>`;
+        }).join("");
+      } catch (err) {
+        $("#listingList").innerHTML = `<p style="color:var(--danger)">⚠️ ${esc(err.message)}</p>`;
+        if (String(err.message).includes("Unauthorized")) sessionStorage.removeItem("kw_admin");
+      }
+    }
+
+    document.addEventListener("click", async (e) => {
+      const act = e.target.closest("[data-act]");
+      if (act) {
+        const card = act.closest(".listing-card");
+        const ref = card.dataset.ref;
+        const token = sessionStorage.getItem("kw_admin");
+        act.disabled = true;
+        try {
+          const res = await fetch(`${API}/api/admin/listings/${encodeURIComponent(ref)}/status`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+            body: JSON.stringify({ status: act.dataset.act })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.message || "Failed");
+          load();
+        } catch (err) {
+          alert("⚠️ " + err.message);
+          act.disabled = false;
+        }
+        return;
+      }
+      if (e.target.closest("#loadBtn") || e.target.closest("#refreshBtn")) load();
+      if (e.target.closest("#logoutBtn")) {
+        sessionStorage.removeItem("kw_admin");
+        $("#listingList").innerHTML = "";
+        $("#refreshRow").hidden = true;
+      }
+    });
+
+    if (sessionStorage.getItem("kw_admin")) load();
+  </script>
+</body>
+</html>

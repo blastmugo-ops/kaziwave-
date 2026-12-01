@@ -88,6 +88,24 @@ posting, record the `source`, and **never** list an employer that charges candid
 - For live auto-sourced jobs, add a small backend/worker that scrapes the sources above and
   regenerates `js/jobs.js`, plus email-based applications and push/WhatsApp notifications.
 
+## Employer dashboard & self-publishing
+
+Paid listings are now stored in the worker's KV store and flow automatically:
+
+1. Employer fills the Hire form → worker saves it and returns a reference (e.g. `KW-AB12CD`)
+2. Employer taps **Pay with M-Pesa** → STK Push for the package amount (server-side amount, from the stored listing)
+3. Safaricom calls `/api/callback` → listing marked **paid**
+4. You open **[admin.html](admin.html)**, enter your `ADMIN_TOKEN`, review and tap **Publish**
+5. The published listing is served by `GET /api/listings/published` and appears on the site instantly (merged into the job grid at runtime) — no code change or redeploy needed
+
+Employers can check status any time via **"Track your listing"** with their reference.
+
+Worker requirements (beyond the Daraja secrets):
+- **KV binding named `KV`** — wrangler: `npx wrangler kv namespace create PAYMENTS`, then set the id in `worker/wrangler.toml` (uncomment the block). Dashboard: Workers → kaziwave → Settings → Bindings → KV namespace, variable name `KV`.
+- **`ADMIN_TOKEN` secret** — any long random string; you paste it into admin.html to approve listings. Keep it private.
+- `admin.html` is `noindex` and blocked in robots.txt; all admin endpoints require the `X-Admin-Token` header.
+- Payment amounts are enforced server-side from the stored listing package — the client cannot pay a different amount.
+
 ## M-Pesa payments (Daraja STK Push)
 
 Employer listing payments run through Safaricom Daraja STK Push. The backend is a

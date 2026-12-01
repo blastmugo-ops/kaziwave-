@@ -439,23 +439,73 @@ $("#removeResume").addEventListener("click", () => {
 });
 
 /* ---------- employer listing request ---------- */
-function employerRequestText() {
-  return [
-    `Company: ${$("#efCompany").value.trim()}`,
-    `Contact: ${$("#efContact").value.trim()}`,
-    `Email: ${$("#efEmail").value.trim()}`,
-    `Phone: ${$("#efPhone").value.trim()}`,
-    `Package: ${$("#efPackage").value}`,
-    "",
-    "Job details:",
-    $("#efDetails").value.trim()
-  ].join("\n");
+let currentListingRef = null;
+
+function currentPackage() {
+  return $("#efPackage").value.split(" (")[0];
 }
 
-$("#employerForm").addEventListener("submit", (e) => {
+function listingPayload() {
+  return {
+    company: $("#efCompany").value.trim(),
+    contact: $("#efContact").value.trim(),
+    email: $("#efEmail").value.trim(),
+    phone: $("#efPhone").value.trim(),
+    title: $("#efJobTitle").value.trim(),
+    county: $("#efCounty").value,
+    category: $("#efCategory").value,
+    package: currentPackage(),
+    details: $("#efDetails").value.trim()
+  };
+}
+
+function employerRequestText() {
+  const p = listingPayload();
+  const lines = [
+    `Company: ${p.company}`,
+    `Contact: ${p.contact}`,
+    `Email: ${p.email}`,
+    `Phone: ${p.phone}`,
+    `Job title: ${p.title}`,
+    `County: ${p.county || "—"}`,
+    `Category: ${p.category || "—"}`,
+    `Package: ${$("#efPackage").value}`
+  ];
+  if (currentListingRef) lines.push(`Reference: ${currentListingRef}`);
+  lines.push("", "Job details:", p.details);
+  return lines.join("\n");
+}
+
+async function createListing() {
+  const res = await fetch(`${MPESA_API_BASE}/api/listings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(listingPayload())
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) throw new Error(data.message || "Could not save your request.");
+  currentListingRef = data.ref;
+  return data;
+}
+
+$("#employerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = $("#employerForm button[type=submit]");
+  btn.disabled = true;
+  if (MPESA_API_BASE && !currentListingRef && currentPackage() !== "Bulk / Agency") {
+    try {
+      const data = await createListing();
+      $("#payRow").hidden = false;
+      showPayStatus(`📋 Request saved — your reference is ${data.ref}. Tap Pay with M-Pesa, or continue by email/WhatsApp.`, "success");
+    } catch (err) {
+      if (!String(err.message).includes("not configured")) {
+        showPayStatus(`⚠️ ${err.message}`, "error");
+      }
+    }
+  }
+  btn.disabled = false;
   location.href = `mailto:employers@kaziwave.co.ke?subject=${
-    encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${$("#efPackage").value.split(" (")[0]})`)
+    encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${currentPackage()})`)
   }&body=${encodeURIComponent(employerRequestText())}`;
 });
 
@@ -465,8 +515,7 @@ $("#efWhatsapp").addEventListener("click", () => {
 
 /* ---------- M-Pesa STK push (employer payments) ---------- */
 function mpesaAmount() {
-  const pkg = $("#efPackage").value.split(" (")[0];
-  return MPESA_PRICES[pkg] || null;
+  return MPESA_PRICES[currentPackage()] || null;
 }
 
 function normalizeMpesaPhone(raw) {
@@ -484,16 +533,17 @@ function showPayStatus(text, tone) {
   el.hidden = false;
 }
 
-async function pollPayment(checkoutRequestId) {
-  const deadline = Date.now() + 90000;
+async function pollListing(ref) {
+  const deadline = Date.now() + 100000;
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, 4000));
     try {
-      const res = await fetch(`${MPESA_API_BASE}/api/status?checkoutRequestId=${encodeURIComponent(checkoutRequestId)}`);
+      const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
       if (res.ok) {
         const data = await res.json();
-        if (data.ok && data.status === "paid") return "paid";
-        if (data.ok && data.status === "failed") return "failed";
+        if (data.ok && ["published", "paid", "rejected"].includes(data.listing.status)) {
+          return data.listing.status;
+        }
       }
     } catch {}
   }
@@ -508,30 +558,96 @@ $("#efPay").addEventListener("click", async () => {
   if (!phone) return showPayStatus("Enter a valid Safaricom number in the phone field (e.g. 0712 345 678).", "error");
   const btn = $("#efPay");
   btn.disabled = true;
-  showPayStatus("Sending M-Pesa prompt\u2026");
+  showPayStatus("Saving your request…");
   try {
+    if (!currentListingRef) await createListing();
+    showPayStatus(`📋 Reference ${currentListingRef} — sending M-Pesa prompt…`);
     const res = await fetch(`${MPESA_API_BASE}/api/stkpush`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ phone, amount, reference: $("#efCompany").value.trim() })
+      body: JSON.stringify({ phone, amount, ref: currentListingRef })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the M-Pesa prompt.");
-    showPayStatus(`📱 Check your phone \u2014 enter your M-Pesa PIN to pay KSh ${amount.toLocaleString("en-KE")}.`, "pending");
-    const outcome = await pollPayment(data.checkoutRequestId);
-    if (outcome === "paid") {
-      showPayStatus("\u2705 Payment received! Send your listing details on WhatsApp and we will publish within 24 hours.", "success");
+    showPayStatus(`📱 Check your phone — enter your M-Pesa PIN to pay KSh ${amount.toLocaleString("en-KE")}. Reference ${currentListingRef}.`, "pending");
+    const outcome = await pollListing(currentListingRef);
+    if (outcome === "published") {
+      showPayStatus(`🟢 Payment received and your listing is LIVE on KaziWave! Reference ${currentListingRef}.`, "success");
+    } else if (outcome === "paid") {
+      showPayStatus(`✅ Payment received! Your listing is under quick review and goes live shortly. Keep reference ${currentListingRef}.`, "success");
     } else if (outcome === "failed") {
-      showPayStatus("\u274C The payment did not go through. You can try again or confirm on WhatsApp.", "error");
+      showPayStatus("❌ The payment did not go through. You can try again or confirm on WhatsApp.", "error");
     } else {
-      showPayStatus("\u23F3 If you completed the payment, send the M-Pesa confirmation SMS to +254 799 891 192 on WhatsApp so we can confirm and publish your listing.");
+      showPayStatus(`⏳ If you completed the payment, keep reference ${currentListingRef} — track it any time in "Track your listing" below. We publish paid listings after a quick review.`);
     }
   } catch (err) {
-    showPayStatus(`\u26A0\uFE0F ${err.message}`, "error");
+    showPayStatus(`⚠️ ${err.message}`, "error");
   } finally {
     btn.disabled = false;
   }
 });
+
+/* ---------- track listing ---------- */
+$("#trackBtn").addEventListener("click", async () => {
+  const ref = $("#trackRef").value.trim().toUpperCase();
+  const out = $("#trackResult");
+  out.hidden = false;
+  if (!/^KW-[A-Z0-9]{6}$/.test(ref)) {
+    out.textContent = "Enter your reference in the format KW-AB12CD (shown when you submitted the request).";
+    return;
+  }
+  out.textContent = "Checking…";
+  try {
+    const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error("Reference not found — check it and try again.");
+    const l = data.listing;
+    out.textContent = {
+      awaiting_payment: `⏳ Awaiting payment (KSh ${(l.amount || 0).toLocaleString("en-KE")}). Submit the form again and tap Pay with M-Pesa.`,
+      paying: "📱 Payment prompt sent — enter your M-Pesa PIN on your phone.",
+      paid: "✅ Payment received — your listing is being reviewed and goes live shortly.",
+      published: "🟢 Your listing is LIVE on KaziWave!",
+      rejected: "❌ This listing was not approved. Contact us on WhatsApp for details."
+    }[l.status] || `Status: ${l.status}`;
+  } catch (err) {
+    out.textContent = `⚠️ ${err.message}`;
+  }
+});
+
+/* ---------- live employer-published listings ---------- */
+function listingToJob(l) {
+  return {
+    id: "emp-" + String(l.ref || "").replace("KW-", "").toLowerCase(),
+    title: l.title,
+    company: l.company,
+    county: l.county || "Nairobi",
+    category: ["Casual", "Corporate", "Government", "NGO", "Internship"].includes(l.category) ? l.category : "Corporate",
+    type: "",
+    salary: "",
+    posted: String(l.postedAt || "").slice(0, 10) || "2026-12-01",
+    url: "",
+    email: l.email,
+    source: "Employer listing via KaziWave",
+    featured: l.package === "Featured Listing",
+    description: `${l.details}\n\nApply with your CV to: ${l.email}\nListing reference: ${l.ref}. KaziWave never charges job seekers.`
+  };
+}
+
+async function loadEmployerListings() {
+  if (!MPESA_API_BASE) return;
+  try {
+    const res = await fetch(`${MPESA_API_BASE}/api/listings/published`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const jobs = (data.listings || []).map(listingToJob).filter((j) => !JOBS.some((x) => x.id === j.id));
+    if (jobs.length) {
+      JOBS.push(...jobs);
+      renderJobs();
+      const live = JOBS.filter((j) => !isClosed(j)).length;
+      $("#statsBar").innerHTML = `📋 <strong>${live}</strong> live jobs · 🗺 <strong>${new Set(JOBS.map((x) => x.county)).size}</strong> counties · 🆕 updated daily`;
+    }
+  } catch {}
+}
 
 $("#clearAll").addEventListener("click", () => {
   if (!confirm("Delete saved jobs, CV, photo and profile from this device?")) return;
@@ -597,6 +713,11 @@ function renderAlertBanner() {
 }
 
 /* ---------- init ---------- */
+KENYA_COUNTIES.forEach((c) => {
+  const opt = document.createElement("option");
+  opt.value = c; opt.textContent = c;
+  $("#efCounty").appendChild(opt);
+});
 if (MPESA_API_BASE) $("#payRow").hidden = false;
 
 renderStatsBar();
@@ -607,6 +728,7 @@ updateSavedBadge();
 renderJobs();
 renderAlertUI();
 renderCompanyPill();
+loadEmployerListings();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
