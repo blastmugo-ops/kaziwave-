@@ -2,25 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/</loc>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/cv.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/guides.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/privacy.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://blastmugo-ops.github.io/kaziwave-/terms.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.3</priority>
-    <url>
-    <loc>https://blastmugo-ops.github.io/kaziwave-/cv.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://blastmugo-ops.github.io/kaziwave-/guides.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
   </url>
-</url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/nairobi/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/nationwide/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/jobs/siaya/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-revenue-authority-kra/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/catholic-relief-services-crs/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/cfk-africa/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/drc-danish-refugee-council/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/equity-bank-kenya/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ilri-international-livestock-research-institute/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-defence-forces-ministry-of-defence/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/kenya-national-council-for-population-and-development-kncpd/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ketraco-kenya-electricity-transmission-co/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/matibabu-foundation/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ministry-of-labour-and-social-protection/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/petanns-kenya/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/plan-international/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ppra-public-procurement-regulatory-authority/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/recruitment-client-via-myjobmag/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/the-national-treasury-and-economic-planning/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/women-s-empowerment-link-us-pharmacopeia-usp/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/companies/ywca-kenya/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

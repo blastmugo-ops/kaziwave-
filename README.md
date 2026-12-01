@@ -69,6 +69,20 @@ Weekly refresh routine: check the sources above, add new roles to `js/jobs.js`, 
 run `node scripts/validate.mjs` (or rely on CI), then push. Rule for every listing: verify before
 posting, record the `source`, and **never** list an employer that charges candidates.
 
+## SEO landing pages
+- `scripts/generate-pages.mjs` turns `js/jobs.js` into static, crawlable HTML that Google can
+  index (the main jobs grid is JS-rendered, so these pages carry the SEO weight):
+  - `jobs/<county>/` — one page per county with open jobs, with the full listings, evergreen
+    copy, the never-pay warning and `JobPosting` JSON-LD
+  - `companies/<company>/` — one page per hiring employer ("<Company> recruitment <year>")
+  - `jobs/` and `companies/` hub pages listing everything that exists
+  - `sitemap.xml` — regenerated with all landing-page URLs
+- **Re-run after every jobs.js change**: `node scripts/generate-pages.mjs`. Pages for
+  counties/companies that no longer have open jobs are removed automatically. CI fails if the
+  generated pages are out of sync with the data.
+- Landing pages link back to the main site for search/save features; deep links use
+  `index.html#/job/<id>`.
+
 ## WhatsApp Channel & Facebook
 - WhatsApp: the float button and all "Ask on WhatsApp" links use **wa.me/254799891192**.
   To create the *Channel*: WhatsApp → Updates tab → ➕ New Channel (owner must do this from the
