@@ -21,11 +21,41 @@ function cors(env) {
   };
 }
 
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Cache-Control": "no-store"
+};
+
 function json(data, status, env) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
-    headers: { "Content-Type": "application/json", ...cors(env) }
+    headers: { "Content-Type": "application/json", ...SECURITY_HEADERS, ...cors(env) }
   });
+}
+
+/* constant-time comparison so token checks don't leak timing info */
+function tokenMatches(provided, secret) {
+  const a = new TextEncoder().encode(String(provided || ""));
+  const b = new TextEncoder().encode(String(secret || ""));
+  const len = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < len; i++) diff |= (a[i] || 0) ^ (b[i] || 0);
+  return diff === 0;
+}
+
+/* coarse KV-based rate limiter: returns false when the caller exceeds max per window */
+async function rateLimit(env, key, max, ttlSeconds) {
+  if (!env.KV) return true;
+  const storageKey = `rl:${key}`;
+  const current = Number(await env.KV.get(storageKey)) || 0;
+  if (current >= max) return false;
+  await env.KV.put(storageKey, String(current + 1), { expirationTtl: ttlSeconds });
+  return true;
+}
+
+function clientIp(request) {
+  return (request.headers.get("CF-Connecting-IP") || "unknown").replace(/[^0-9a-fA-F:.]/g, "").slice(0, 45);
 }
 
 function baseUrl(env) {
@@ -96,10 +126,17 @@ function sanitizeReference(raw) {
 
 async function handleCreateListing(request, env) {
   if (!env.KV) return json({ ok: false, message: "Listings storage is not configured yet." }, 503, env);
+  if (!await rateLimit(env, `create:${clientIp(request)}`, 5, 86400)) {
+    return json({ ok: false, message: "Too many listings from this network today. Contact us on WhatsApp if you need more." }, 429, env);
+  }
   const b = await request.json().catch(() => null);
   const required = ["company", "contact", "email", "phone", "title", "details"];
   if (!b || required.some((k) => !String(b[k] || "").trim())) {
     return json({ ok: false, message: "Please fill in all required fields." }, 400, env);
+  }
+  const email = String(b.email).trim().slice(0, 160);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return json({ ok: false, message: "Enter a valid email address." }, 400, env);
   }
   const pkg = String(b.package || "");
   const amount = PACKAGE_AMOUNTS[pkg];
@@ -110,7 +147,7 @@ async function handleCreateListing(request, env) {
     ref: generateRef(),
     company: String(b.company).trim().slice(0, 120),
     contact: String(b.contact).trim().slice(0, 120),
-    email: String(b.email).trim().slice(0, 160),
+    email,
     phone: normalizePhone(b.phone) || String(b.phone).trim().slice(0, 20),
     title: String(b.title).trim().slice(0, 160),
     county: String(b.county || "").trim().slice(0, 40) || "Nairobi",
@@ -158,7 +195,7 @@ async function handlePublished(env) {
 /* ---------- admin ---------- */
 
 function isAdmin(request, env) {
-  return env.ADMIN_TOKEN && request.headers.get("X-Admin-Token") === env.ADMIN_TOKEN;
+  return Boolean(env.ADMIN_TOKEN) && tokenMatches(request.headers.get("X-Admin-Token"), env.ADMIN_TOKEN);
 }
 
 async function handleAdminList(request, env) {
@@ -207,10 +244,19 @@ async function handleStkPush(request, env) {
     if (!env[key]) return json({ ok: false, message: "Online payments are not configured yet." }, 503, env);
   }
 
+  const ip = clientIp(request);
+  if (!await rateLimit(env, `stk:ip:${ip}`, 10, 3600)) {
+    return json({ ok: false, message: "Too many payment attempts. Please try again in an hour." }, 429, env);
+  }
+
   const body = await request.json().catch(() => null);
   const phone = normalizePhone(body && body.phone);
   let amount = Math.round(Number(body && body.amount));
   const ref = body && body.ref;
+
+  if (phone && !await rateLimit(env, `stk:phone:${phone}`, 3, 3600)) {
+    return json({ ok: false, message: "This number has been sent too many prompts. Please wait an hour." }, 429, env);
+  }
 
   if (ref) {
     if (!env.KV) return json({ ok: false, message: "Listings storage is not configured yet." }, 503, env);

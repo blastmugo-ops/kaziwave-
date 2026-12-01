@@ -113,6 +113,19 @@ posting, record the `source`, and **never** list an employer that charges candid
      and the channel invite.
   3. **Open channel ↗**, paste, post. Takes ~10 seconds a day.
 
+## Security
+- **No secrets in the repo.** All Daraja/admin credentials live as Cloudflare Worker secrets
+  (`wrangler secret put …`). If a secret was ever pasted into a chat, rotate it.
+- **Worker hardening:** constant-time admin-token comparison, KV-based rate limits
+  (STK push: 10/hour per IP, 3/hour per phone; listing creation: 5/day per IP), server-side
+  email validation, `nosniff`/`no-referrer`/`no-store` headers on every API response.
+- **CSP + referrer policy** on every page (strict `script-src 'self'` on the job site and
+  landing pages; `unsafe-inline` only where inline JS is required: cv.html, admin.html).
+- **Payment trust chain:** Daraja callbacks mark listings `paid`, but only an admin token can
+  publish. Admins should confirm the payment actually arrived (M-Pesa statement/CODE) before
+  publishing — a forged callback can only flip a listing to `paid`, never live.
+- **Admin page:** `noindex` + robots.txt disallow; token kept in sessionStorage only.
+
 ## Notes & next steps
 - Uploads are stored in `localStorage` (on-device only, nothing uploaded to a server) — honest
   privacy, but swap for a real backend when you have hosting.
