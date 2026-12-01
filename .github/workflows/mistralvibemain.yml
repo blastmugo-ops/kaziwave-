@@ -39,6 +39,13 @@ jobs:
             if (ids.size !== J.length) throw new Error('Duplicate job ids');
             console.log('OK: ' + J.length + ' job listings validated');
           "
+      - name: Check landing pages are in sync
+        run: |
+          node scripts/generate-pages.mjs
+          if ! git diff --exit-code -- jobs companies sitemap.xml; then
+            echo '::error::Generated landing pages are stale. Run: node scripts/generate-pages.mjs'
+            exit 1
+          fi
       - name: Check index.html references
         run: |
           node -e "
