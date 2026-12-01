@@ -1,0 +1,3 @@
+name = "kaziwave"
+main = "worker/src/index.js"
+compatibility_date = "2026-01-15"

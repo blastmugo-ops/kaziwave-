@@ -4,7 +4,7 @@ const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTA
 const WHATSAPP_CHAT_URL = "https://wa.me/254799891192";
 
 /* Set after deploying worker/ (see README "M-Pesa payments"): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
-const MPESA_API_BASE = "";
+const MPESA_API_BASE = "https://kaziwave.blastmugo.workers.dev";
 const MPESA_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
 
 const STORAGE_KEYS = {
