@@ -27,9 +27,10 @@ jobs:
             eval(src);
             if (!Array.isArray(J) || J.length === 0) throw new Error('No jobs defined');
             for (const j of J) {
-              for (const k of ['id', 'title', 'company', 'county', 'category', 'email', 'description']) {
+              for (const k of ['id', 'title', 'company', 'county', 'category', 'description']) {
                 if (!j[k]) throw new Error('Job ' + j.id + ' missing field: ' + k);
               }
+              if (!j.email && !j.url) throw new Error('Job ' + j.id + ' needs an application email or website URL');
               if (!['Casual', 'Corporate', 'Government', 'NGO', 'Internship'].includes(j.category)) {
                 throw new Error('Job ' + j.id + ' has unknown category: ' + j.category);
               }

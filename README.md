@@ -25,16 +25,22 @@ host it on GitHub Pages / Netlify / any static host.
 | CV & passport upload | "My CV" tab — files stay on the device (localStorage) |
 
 ## Sourcing real jobs
-Seed data is in `js/jobs.js` with a documented format. To keep listings real and fresh, monitor:
+Listings live in `js/jobs.js` (documented format at the top of the file). Each job needs an
+`email` (apply by email) **or** a `url` (official application portal) — CI enforces this.
 
-- **Newspapers:** Daily Nation and The Standard classifieds / recruitment adverts (Tuesday & Friday issues)
-- **Government:** [Public Service Commission](https://www.publicservice.go.ke), TSC, KRA, KNBS career pages, County Public Service Board adverts
-- **NGOs:** ReliefWeb, UN Jobs, DevelopmentAid, Amref/World Vision/Red Cross career pages
-- **Corporate:** employer career pages (Safaricom, Equity, KCB, Bidco, KBL, etc.)
-- **Aggregators:** BrighterMonday, Fuzu, MyJobMag (repost with a link back / permission)
+Current live sources verified in the November–December 2026 batch:
+- **Government:** KETRACO (10 posts, closes 4 Dec 2026), PPRA (35 posts, closes 10 Dec 2026),
+  National Treasury & state agencies (41 posts), KNCPD (3 posts), NTSA (16 posts),
+  KDF December recruitment (432 centres nationwide, 14–28 Dec 2026)
+- **NGOs:** CFK Africa, Matibabu Foundation, YWCA Kenya, ILRI, CRS, DRC, Plan International,
+  Women's Empowerment Link / USP
+- **Aggregators monitored:** Career Point Kenya, Corporate Staffing Services, MyJobMag,
+  BrighterMonday, Fuzu, opportunitiesforyoungkenyans.co.ke, jobinkenya.co.ke (govt tracker)
+- **Newspapers:** Daily Nation, The Standard, MyGov classifieds
 
-Rule for every listing: verify before posting, record the `source`, and **never** list an
-employer that charges candidates.
+Weekly refresh routine: check the sources above, add new roles to `js/jobs.js`, delete closed ones,
+run `node scripts/validate.mjs` (or rely on CI), then push. Rule for every listing: verify before
+posting, record the `source`, and **never** list an employer that charges candidates.
 
 ## WhatsApp Channel & Facebook
 - WhatsApp: the float button and all "Ask on WhatsApp" links use **wa.me/254799891192**.
