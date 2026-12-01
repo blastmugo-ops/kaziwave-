@@ -22,7 +22,17 @@ offline and installs as an app ("Add to Home Screen"). Hosted on GitHub Pages.
 | Light/Dark mode | Toggle in header, remembers choice, follows system default |
 | Small screens | Mobile-first CSS; cards grid grows on tablet/desktop |
 | Featured listings | `featured: true` jobs + ⭐ strip + employer pricing + request form |
-| Affiliate links | `AFFILIATE_LINKS` array in `js/app.js` (uses `rel="sponsored"`) |
+| Affiliate links | `AFFILIATE_LINKS` array in `js/app.js` (uses `rel="sponsored"`) — Jumia KOL setup below |
+
+### Affiliate links (Jumia KOL)
+
+The "Boost your chances" section is powered by `AFFILIATE_LINKS` in `js/app.js`.
+It is live today with untracked links; to start earning commission:
+
+1. Register as an affiliate on Jumia KOL: https://kol.jumia.com/register (free; commissions paid via M-Pesa).
+2. In the KOL dashboard go to Advertising → Custom Links and generate a tracking link, e.g. for laptops: `https://www.jumia.co.ke/laptops/?…your-tracking-id…`.
+3. Paste that tracked URL into the matching entry of `AFFILIATE_LINKS` in `js/app.js` and redeploy — nothing else changes.
+4. You can add more cards the same way (Udemy, Coursera, etc. when you join those programs). Keep `rel="sponsored noopener"` on all of them; the affiliate disclosure is in `terms.html`.
 | CV & passport upload | "My CV" tab — files stay on the device (localStorage) |
 | Job permalinks | `#/job/<id>` — shareable, WhatsApp-friendly; Share + Copy link buttons |
 | Deadlines | `deadline` field → badge on cards/modal; expired jobs show "Applications closed" |
