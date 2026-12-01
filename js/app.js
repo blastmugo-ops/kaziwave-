@@ -3,6 +3,10 @@
 const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C";
 const WHATSAPP_CHAT_URL = "https://wa.me/254799891192";
 
+/* Set after deploying worker/ (see README "M-Pesa payments"): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
+const MPESA_API_BASE = "";
+const MPESA_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
+
 const STORAGE_KEYS = {
   saved: "kaziwave_saved_jobs",
   theme: "kaziwave_theme",
@@ -379,6 +383,76 @@ $("#efWhatsapp").addEventListener("click", () => {
   window.open(`${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(employerRequestText())}`, "_blank", "noopener");
 });
 
+/* ---------- M-Pesa STK push (employer payments) ---------- */
+function mpesaAmount() {
+  const pkg = $("#efPackage").value.split(" (")[0];
+  return MPESA_PRICES[pkg] || null;
+}
+
+function normalizeMpesaPhone(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (/^0[17]\d{8}$/.test(digits)) return `254${digits.slice(1)}`;
+  if (/^254[17]\d{8}$/.test(digits)) return digits;
+  if (/^[17]\d{8}$/.test(digits)) return `254${digits}`;
+  return null;
+}
+
+function showPayStatus(text, tone) {
+  const el = $("#payStatus");
+  el.textContent = text;
+  el.className = `pay-status${tone ? ` ${tone}` : ""}`;
+  el.hidden = false;
+}
+
+async function pollPayment(checkoutRequestId) {
+  const deadline = Date.now() + 90000;
+  while (Date.now() < deadline) {
+    await new Promise((r) => setTimeout(r, 4000));
+    try {
+      const res = await fetch(`${MPESA_API_BASE}/api/status?checkoutRequestId=${encodeURIComponent(checkoutRequestId)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.status === "paid") return "paid";
+        if (data.ok && data.status === "failed") return "failed";
+      }
+    } catch {}
+  }
+  return "unknown";
+}
+
+$("#efPay").addEventListener("click", async () => {
+  if (!$("#employerForm").reportValidity()) return;
+  const amount = mpesaAmount();
+  if (!amount) return showPayStatus("For Bulk / Agency packages we will invoice you on WhatsApp or email.");
+  const phone = normalizeMpesaPhone($("#efPhone").value);
+  if (!phone) return showPayStatus("Enter a valid Safaricom number in the phone field (e.g. 0712 345 678).", "error");
+  const btn = $("#efPay");
+  btn.disabled = true;
+  showPayStatus("Sending M-Pesa prompt\u2026");
+  try {
+    const res = await fetch(`${MPESA_API_BASE}/api/stkpush`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone, amount, reference: $("#efCompany").value.trim() })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the M-Pesa prompt.");
+    showPayStatus(`📱 Check your phone \u2014 enter your M-Pesa PIN to pay KSh ${amount.toLocaleString("en-KE")}.`, "pending");
+    const outcome = await pollPayment(data.checkoutRequestId);
+    if (outcome === "paid") {
+      showPayStatus("\u2705 Payment received! Send your listing details on WhatsApp and we will publish within 24 hours.", "success");
+    } else if (outcome === "failed") {
+      showPayStatus("\u274C The payment did not go through. You can try again or confirm on WhatsApp.", "error");
+    } else {
+      showPayStatus("\u23F3 If you completed the payment, send the M-Pesa confirmation SMS to +254 799 891 192 on WhatsApp so we can confirm and publish your listing.");
+    }
+  } catch (err) {
+    showPayStatus(`\u26A0\uFE0F ${err.message}`, "error");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 $("#clearAll").addEventListener("click", () => {
   if (!confirm("Delete saved jobs, CV, photo and profile from this device?")) return;
   Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
@@ -386,6 +460,8 @@ $("#clearAll").addEventListener("click", () => {
 });
 
 /* ---------- init ---------- */
+if (MPESA_API_BASE) $("#payRow").hidden = false;
+
 loadProfile();
 updateSavedBadge();
 renderJobs();
