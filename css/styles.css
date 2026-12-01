@@ -322,6 +322,10 @@ button.company-link:hover { text-decoration: underline; }
 mark { background: #ffe89a; color: inherit; border-radius: 3px; padding: 0 1px; }
 html[data-theme="dark"] mark { background: #6b5410; color: var(--text); }
 .cv-cta { margin: 1rem 0; }
+.ef-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.ef-row select, .ef-row input { flex: 1; min-width: 140px; padding: .8rem 1rem; margin-bottom: .7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 1rem; font-family: inherit; }
+.ef-row .btn { flex: 0 0 auto; margin-bottom: .7rem; }
+#trackResult { padding: .7rem .9rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: .92rem; }
 
 /* ---------- small screens up ---------- */
 @media (min-width: 600px) {

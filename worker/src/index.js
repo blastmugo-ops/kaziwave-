@@ -1,19 +1,22 @@
-/* KaziWave M-Pesa backend — Daraja STK Push on Cloudflare Workers.
-   All credentials come from Worker environment variables (wrangler secret put …):
+/* KaziWave M-Pesa backend — Daraja STK Push + employer listings on Cloudflare Workers.
+
+   Secrets (wrangler secret put … or dashboard Variables and Secrets):
    DARAJA_CONSUMER_KEY, DARAJA_CONSUMER_SECRET, DARAJA_SHORTCODE, DARAJA_PASSKEY,
    CALLBACK_URL (public URL of /api/callback), DARAJA_ENV ("sandbox"|"production"),
-   ALLOWED_ORIGIN (e.g. https://blastmugo-ops.github.io). Optional KV binding "KV"
-   enables payment-status polling. */
+   ALLOWED_ORIGIN (e.g. https://blastmugo-ops.github.io), ADMIN_TOKEN (any long random string).
+
+   KV binding "KV" is REQUIRED for listings/payment status (wrangler.toml or dashboard). */
 
 const SANDBOX_BASE = "https://sandbox.safaricom.co.ke";
 const PRODUCTION_BASE = "https://api.safaricom.co.ke";
+const PACKAGE_AMOUNTS = { "Standard Listing": 1000, "Featured Listing": 3500 };
 
 let cachedToken = null;
 
 function cors(env) {
   return {
     "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Admin-Token",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
   };
 }
@@ -36,6 +39,29 @@ function timestamp() {
     `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}` +
     `${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`
   );
+}
+
+function generateRef() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  return "KW-" + [...bytes].map((b) => chars[b % chars.length]).join("");
+}
+
+async function getListing(env, ref) {
+  const raw = await env.KV.get(`listing:${ref}`);
+  return raw ? JSON.parse(raw) : null;
+}
+
+async function putListing(env, listing) {
+  await env.KV.put(`listing:${listing.ref}`, JSON.stringify(listing), { expirationTtl: 60 * 60 * 24 * 90 });
+}
+
+function publicListing(l) {
+  const { ref, company, title, county, category, status, amount,
+    createdAt, paidAt, publishedAt, contact, email, details } = l;
+  return { ref, company, title, county, category, package: l.package, status, amount,
+    createdAt, paidAt, publishedAt, contact, email, details };
 }
 
 async function accessToken(env) {
@@ -66,6 +92,110 @@ function sanitizeReference(raw) {
   return ref || "KAZIWAVE";
 }
 
+/* ---------- employer listings ---------- */
+
+async function handleCreateListing(request, env) {
+  if (!env.KV) return json({ ok: false, message: "Listings storage is not configured yet." }, 503, env);
+  const b = await request.json().catch(() => null);
+  const required = ["company", "contact", "email", "phone", "title", "details"];
+  if (!b || required.some((k) => !String(b[k] || "").trim())) {
+    return json({ ok: false, message: "Please fill in all required fields." }, 400, env);
+  }
+  const pkg = String(b.package || "");
+  const amount = PACKAGE_AMOUNTS[pkg];
+  if (!amount) {
+    return json({ ok: false, message: "Choose Standard or Featured — Bulk is quoted separately on WhatsApp." }, 400, env);
+  }
+  const listing = {
+    ref: generateRef(),
+    company: String(b.company).trim().slice(0, 120),
+    contact: String(b.contact).trim().slice(0, 120),
+    email: String(b.email).trim().slice(0, 160),
+    phone: normalizePhone(b.phone) || String(b.phone).trim().slice(0, 20),
+    title: String(b.title).trim().slice(0, 160),
+    county: String(b.county || "").trim().slice(0, 40) || "Nairobi",
+    category: ["Casual", "Corporate", "Government", "NGO", "Internship"].includes(b.category) ? b.category : "Corporate",
+    details: String(b.details).trim().slice(0, 4000),
+    package: pkg,
+    amount,
+    status: "awaiting_payment",
+    createdAt: new Date().toISOString()
+  };
+  await putListing(env, listing);
+  return json({ ok: true, ref: listing.ref, amount }, 201, env);
+}
+
+async function handleListingGet(env, ref) {
+  if (!env.KV || !/^KW-[A-Z0-9]{6}$/.test(ref || "")) return json({ ok: false, error: "not_found" }, 404, env);
+  const listing = await getListing(env, ref);
+  if (!listing) return json({ ok: false, error: "not_found" }, 404, env);
+  return json({ ok: true, listing: publicListing(listing) }, 200, env);
+}
+
+async function handlePublished(env) {
+  if (!env.KV) return json({ ok: true, listings: [] }, 200, env);
+  const out = [];
+  let cursor;
+  do {
+    const page = await env.KV.list({ prefix: "listing:", cursor });
+    for (const key of page.keys) {
+      const raw = await env.KV.get(key.name);
+      if (!raw) continue;
+      const l = JSON.parse(raw);
+      if (l.status === "published") {
+        out.push({
+          ref: l.ref, company: l.company, title: l.title, county: l.county,
+          category: l.category, email: l.email, details: l.details,
+          package: l.package, postedAt: l.publishedAt || l.paidAt || l.createdAt
+        });
+      }
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor && out.length < 200);
+  return json({ ok: true, listings: out }, 200, env);
+}
+
+/* ---------- admin ---------- */
+
+function isAdmin(request, env) {
+  return env.ADMIN_TOKEN && request.headers.get("X-Admin-Token") === env.ADMIN_TOKEN;
+}
+
+async function handleAdminList(request, env) {
+  if (!isAdmin(request, env)) return json({ ok: false, message: "Unauthorized" }, 401, env);
+  if (!env.KV) return json({ ok: false, message: "KV not configured" }, 503, env);
+  const out = [];
+  let cursor;
+  do {
+    const page = await env.KV.list({ prefix: "listing:", cursor });
+    for (const key of page.keys) {
+      const raw = await env.KV.get(key.name);
+      if (raw) out.push(JSON.parse(raw));
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return json({ ok: true, listings: out }, 200, env);
+}
+
+async function handleAdminStatus(request, env, ref) {
+  if (!isAdmin(request, env)) return json({ ok: false, message: "Unauthorized" }, 401, env);
+  const b = await request.json().catch(() => null);
+  const status = b && b.status;
+  if (!["published", "rejected", "awaiting_payment", "paid"].includes(status)) {
+    return json({ ok: false, message: "Invalid status" }, 400, env);
+  }
+  const listing = await getListing(env, ref);
+  if (!listing) return json({ ok: false, message: "Listing not found" }, 404, env);
+  listing.status = status;
+  if (status === "published") listing.publishedAt = new Date().toISOString();
+  if (status === "paid") listing.paidAt = listing.paidAt || new Date().toISOString();
+  await putListing(env, listing);
+  return json({ ok: true, listing: publicListing(listing) }, 200, env);
+}
+
+/* ---------- Daraja STK push ---------- */
+
 async function handleStkPush(request, env) {
   for (const key of [
     "DARAJA_CONSUMER_KEY",
@@ -79,7 +209,15 @@ async function handleStkPush(request, env) {
 
   const body = await request.json().catch(() => null);
   const phone = normalizePhone(body && body.phone);
-  const amount = Math.round(Number(body && body.amount));
+  let amount = Math.round(Number(body && body.amount));
+  const ref = body && body.ref;
+
+  if (ref) {
+    if (!env.KV) return json({ ok: false, message: "Listings storage is not configured yet." }, 503, env);
+    const listing = await getListing(env, ref);
+    if (!listing) return json({ ok: false, message: "Listing reference not found." }, 404, env);
+    amount = listing.amount;
+  }
   if (!phone) {
     return json({ ok: false, message: "Enter a valid Safaricom number, e.g. 0712 345 678." }, 400, env);
   }
@@ -102,7 +240,7 @@ async function handleStkPush(request, env) {
       PartyB: env.DARAJA_SHORTCODE,
       PhoneNumber: phone,
       CallBackURL: env.CALLBACK_URL,
-      AccountReference: sanitizeReference(body.reference),
+      AccountReference: sanitizeReference(ref || (body && body.reference)),
       TransactionDesc: "KaziWave listing"
     })
   });
@@ -113,6 +251,17 @@ async function handleStkPush(request, env) {
       message: data.errorMessage || "Safaricom rejected the request. Please try again shortly."
     }, 502, env);
   }
+
+  if (ref && env.KV && data.CheckoutRequestID) {
+    const listing = await getListing(env, ref);
+    if (listing) {
+      listing.status = "paying";
+      listing.checkoutRequestId = data.CheckoutRequestID;
+      await putListing(env, listing);
+    }
+    await env.KV.put(`pay:${data.CheckoutRequestID}`, ref, { expirationTtl: 60 * 60 * 24 });
+  }
+
   return json({
     ok: true,
     checkoutRequestId: data.CheckoutRequestID,
@@ -125,6 +274,15 @@ async function handleCallback(request, env) {
   const stk = cb && cb.Body && cb.Body.stkCallback;
   if (stk && env.KV && stk.CheckoutRequestID) {
     await env.KV.put(`stk:${stk.CheckoutRequestID}`, JSON.stringify(cb), { expirationTtl: 86400 });
+    const ref = await env.KV.get(`pay:${stk.CheckoutRequestID}`);
+    if (ref && stk.ResultCode === 0) {
+      const listing = await getListing(env, ref);
+      if (listing && listing.status !== "published") {
+        listing.status = "paid";
+        listing.paidAt = new Date().toISOString();
+        await putListing(env, listing);
+      }
+    }
   }
   return json({ ResultCode: 0, ResultDesc: "Accepted" }, 200, env);
 }
@@ -148,13 +306,28 @@ async function handleStatus(url, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const path = url.pathname;
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
-    if (url.pathname === "/api/stkpush" && request.method === "POST") {
+
+    if (path === "/api/listings" && request.method === "POST") {
+      return handleCreateListing(request, env).catch((e) =>
+        json({ ok: false, message: e.message || "Server error" }, 500, env));
+    }
+    if (path === "/api/listings/published" && request.method === "GET") return handlePublished(env);
+    if (path.startsWith("/api/listings/") && request.method === "GET") {
+      return handleListingGet(env, decodeURIComponent(path.split("/")[3]));
+    }
+    if (path === "/api/admin/listings" && request.method === "GET") return handleAdminList(request, env);
+    if (path.startsWith("/api/admin/listings/") && path.endsWith("/status") && request.method === "POST") {
+      const ref = decodeURIComponent(path.split("/")[4]);
+      return handleAdminStatus(request, env, ref);
+    }
+    if (path === "/api/stkpush" && request.method === "POST") {
       return handleStkPush(request, env).catch((e) =>
         json({ ok: false, message: e.message || "Server error" }, 500, env));
     }
-    if (url.pathname === "/api/callback" && request.method === "POST") return handleCallback(request, env);
-    if (url.pathname === "/api/status" && request.method === "GET") return handleStatus(url, env);
+    if (path === "/api/callback" && request.method === "POST") return handleCallback(request, env);
+    if (path === "/api/status" && request.method === "GET") return handleStatus(url, env);
     return json({ ok: false, error: "not_found" }, 404, env);
   }
 };

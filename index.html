@@ -209,6 +209,20 @@
         <input id="efContact" type="text" placeholder="Contact person" required />
         <input id="efEmail" type="email" placeholder="Email address" required />
         <input id="efPhone" type="tel" placeholder="Phone / WhatsApp number" required />
+        <input id="efJobTitle" type="text" placeholder="Job title (e.g. Sales Attendant — Mombasa)" required />
+        <div class="ef-row">
+          <select id="efCounty" aria-label="County of the job">
+            <option value="">County (optional)</option>
+          </select>
+          <select id="efCategory" aria-label="Job category">
+            <option value="">Category (optional)</option>
+            <option value="Casual">Casual</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Government">Government</option>
+            <option value="NGO">NGO</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
         <select id="efPackage" required>
           <option value="Standard Listing (KSh 1,000)">Standard Listing — KSh 1,000 (30 days)</option>
           <option value="Featured Listing (KSh 3,500)">⭐ Featured Listing — KSh 3,500 (top of page + WhatsApp)</option>
@@ -226,6 +240,16 @@
         <p class="pay-status" id="payStatus" hidden></p>
       </form>
       <p class="hint">Payment is arranged only after we confirm your listing. Job seekers: applying is always free.</p>
+    </div>
+
+    <div class="employer-form-card">
+      <h2>🔎 Track your listing</h2>
+      <p class="muted">Enter your reference (e.g. KW-AB12CD) to check payment and publication status.</p>
+      <div class="ef-row">
+        <input id="trackRef" type="text" placeholder="KW-AB12CD" />
+        <button type="button" id="trackBtn" class="btn secondary">Check status</button>
+      </div>
+      <p id="trackResult" hidden></p>
     </div>
 
     <div class="pricing-grid">
