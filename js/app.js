@@ -753,6 +753,51 @@ function renderAlertBanner() {
   });
 }
 
+/* ---------- install app (PWA) ---------- */
+let deferredInstall = null;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const STANDALONE = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstall = e;
+  const btn = $("#installBtn");
+  if (btn && !STANDALONE) {
+    btn.textContent = "📲 Install KaziWave as an app";
+    btn.hidden = false;
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstall = null;
+  const btn = $("#installBtn");
+  if (btn) btn.hidden = true;
+});
+
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest("#installBtn")) return;
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    $("#installBtn").hidden = true;
+    return;
+  }
+  if (IS_IOS && !STANDALONE) {
+    alert("On iPhone/iPad: tap the Share button ⬆️ at the bottom of Safari, then choose \u201cAdd to Home Screen\u201d.");
+  }
+});
+
+if (IS_IOS && !STANDALONE) {
+  /* iOS Safari never fires beforeinstallprompt — show the button with the manual flow */
+  const btn = $("#installBtn");
+  if (btn) {
+    btn.textContent = "📲 Add KaziWave to Home Screen";
+    btn.hidden = false;
+  }
+}
+
 /* ---------- init ---------- */
 KENYA_COUNTIES.forEach((c) => {
   const opt = document.createElement("option");

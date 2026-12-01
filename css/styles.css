@@ -344,6 +344,9 @@ html[data-theme="dark"] mark { background: #6b5410; color: var(--text); }
   .affiliate-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ---------- install button ---------- */
+.install-btn { margin-top: .6rem; }
+
 /* ---------- closing soon strip ---------- */
 .closing-soon { margin: 1rem 0 .4rem; }
 .closing-title { font-size: 1rem; margin: 0 0 .5rem; }
