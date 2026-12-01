@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
-const SITE = "https://blastmugo-ops.github.io/kaziwave-";
+const SITE = "https://kaziwave.site";
 const BASE = path.join(ROOT, "..");
 const TODAY = new Date();
 
