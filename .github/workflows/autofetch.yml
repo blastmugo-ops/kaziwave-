@@ -1,0 +1,61 @@
+name: Daily job fetch
+
+on:
+  schedule:
+    - cron: "45 4 * * *" # 07:45 EAT daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-job-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: Fetch new listings
+        run: node scripts/autofetch.mjs
+
+      - name: Regenerate landing pages
+        run: node scripts/generate-pages.mjs
+
+      - name: Validate job data
+        run: |
+          node -e "
+            const fs = require('fs');
+            const src = fs.readFileSync('js/jobs.js', 'utf8') + '\nglobalThis.J = JOBS;';
+            eval(src);
+            if (!Array.isArray(J) || J.length === 0) throw new Error('No jobs defined');
+            for (const j of J) {
+              for (const k of ['id', 'title', 'company', 'county', 'category', 'description']) {
+                if (!j[k]) throw new Error('Job ' + j.id + ' missing field: ' + k);
+              }
+              if (!j.email && !j.url) throw new Error('Job ' + j.id + ' needs an application email or website URL');
+              if (!['Casual', 'Corporate', 'Government', 'NGO', 'Internship'].includes(j.category)) {
+                throw new Error('Job ' + j.id + ' has unknown category: ' + j.category);
+              }
+            }
+            const ids = new Set(J.map(j => j.id));
+            if (ids.size !== J.length) throw new Error('Duplicate job ids');
+            console.log('OK: ' + J.length + ' job listings validated');
+          "
+
+      - name: Commit and push
+        run: |
+          git config user.name "kaziwave-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new listings today"
+            exit 0
+          fi
+          git commit -m "Auto-fetch job listings $(date -u +%F)"
+          git push
