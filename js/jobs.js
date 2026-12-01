@@ -82,21 +82,6 @@ const JOBS = [
     description: "KNCPD, a semi-autonomous government agency under the National Treasury, is recruiting:\n\n• Senior Finance and Accounts Officer (Ref 07/2026)\n• Senior Office Administrator (Ref 08/2026)\n• Assistant Office Administrator (Ref 09/2026)\n\nApplications by email as directed in the advert or delivered to the Director General, Chancery Building, 4th floor, Nairobi. DEADLINE: 8 December 2026, 5:00 PM.\n\nApplicants are warned against using unofficial email addresses — follow the advert exactly. Canvassing leads to automatic disqualification."
   },
   {
-    id: "kw-035",
-    title: "16 Vacancies: Senior Management, Technical & Audit Roles",
-    company: "NTSA — National Transport and Safety Authority",
-    county: "Nairobi",
-    category: "Government",
-    type: "Permanent & Pensionable",
-    salary: "NTSA Grade 2–7 scales",
-    posted: "2026-11-26",
-    deadline: "2026-12-01",
-    url: "https://www.ntsa.go.ke/",
-    source: "MyGov (Nov 2026)",
-    featured: false,
-    description: "NTSA advertised 16 vacancies across senior management, technical and audit functions — from Director of Road Safety, Registration and Licensing (Grade NTSA 2) down to Audit Officer I (Grade NTSA 7).\n\nDEADLINE: 1 December 2026, 5:00 PM.\n\nApplication is FREE."
-  },
-  {
     id: "kw-036",
     title: "KDF December Recruitment: GSO Cadets, Specialist Officers, Tradesmen & General Duty Recruits",
     company: "Kenya Defence Forces — Ministry of Defence",

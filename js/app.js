@@ -10,7 +10,10 @@ const MPESA_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
 const STORAGE_KEYS = {
   saved: "kaziwave_saved_jobs",
   theme: "kaziwave_theme",
-  profile: "kaziwave_profile"
+  profile: "kaziwave_profile",
+  status: "kaziwave_app_status",
+  alerts: "kaziwave_alerts",
+  lastVisit: "kaziwave_last_visit"
 };
 
 const AFFILIATE_LINKS = [
@@ -43,6 +46,18 @@ function updateSavedBadge() {
   const badge = $("#savedCount");
   badge.textContent = n;
   badge.hidden = n === 0;
+}
+
+const STATUS_META = {
+  applied: { emoji: "\u2705", label: "Applied" },
+  interviewing: { emoji: "🎯", label: "Interview" }
+};
+
+function jobStatus(id) { return loadJSON(STORAGE_KEYS.status, {})[id] || ""; }
+function setJobStatus(id, status) {
+  const all = loadJSON(STORAGE_KEYS.status, {});
+  if (all[id] === status) delete all[id]; else all[id] = status;
+  saveJSON(STORAGE_KEYS.status, all);
 }
 
 function daysAgo(dateStr) {
@@ -79,6 +94,13 @@ function escapeHTML(str) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function highlight(text, q) {
+  const safe = escapeHTML(text);
+  if (!q) return safe;
+  const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp(`(${esc})`, "gi"), "<mark>$1</mark>");
+}
+
 /* ---------- theme ---------- */
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -104,6 +126,7 @@ $$('[data-view="home"]').forEach((b) =>
 
 /* ---------- filters ---------- */
 let activeCategory = "";
+let activeCompany = "";
 
 const countySelect = $("#countyFilter");
 KENYA_COUNTIES.forEach((c) => {
@@ -114,6 +137,7 @@ KENYA_COUNTIES.forEach((c) => {
 
 $("#searchInput").addEventListener("input", renderJobs);
 countySelect.addEventListener("change", renderJobs);
+$("#sortSelect").addEventListener("change", renderJobs);
 $$("#categoryChips .chip").forEach((chip) =>
   chip.addEventListener("click", () => {
     activeCategory = chip.dataset.cat;
@@ -124,6 +148,7 @@ $$("#categoryChips .chip").forEach((chip) =>
 function filteredJobs() {
   const q = $("#searchInput").value.trim().toLowerCase();
   const county = countySelect.value;
+  const sortMode = $("#sortSelect").value;
   return JOBS.filter((j) => {
     const matchQ = !q ||
       j.title.toLowerCase().includes(q) ||
@@ -131,29 +156,44 @@ function filteredJobs() {
       (j.description || "").toLowerCase().includes(q);
     const matchCounty = !county || j.county === county || (j.county || "").includes(county) || j.county === "Nationwide";
     const matchCat = !activeCategory || j.category === activeCategory;
-    return matchQ && matchCounty && matchCat;
-  }).sort((a, b) =>
-    (isClosed(a) ? 1 : 0) - (isClosed(b) ? 1 : 0) ||
-    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
-    new Date(b.posted) - new Date(a.posted));
+    const matchCompany = !activeCompany || j.company === activeCompany;
+    return matchQ && matchCounty && matchCat && matchCompany;
+  }).sort((a, b) => {
+    const closedDiff = (isClosed(a) ? 1 : 0) - (isClosed(b) ? 1 : 0);
+    if (sortMode === "newest") return closedDiff || new Date(b.posted) - new Date(a.posted);
+    if (sortMode === "closing") {
+      const da = a.deadline ? daysUntil(a.deadline) : 9999;
+      const db = b.deadline ? daysUntil(b.deadline) : 9999;
+      return closedDiff || da - db;
+    }
+    return closedDiff || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(b.posted) - new Date(a.posted);
+  });
 }
 
 /* ---------- rendering ---------- */
 function jobCardHTML(job) {
   const saved = isSaved(job.id);
+  const q = $("#searchInput").value.trim();
+  const st = jobStatus(job.id);
+  const isNew = (Date.now() - new Date(job.posted + "T12:00:00").getTime()) < 2 * 86400000 && !isClosed(job);
   return `
   <article class="job-card ${job.featured ? "featured" : ""} ${isClosed(job) ? "closed" : ""}" data-id="${job.id}" tabindex="0" role="button"
            aria-label="View details for ${escapeHTML(job.title)}">
     ${job.featured && !isClosed(job) ? '<span class="featured-badge">⭐ FEATURED</span>' : ""}
+    ${isNew ? '<span class="new-badge">NEW</span>' : ""}
     <div class="job-top">
-      <h3 class="job-title">${escapeHTML(job.title)}</h3>
-      <button class="save-btn" data-save="${job.id}" aria-label="${saved ? "Unsave" : "Save"} job">${saved ? "❤️" : "🤍"}</button>
+      <h3 class="job-title">${highlight(job.title, q)}</h3>
+      <span class="card-actions">
+        <button class="save-btn" data-share="${job.id}" aria-label="Share this job on WhatsApp">↗</button>
+        <button class="save-btn" data-save="${job.id}" aria-label="${saved ? "Unsave" : "Save"} job">${saved ? "❤️" : "🤍"}</button>
+      </span>
     </div>
-    <div class="company">${escapeHTML(job.company)}</div>
+    <button class="company company-link" data-company="${escapeHTML(job.company)}">${highlight(job.company, q)}</button>
     <div class="job-meta">
       <span class="tag cat-${job.category}">${escapeHTML(job.category)}</span>
       <span class="tag">📍 ${escapeHTML(job.county)}</span>
       ${deadlineBadgeHTML(job)}
+      ${st ? `<span class="tag status-tag status-${st}">${STATUS_META[st].emoji} ${STATUS_META[st].label}</span>` : ""}
     </div>
     ${job.salary ? `<div class="salary">${escapeHTML(job.salary)}</div>` : ""}
     <div class="posted">${escapeHTML(daysAgo(job.posted))} · Source: ${escapeHTML(job.source || "KaziWave")}</div>
@@ -185,6 +225,39 @@ document.addEventListener("click", (e) => {
     toggleSaved(saveBtn.dataset.save);
     renderJobs();
     if (!$("#view-saved").hidden) renderSavedJobs();
+    return;
+  }
+  const statusBtn = e.target.closest("[data-status]");
+  if (statusBtn) {
+    setJobStatus(statusBtn.dataset.job, statusBtn.dataset.status);
+    const now = jobStatus(statusBtn.dataset.job);
+    statusBtn.parentElement.querySelectorAll("[data-status]").forEach((b) =>
+      b.classList.toggle("track-on", b.dataset.status === now));
+    renderJobs();
+    if (!$("#view-saved").hidden) renderSavedJobs();
+    return;
+  }
+  const shareBtn = e.target.closest("[data-share]");
+  if (shareBtn) {
+    e.stopPropagation();
+    const job = JOBS.find((j) => j.id === shareBtn.dataset.share);
+    if (job) window.open(`https://wa.me/?text=${encodeURIComponent(`${job.title} — ${job.company} via KaziWave`)}%20${encodeURIComponent(jobURL(job))}`, "_blank", "noopener");
+    return;
+  }
+  const companyBtn = e.target.closest("[data-company]");
+  if (companyBtn) {
+    e.stopPropagation();
+    activeCompany = companyBtn.dataset.company;
+    showView("home");
+    renderCompanyPill();
+    renderJobs();
+    return;
+  }
+  const clearBtn = e.target.closest("#clearCompany");
+  if (clearBtn) {
+    activeCompany = "";
+    renderCompanyPill();
+    renderJobs();
     return;
   }
   const card = e.target.closest(".job-card");
@@ -220,6 +293,8 @@ function openJobModal(id, fromHash = false) {
   if (!fromHash) history.replaceState(null, "", `#/job/${job.id}`);
   const saved = isSaved(job.id);
   const closed = isClosed(job);
+  const st = jobStatus(job.id);
+  const similar = JOBS.filter((j) => j.id !== job.id && j.category === job.category && !isClosed(j)).slice(0, 3);
   const shareText = encodeURIComponent(`${job.title} — ${job.company} (${job.county}) via KaziWave`);
   $("#modalBody").innerHTML = `
     <h2 id="modalTitle">${escapeHTML(job.title)}</h2>
@@ -244,6 +319,11 @@ function openJobModal(id, fromHash = false) {
       <a class="btn ghost" href="https://wa.me/?text=${shareText}%20${encodeURIComponent(jobURL(job))}" target="_blank" rel="noopener">↗ Share on WhatsApp</a>
       <button class="btn ghost" id="copyLinkBtn" data-link="${escapeHTML(jobURL(job))}">🔗 Copy link</button>
     </div>
+    <div class="track-row">
+      <span class="hint">My status:</span>
+      ${Object.keys(STATUS_META).map((k) => `<button class="btn ghost track-btn ${st === k ? "track-on" : ""}" data-status="${k}" data-job="${job.id}">${STATUS_META[k].emoji} ${STATUS_META[k].label}</button>`).join("")}
+    </div>
+    ${similar.length ? `<h3 class="similar-title">Similar jobs</h3><div class="job-grid similar-grid">${similar.map(jobCardHTML).join("")}</div>` : ""}
     <div class="pay-warning">⚠️ NEVER PAY any fee to get this job. KaziWave and legitimate employers do not charge job seekers. Report demands for money immediately.</div>
     <p class="source-note">${job.email ? "Applications go directly to the employer&#39;s email above. " : "You will be redirected to the employer&#39;s official website. "}Attach your CV and passport photo from the "My CV" tab where required.${job.url ? `<br>Official listing: <a href="${escapeHTML(job.url)}" target="_blank" rel="noopener">${escapeHTML(job.url)}</a>` : ""}</p>`;
   $("#jobModal").hidden = false;
@@ -459,12 +539,74 @@ $("#clearAll").addEventListener("click", () => {
   location.reload();
 });
 
+/* ---------- stats bar ---------- */
+function renderStatsBar() {
+  const live = JOBS.filter((j) => !isClosed(j)).length;
+  const counties = new Set(JOBS.map((j) => j.county)).size;
+  $("#statsBar").innerHTML = `📋 <strong>${live}</strong> live jobs \u00b7 🗺 <strong>${counties}</strong> counties \u00b7 🆕 updated daily`;
+}
+
+/* ---------- company filter pill ---------- */
+function renderCompanyPill() {
+  const pill = $("#companyPill");
+  if (!activeCompany) { pill.hidden = true; return; }
+  pill.innerHTML = `🏢 Jobs at <strong>${escapeHTML(activeCompany)}</strong> <button id="clearCompany" class="pill-x" aria-label="Clear company filter">\u2715</button>`;
+  pill.hidden = false;
+}
+
+/* ---------- job alerts (on-device) ---------- */
+function getAlertPrefs() { return loadJSON(STORAGE_KEYS.alerts, null); }
+
+function renderAlertUI() {
+  const prefs = getAlertPrefs();
+  $("#alertToggle").textContent = prefs ? "🔔 Alerts on \u2014 tap to turn off" : "🔔 Alert me about these jobs";
+  $("#alertToggle").classList.toggle("alert-on", !!prefs);
+  $("#alertHint").textContent = prefs
+    ? `Watching: ${prefs.cat || "All categories"} \u00b7 ${prefs.county || "All counties"} \u2014 new matches show here next visit`
+    : "Set once \u2014 we show new matches each time you return (on this device).";
+}
+
+$("#alertToggle").addEventListener("click", () => {
+  if (getAlertPrefs()) localStorage.removeItem(STORAGE_KEYS.alerts);
+  else saveJSON(STORAGE_KEYS.alerts, { county: countySelect.value, cat: activeCategory });
+  renderAlertUI();
+});
+
+function renderAlertBanner() {
+  const prefs = getAlertPrefs();
+  const last = loadJSON(STORAGE_KEYS.lastVisit, 0);
+  if (!prefs || !last) return;
+  const newMatches = JOBS.filter((j) => {
+    if (new Date(j.posted + "T12:00:00").getTime() <= last || isClosed(j)) return false;
+    const matchCounty = !prefs.county || j.county === prefs.county || j.county === "Nationwide";
+    const matchCat = !prefs.cat || j.category === prefs.cat;
+    return matchCounty && matchCat;
+  });
+  if (!newMatches.length) return;
+  const banner = $("#alertBanner");
+  banner.innerHTML = `🔔 <strong>${newMatches.length} new job${newMatches.length === 1 ? "" : "s"}</strong> match your alert \u2014 ${escapeHTML(newMatches.slice(0, 3).map((j) => j.title).join(" \u00b7 "))} <button id="showMatches" class="btn primary">Show them</button>`;
+  banner.hidden = false;
+  $("#showMatches").addEventListener("click", () => {
+    countySelect.value = prefs.county || "";
+    activeCategory = prefs.cat || "";
+    $$("#categoryChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCategory));
+    renderJobs();
+    banner.hidden = true;
+    window.scrollTo({ top: 0 });
+  });
+}
+
 /* ---------- init ---------- */
 if (MPESA_API_BASE) $("#payRow").hidden = false;
 
+renderStatsBar();
+renderAlertBanner();
+saveJSON(STORAGE_KEYS.lastVisit, Date.now());
 loadProfile();
 updateSavedBadge();
 renderJobs();
+renderAlertUI();
+renderCompanyPill();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});

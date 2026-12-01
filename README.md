@@ -24,6 +24,17 @@ offline and installs as an app ("Add to Home Screen"). Hosted on GitHub Pages.
 | Featured listings | `featured: true` jobs + ⭐ strip + employer pricing + request form |
 | Affiliate links | `AFFILIATE_LINKS` array in `js/app.js` (uses `rel="sponsored"`) — Jumia KOL setup below |
 
+### On-device features & new pages
+
+- **Sort & highlight** — "Sort: Featured / Newest / Closing soon" dropdown; search terms highlighted in results.
+- **Application tracking** — mark any job ✅ Applied / 🎯 Interview from the detail modal; status shows on cards and in the Saved tab (`kaziwave_app_status`).
+- **Job alerts (on-device)** — "🔔 Alert me" stores your county/category; on your next visit a banner lists new matches since your last visit (`kaziwave_alerts`, `kaziwave_last_visit`).
+- **Company filter** — tap a company name on any card to see all its open roles.
+- **Similar jobs** — up to 3 same-category jobs shown inside the detail modal.
+- **Stats bar** — live jobs / counties / updated-daily line in the hero.
+- **[cv.html](cv.html)** — free CV builder: live preview, saves draft on-device, Print → Save as PDF.
+- **[guides.html](guides.html)** — scam-spotting, applying well, government-application checklist, interview basics, employee rights.
+
 ### Affiliate links (Jumia KOL)
 
 The "Boost your chances" section is powered by `AFFILIATE_LINKS` in `js/app.js`.

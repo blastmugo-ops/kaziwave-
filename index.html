@@ -59,6 +59,7 @@
     <div class="hero">
       <h1>Find your next job in <span class="accent">Kenya</span></h1>
       <p class="hero-sub">Casual work, corporate roles, government & NGO vacancies — updated daily from newspapers, boards and employer sites.</p>
+      <p class="stats-bar" id="statsBar"></p>
       <a class="btn primary hero-cta" href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">📲 Join our WhatsApp Channel for daily job alerts</a>
     </div>
 
@@ -67,6 +68,11 @@
         <input id="searchInput" type="search" placeholder="🔍 Job title or company…" aria-label="Search job title or company" />
         <select id="countyFilter" aria-label="Filter by county">
           <option value="">All 47 Counties</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort jobs">
+          <option value="featured">Sort: Featured first</option>
+          <option value="newest">Sort: Newest first</option>
+          <option value="closing">Sort: Closing soon</option>
         </select>
       </div>
       <div class="chip-row" id="categoryChips">
@@ -78,13 +84,20 @@
         <button class="chip" data-cat="Internship">Internship / Graduate</button>
       </div>
       <div class="results-meta"><span id="resultCount">0</span> jobs found</div>
+      <div class="alert-row">
+        <button id="alertToggle" class="btn ghost alert-btn">🔔 Alert me about these jobs</button>
+        <span class="hint" id="alertHint"></span>
+      </div>
     </div>
+
+    <div id="alertBanner" class="alert-banner" hidden></div>
 
     <div id="featuredStrip" class="featured-strip" hidden>
       <h2 class="section-title">⭐ Featured Listings</h2>
       <div id="featuredCards" class="job-grid"></div>
     </div>
 
+    <div id="companyPill" class="company-pill" hidden></div>
     <div id="jobGrid" class="job-grid" aria-live="polite"></div>
     <div id="emptyState" class="empty-state" hidden>
       <p class="empty-emoji">🗂️</p>
@@ -132,6 +145,9 @@
 
 <!-- ============ PROFILE / UPLOADS VIEW ============ -->
 <section id="view-profile" class="view" hidden>
+  <div class="container narrow">
+    <a class="btn secondary cv-cta" href="cv.html">🛠️ Free CV Builder — make a clean CV in minutes</a>
+  </div>
   <div class="container narrow">
     <h1>📄 My CV & Passport Photo</h1>
     <p class="muted">
@@ -270,7 +286,7 @@
     <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
     <p class="muted">Jobs are sourced from newspapers (Daily Nation, The Standard), company career pages, government portals and NGO boards. Always apply via the official email listed.</p>
     <p class="muted">⚠️ KaziWave will NEVER ask job seekers for money. Report fraud: <a href="https://wa.me/254799891192" target="_blank" rel="noopener">+254 799 891 192</a> · Get daily alerts: <a href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">WhatsApp Channel</a></p>
-    <p class="muted"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+    <p class="muted"><a href="cv.html">Free CV Builder</a> · <a href="guides.html">Job Guides</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
   </div>
 </footer>
 
