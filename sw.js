@@ -1,4 +1,4 @@
-const CACHE = "kaziwave-v6";
+const CACHE = "kaziwave-v7";
 const ASSETS = [
   "./",
   "index.html",
