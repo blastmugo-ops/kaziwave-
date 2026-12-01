@@ -16,7 +16,7 @@ const STORAGE_KEYS = {
 const AFFILIATE_LINKS = [
   { emoji: "📝", title: "Professional CV Templates", desc: "Kenyan-style CVs that pass ATS screening", url: "https://www.canva.com/cv-templates/" },
   { emoji: "🎓", title: "Free Online Courses", desc: "Upskill with certificates employers recognise", url: "https://www.classcentral.com/" },
-  { emoji: "💻", title: "Affordable Laptops", desc: "Refurbished laptops from KSh 9,500 — Jumia deals", url: "https://www.jumia.co.ke/laptops/" }
+  { emoji: "💻", title: "Affordable Laptops", desc: "Refurbished laptops from KSh 9,500 — Jumia deals", url: "https://jforce.jumia.co.ke/s/PZSczde" }
 ];
 
 /* ---------- helpers ---------- */
