@@ -4,7 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KaziWave — Jobs in Kenya | Casual, Corporate, Government & NGO Jobs</title>
-<meta name="description" content="KaziWave lists real jobs across all 47 Kenyan counties — casual, corporate, government and NGO jobs. Apply directly by email. Never pay to get a job." />
+<meta name="description" content="KaziWave lists real, verified jobs across all 47 Kenyan counties — casual, corporate, government and NGO jobs. Apply free by email or on official portals. Never pay to get a job." />
+<meta name="theme-color" content="#0a7d4f" />
+<link rel="canonical" href="https://blastmugo-ops.github.io/kaziwave-/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KaziWave" />
+<meta property="og:title" content="KaziWave — Jobs in Kenya" />
+<meta property="og:description" content="Real, verified jobs across all 47 Kenyan counties — casual, corporate, government and NGO. Apply free. Never pay to get a job." />
+<meta property="og:url" content="https://blastmugo-ops.github.io/kaziwave-/" />
+<meta property="og:image" content="https://blastmugo-ops.github.io/kaziwave-/assets/icon-512.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KaziWave — Jobs in Kenya" />
+<meta name="twitter:description" content="Real, verified jobs across all 47 Kenyan counties. Apply free. Never pay to get a job." />
+<meta name="twitter:image" content="https://blastmugo-ops.github.io/kaziwave-/assets/icon-512.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
@@ -171,6 +185,28 @@
     <h1>📢 Hire on KaziWave</h1>
     <p class="muted">Reach thousands of job seekers across all 47 counties.</p>
 
+    <div class="employer-form-card">
+      <h2>✍️ Request a listing</h2>
+      <p class="muted">Fill this in and we'll send your listing live — usually within 24 hours.</p>
+      <form id="employerForm">
+        <input id="efCompany" type="text" placeholder="Company / Organisation name" required />
+        <input id="efContact" type="text" placeholder="Contact person" required />
+        <input id="efEmail" type="email" placeholder="Email address" required />
+        <input id="efPhone" type="tel" placeholder="Phone / WhatsApp number" required />
+        <select id="efPackage" required>
+          <option value="Standard Listing (KSh 1,000)">Standard Listing — KSh 1,000 (30 days)</option>
+          <option value="Featured Listing (KSh 3,500)">⭐ Featured Listing — KSh 3,500 (top of page + WhatsApp)</option>
+          <option value="Bulk / Agency (custom)">Bulk / Agency — custom quote</option>
+        </select>
+        <textarea id="efDetails" rows="4" placeholder="Job title(s), county/counties, key requirements, how candidates should apply…" required></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">✉️ Send request by Email</button>
+          <button type="button" id="efWhatsapp" class="btn secondary">💬 Send via WhatsApp</button>
+        </div>
+      </form>
+      <p class="hint">Payment is arranged only after we confirm your listing. Job seekers: applying is always free.</p>
+    </div>
+
     <div class="pricing-grid">
       <div class="price-card">
         <h3>Standard Listing</h3>
@@ -229,6 +265,7 @@
     <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
     <p class="muted">Jobs are sourced from newspapers (Daily Nation, The Standard), company career pages, government portals and NGO boards. Always apply via the official email listed.</p>
     <p class="muted">⚠️ KaziWave will NEVER ask job seekers for money. Report fraud: <a href="https://wa.me/254799891192" target="_blank" rel="noopener">+254 799 891 192</a> · Get daily alerts: <a href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">WhatsApp Channel</a></p>
+    <p class="muted"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
   </div>
 </footer>
 

@@ -13,6 +13,8 @@ for (const j of J) {
     throw new Error(`Job ${j.id} has unknown category: ${j.category}`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(j.posted)) throw new Error(`Job ${j.id} has bad posted date: ${j.posted}`);
+  if (j.deadline && !/^\d{4}-\d{2}-\d{2}$/.test(j.deadline)) throw new Error(`Job ${j.id} has bad deadline: ${j.deadline}`);
+  if (j.url && !/^https:\/\//.test(j.url)) throw new Error(`Job ${j.id} url must be https`);
 }
 const ids = new Set(J.map(j => j.id));
 if (ids.size !== J.length) throw new Error("Duplicate job ids");

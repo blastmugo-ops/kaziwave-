@@ -49,6 +49,27 @@ function daysAgo(dateStr) {
   return `Posted ${days} days ago`;
 }
 
+function formatDate(dateStr) {
+  return new Date(dateStr + "T12:00:00").toLocaleDateString("en-KE",
+    { day: "numeric", month: "short", year: "numeric" });
+}
+
+function isClosed(job) {
+  return job.deadline ? new Date(job.deadline + "T23:59:59") < new Date() : false;
+}
+
+function daysUntil(dateStr) {
+  return Math.ceil((new Date(dateStr + "T23:59:59") - Date.now()) / 86400000);
+}
+
+function deadlineBadgeHTML(job) {
+  if (!job.deadline) return "";
+  if (isClosed(job)) return '<span class="tag closed-tag">Applications closed</span>';
+  const d = daysUntil(job.deadline);
+  const cls = d <= 5 ? "tag urgent-tag" : "tag";
+  return `<span class="${cls}">⏰ Closes ${formatDate(job.deadline)}</span>`;
+}
+
 function escapeHTML(str) {
   return String(str).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -107,16 +128,19 @@ function filteredJobs() {
     const matchCounty = !county || j.county === county || (j.county || "").includes(county) || j.county === "Nationwide";
     const matchCat = !activeCategory || j.category === activeCategory;
     return matchQ && matchCounty && matchCat;
-  }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(b.posted) - new Date(a.posted));
+  }).sort((a, b) =>
+    (isClosed(a) ? 1 : 0) - (isClosed(b) ? 1 : 0) ||
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    new Date(b.posted) - new Date(a.posted));
 }
 
 /* ---------- rendering ---------- */
 function jobCardHTML(job) {
   const saved = isSaved(job.id);
   return `
-  <article class="job-card ${job.featured ? "featured" : ""}" data-id="${job.id}" tabindex="0" role="button"
+  <article class="job-card ${job.featured ? "featured" : ""} ${isClosed(job) ? "closed" : ""}" data-id="${job.id}" tabindex="0" role="button"
            aria-label="View details for ${escapeHTML(job.title)}">
-    ${job.featured ? '<span class="featured-badge">⭐ FEATURED</span>' : ""}
+    ${job.featured && !isClosed(job) ? '<span class="featured-badge">⭐ FEATURED</span>' : ""}
     <div class="job-top">
       <h3 class="job-title">${escapeHTML(job.title)}</h3>
       <button class="save-btn" data-save="${job.id}" aria-label="${saved ? "Unsave" : "Save"} job">${saved ? "❤️" : "🤍"}</button>
@@ -125,7 +149,7 @@ function jobCardHTML(job) {
     <div class="job-meta">
       <span class="tag cat-${job.category}">${escapeHTML(job.category)}</span>
       <span class="tag">📍 ${escapeHTML(job.county)}</span>
-      ${job.type ? `<span class="tag">${escapeHTML(job.type)}</span>` : ""}
+      ${deadlineBadgeHTML(job)}
     </div>
     ${job.salary ? `<div class="salary">${escapeHTML(job.salary)}</div>` : ""}
     <div class="posted">${escapeHTML(daysAgo(job.posted))} · Source: ${escapeHTML(job.source || "KaziWave")}</div>
@@ -182,10 +206,17 @@ function applyMailto(job) {
   return `mailto:${job.email}?subject=${subject}&body=${body}`;
 }
 
-function openJobModal(id) {
+function jobURL(job) {
+  return `${location.origin}${location.pathname}#/job/${job.id}`;
+}
+
+function openJobModal(id, fromHash = false) {
   const job = JOBS.find((j) => j.id === id);
   if (!job) return;
+  if (!fromHash) history.replaceState(null, "", `#/job/${job.id}`);
   const saved = isSaved(job.id);
+  const closed = isClosed(job);
+  const shareText = encodeURIComponent(`${job.title} — ${job.company} (${job.county}) via KaziWave`);
   $("#modalBody").innerHTML = `
     <h2 id="modalTitle">${escapeHTML(job.title)}</h2>
     <div class="company">${escapeHTML(job.company)}</div>
@@ -193,7 +224,8 @@ function openJobModal(id) {
       <span class="tag cat-${job.category}">${escapeHTML(job.category)}</span>
       <span class="tag">📍 ${escapeHTML(job.county)}</span>
       ${job.type ? `<span class="tag">${escapeHTML(job.type)}</span>` : ""}
-      ${job.featured ? '<span class="tag">⭐ Featured</span>' : ""}
+      ${job.featured && !closed ? '<span class="tag">⭐ Featured</span>' : ""}
+      ${deadlineBadgeHTML(job)}
     </div>
     ${job.salary ? `<div class="salary">💰 ${escapeHTML(job.salary)}</div>` : ""}
     <p class="posted">${escapeHTML(daysAgo(job.posted))} · Source: ${escapeHTML(job.source || "KaziWave")}</p>
@@ -204,8 +236,12 @@ function openJobModal(id) {
       <button class="btn secondary" data-save="${job.id}" id="modalSaveBtn">${saved ? "❤️ Saved" : "🤍 Save Job"}</button>
       <a class="btn ghost" href="${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(`Hi KaziWave, I have a question about the job: ${job.title} (${job.company})`)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
     </div>
+    <div class="share-row">
+      <a class="btn ghost" href="https://wa.me/?text=${shareText}%20${encodeURIComponent(jobURL(job))}" target="_blank" rel="noopener">↗ Share on WhatsApp</a>
+      <button class="btn ghost" id="copyLinkBtn" data-link="${escapeHTML(jobURL(job))}">🔗 Copy link</button>
+    </div>
     <div class="pay-warning">⚠️ NEVER PAY any fee to get this job. KaziWave and legitimate employers do not charge job seekers. Report demands for money immediately.</div>
-    <p class="source-note">Applications go directly to the employer's email above. Attach your CV and passport photo from the "My CV" tab.</p>`;
+    <p class="source-note">${job.email ? "Applications go directly to the employer&#39;s email above. " : "You will be redirected to the employer&#39;s official website. "}Attach your CV and passport photo from the "My CV" tab where required.${job.url ? `<br>Official listing: <a href="${escapeHTML(job.url)}" target="_blank" rel="noopener">${escapeHTML(job.url)}</a>` : ""}</p>`;
   $("#jobModal").hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -213,7 +249,23 @@ function openJobModal(id) {
 function closeModal() {
   $("#jobModal").hidden = true;
   document.body.style.overflow = "";
+  if (location.hash.startsWith("#/job/")) history.replaceState(null, "", location.pathname + location.search);
 }
+
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/^#\/job\/(.+)$/);
+  if (m) openJobModal(m[1], true);
+  else if (!$("#jobModal").hidden) $("#jobModal").hidden = true, document.body.style.overflow = "";
+});
+
+document.addEventListener("click", (e) => {
+  const copyBtn = e.target.closest("#copyLinkBtn");
+  if (copyBtn && navigator.clipboard) {
+    navigator.clipboard.writeText(copyBtn.dataset.link);
+    copyBtn.textContent = "✅ Copied!";
+    setTimeout(() => (copyBtn.textContent = "🔗 Copy link"), 2000);
+  }
+});
 $("#closeModal").addEventListener("click", closeModal);
 $("#jobModal").addEventListener("click", (e) => { if (e.target.id === "jobModal") closeModal(); });
 
@@ -302,6 +354,31 @@ $("#removeResume").addEventListener("click", () => {
   $("#resumeInput").value = "";
 });
 
+/* ---------- employer listing request ---------- */
+function employerRequestText() {
+  return [
+    `Company: ${$("#efCompany").value.trim()}`,
+    `Contact: ${$("#efContact").value.trim()}`,
+    `Email: ${$("#efEmail").value.trim()}`,
+    `Phone: ${$("#efPhone").value.trim()}`,
+    `Package: ${$("#efPackage").value}`,
+    "",
+    "Job details:",
+    $("#efDetails").value.trim()
+  ].join("\n");
+}
+
+$("#employerForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  location.href = `mailto:employers@kaziwave.co.ke?subject=${
+    encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${$("#efPackage").value.split(" (")[0]})`)
+  }&body=${encodeURIComponent(employerRequestText())}`;
+});
+
+$("#efWhatsapp").addEventListener("click", () => {
+  window.open(`${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(employerRequestText())}`, "_blank", "noopener");
+});
+
 $("#clearAll").addEventListener("click", () => {
   if (!confirm("Delete saved jobs, CV, photo and profile from this device?")) return;
   Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
@@ -312,3 +389,10 @@ $("#clearAll").addEventListener("click", () => {
 loadProfile();
 updateSavedBadge();
 renderJobs();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+const hashJob = location.hash.match(/^#\/job\/(.+)$/);
+if (hashJob) openJobModal(decodeURIComponent(hashJob[1]), true);
