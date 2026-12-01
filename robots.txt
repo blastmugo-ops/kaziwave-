@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blastmugo-ops.github.io/kaziwave-/sitemap.xml

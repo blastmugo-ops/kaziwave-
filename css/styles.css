@@ -252,6 +252,34 @@ html[data-theme="dark"] .tag { filter: brightness(.85); color: var(--text); }
 }
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.4rem 0 5rem; font-size: .85rem; }
 
+/* ---------- deadlines, closed jobs, share, forms ---------- */
+.job-card.closed { opacity: .55; }
+.job-card.closed .job-title { text-decoration: line-through; }
+.closed-tag { background: #fdecea !important; color: #b3261e !important; border-color: #b3261e !important; }
+.urgent-tag { background: #fff0d6 !important; color: #9a5b00 !important; border-color: #f5a623 !important; }
+html[data-theme="dark"] .closed-tag { filter: none; }
+.share-row { display: flex; gap: .6rem; margin-top: .7rem; flex-wrap: wrap; }
+.share-row .btn { flex: 1; min-width: 150px; padding: .55rem .8rem; font-size: .85rem; }
+.hero-cta { margin-top: .9rem; }
+.employer-form-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.2rem; margin: 1.2rem 0;
+}
+.employer-form-card h2 { margin-top: 0; }
+.employer-form-card input, .employer-form-card select, .employer-form-card textarea {
+  width: 100%; padding: .8rem 1rem; margin-bottom: .7rem; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 1rem;
+  font-family: inherit;
+}
+.employer-form-card textarea { resize: vertical; }
+.form-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.form-actions .btn { flex: 1; min-width: 160px; }
+.legal-page { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.legal-page h1 { margin-top: 0; }
+.legal-page h2 { margin-top: 1.4rem; font-size: 1.05rem; }
+.legal-page p, .legal-page li { font-size: .95rem; }
+.legal-top { display: inline-block; margin-bottom: 1rem; }
+
 /* ---------- small screens up ---------- */
 @media (min-width: 600px) {
   .search-row { flex-direction: row; }

@@ -1,12 +1,13 @@
 # KaziWave 🌊 — Jobs for every Kenyan
 
-A mobile-first jobs website for Kenya: search by **job title or company**, filter by **county**
-(all 47), tap a card to see full details, **apply by email**, **save jobs** to your device, and a
-prominent **"Never pay to get a job"** scam warning. Includes light/dark mode, CV + passport photo
-upload (stored on-device), paid featured listings for employers, and an affiliate links section.
+A mobile-first, installable jobs website for Kenya: search by **job title or company**, filter by
+**county** (all 47), tap a card for details, **apply free** by email or on the employer's official
+portal, and **save jobs** to your device — with a prominent **"Never pay to get a job"** scam
+warning. Includes light/dark mode, CV + passport photo upload (stored on-device), deadline badges,
+shareable job links, paid featured listings for employers, and an affiliate links section.
 
-Built as a dependency-free static site — plain HTML/CSS/JS. Open `index.html` in any browser or
-host it on GitHub Pages / Netlify / any static host.
+Built as a dependency-free static site — plain HTML/CSS/JS, plus a service worker so it works
+offline and installs as an app ("Add to Home Screen"). Hosted on GitHub Pages.
 
 ## Features
 | Feature | Where |
@@ -20,9 +21,14 @@ host it on GitHub Pages / Netlify / any static host.
 | Never-pay warning | Red banner site-wide + inside every job modal |
 | Light/Dark mode | Toggle in header, remembers choice, follows system default |
 | Small screens | Mobile-first CSS; cards grid grows on tablet/desktop |
-| Featured listings | `featured: true` jobs + ⭐ strip + employer pricing page |
+| Featured listings | `featured: true` jobs + ⭐ strip + employer pricing + request form |
 | Affiliate links | `AFFILIATE_LINKS` array in `js/app.js` (uses `rel="sponsored"`) |
 | CV & passport upload | "My CV" tab — files stay on the device (localStorage) |
+| Job permalinks | `#/job/<id>` — shareable, WhatsApp-friendly; Share + Copy link buttons |
+| Deadlines | `deadline` field → badge on cards/modal; expired jobs show "Applications closed" |
+| PWA / offline | `manifest.json` + `sw.js` — installable, cached for offline use |
+| SEO / social | Open Graph + Twitter meta, sitemap.xml, robots.txt |
+| Legal | `privacy.html` + `terms.html` (linked in footer) |
 
 ## Sourcing real jobs
 Listings live in `js/jobs.js` (documented format at the top of the file). Each job needs an
