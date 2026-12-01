@@ -32,6 +32,12 @@
     .st-published { background: var(--primary-soft); color: var(--primary); }
     .st-rejected { background: var(--danger-soft); color: var(--danger); }
     .refresh-row { display: flex; gap: .6rem; align-items: center; margin: 1rem 0; }
+    .digest-row { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0; }
+    #digestPreview {
+      width: 100%; min-height: 220px; padding: .8rem 1rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface-2); color: var(--text);
+      font: .85rem/1.5 ui-monospace, monospace; resize: vertical; margin-top: .4rem;
+    }
   </style>
 </head>
 <body>
@@ -61,6 +67,18 @@
       <button id="logoutBtn" class="btn ghost">Lock again</button>
     </div>
 
+    <div class="token-card" id="digestCard">
+      <h2 style="margin:0 0 .3rem;font-size:1.05rem;">📢 WhatsApp Channel post</h2>
+      <p class="muted">One tap builds today’s channel post from the live job board (verified listings + newly published paid listings). Copy it, then paste into your channel — WhatsApp has no auto-post API, so this is the fastest safe route.</p>
+      <div class="digest-row">
+        <button id="digestCopy" class="btn primary">📋 Copy channel post</button>
+        <button id="digestShow" class="btn secondary">👁 Preview</button>
+        <a class="btn ghost" href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">Open channel ↗</a>
+      </div>
+      <textarea id="digestPreview" readonly hidden></textarea>
+      <p class="hint" id="digestNote"></p>
+    </div>
+
     <div id="listingList"></div>
   </main>
 
@@ -71,8 +89,10 @@
     </div>
   </footer>
 
+  <script src="js/jobs.js"></script>
   <script>
     const API = "https://kaziwave.blastmugo.workers.dev";
+    const SITE_URL = "https://blastmugo-ops.github.io/kaziwave-/";
     const $ = (s) => document.querySelector(s);
 
     const STATUS_LABEL = {
@@ -161,6 +181,84 @@
         $("#listingList").innerHTML = "";
         $("#refreshRow").hidden = true;
       }
+    });
+
+    async function buildDigest() {
+      const paid = [];
+      try {
+        const res = await fetch(`${API}/api/listings/published`);
+        const data = await res.json();
+        if (res.ok && data.ok) for (const l of (data.listings || [])) {
+          paid.push({
+            id: `emp-${l.ref}`,
+            title: l.title,
+            company: l.company,
+            county: l.county || "Nationwide",
+            deadline: l.deadline || "",
+            featured: l.package === "Featured Listing"
+          });
+        }
+      } catch (_) {
+        /* worker unreachable — static jobs alone still make a valid post */
+      }
+      const today = new Date();
+      const in7 = new Date(today.getTime() + 7 * 864e5);
+      const postedCut = new Date(today.getTime() - 2 * 864e5);
+      const open = (j) => !j.deadline || new Date(j.deadline + "T23:59:59") > today;
+      const staticJobs = (typeof JOBS !== "undefined" ? JOBS : []).filter(open);
+      const fresh = staticJobs.filter((j) =>
+        (j.posted && new Date(j.posted + "T00:00:00") >= postedCut) ||
+        (j.deadline && new Date(j.deadline + "T23:59:59") <= in7));
+      const picked = (fresh.length ? fresh : staticJobs)
+        .sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"))
+        .slice(0, 8);
+      const entries = picked.concat(paid.slice(0, 4));
+      if (!entries.length) return "";
+      const lines = [`🌊 *KAZIWAVE DAILY JOBS* — ${today.toLocaleDateString("en-KE", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`, ""];
+      entries.forEach((j, i) => {
+        lines.push(`${i + 1}. *${j.title}* — ${j.company}`);
+        lines.push(`📍 ${j.county}${j.featured ? " · ⭐ FEATURED" : ""}`);
+        if (j.deadline) lines.push(`⏰ Apply by ${new Date(j.deadline + "T00:00:00").toLocaleDateString("en-KE", { day: "numeric", month: "short" })}`);
+        lines.push(`🔗 ${SITE_URL}#/job/${j.id}`);
+        lines.push("");
+      });
+      lines.push("🌐 All jobs + free CV builder: " + SITE_URL);
+      lines.push("");
+      lines.push("⚠️ NEVER PAY anyone to get you a job. Applying is always free.");
+      lines.push("📢 Join the channel & share: https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C");
+      return lines.join("\n");
+    }
+
+    async function doDigest({ copy }) {
+      const note = $("#digestNote");
+      const box = $("#digestPreview");
+      note.textContent = "Building post…";
+      const text = await buildDigest();
+      if (!text) {
+        note.textContent = "⚠️ No open jobs found to post.";
+        return;
+      }
+      box.value = text;
+      if (!copy) {
+        box.hidden = false;
+        note.textContent = `${text.length} characters. Review and copy below or use “Copy channel post”.`;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        note.textContent = "✅ Copied! Open your WhatsApp channel and paste.";
+      } catch (_) {
+        box.hidden = false;
+        box.focus();
+        box.select();
+        try { document.execCommand("copy"); note.textContent = "✅ Copied! Open your WhatsApp channel and paste."; }
+        catch (_e) { note.textContent = "⚠️ Auto-copy blocked — select the text below and copy manually."; }
+      }
+    }
+
+    document.addEventListener("click", async (e) => {
+      if (e.target.closest("#digestCopy")) doDigest({ copy: true });
+      if (e.target.closest("#digestShow")) doDigest({ copy: false });
     });
 
     if (sessionStorage.getItem("kw_admin")) load();

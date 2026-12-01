@@ -82,6 +82,15 @@ posting, record the `source`, and **never** list an employer that charges candid
   `mailto:employers@kaziwave.co.ke` and WhatsApp CTAs. Payments can later be wired to M-Pesa
   (Daraja API) — not included in this static version.
 
+## Posting to the WhatsApp Channel
+- WhatsApp has **no public API for posting to Channels** — auto-posting tools violate WhatsApp
+  ToS and risk banning the number. The safe, supported flow is built into `admin.html`:
+  1. Open `admin.html` and tap **📋 Copy channel post**.
+  2. It compiles the freshest verified jobs (new or closing within 7 days) plus up to 4 newly
+     published paid listings into a formatted daily post with links, the never-pay warning
+     and the channel invite.
+  3. **Open channel ↗**, paste, post. Takes ~10 seconds a day.
+
 ## Notes & next steps
 - Uploads are stored in `localStorage` (on-device only, nothing uploaded to a server) — honest
   privacy, but swap for a real backend when you have hosting.
