@@ -1,6 +1,7 @@
 /*
  * Generates static, crawlable SEO landing pages from js/jobs.js:
  *   jobs/<county-slug>/index.html   — one page per county that currently has open jobs
+ *   jobs/<county-slug>/<job-id>/index.html — one crawlable detail page per open job
  *   jobs/index.html                 — "Browse jobs by county" hub
  *   companies/<company-slug>/index.html — one page per hiring company
  *   companies/index.html            — "Companies hiring now" hub
@@ -57,11 +58,11 @@ const countiesWithJobs = [...byCounty.entries()].sort((a, b) => b[1].length - a[
 const companiesWithJobs = [...byCompany.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 const countiesEmpty = KENYA_COUNTIES.filter((c) => c !== "Nationwide" && !byCounty.has(c));
 
-function jobPostingLD(j, pageUrl) {
+function jobPostingLD(j, pageUrl, fullDescription) {
   return {
     "@type": "JobPosting",
     title: j.title,
-    description: snippet(j.description, 400),
+    description: fullDescription || snippet(j.description, 400),
     datePosted: j.posted,
     ...(j.deadline ? { validThrough: j.deadline + "T23:59:59+03:00" } : {}),
     employmentType: j.type || "FULL_TIME",
@@ -90,7 +91,7 @@ function jobCardHTML(j, prefix) {
       </div>
       <p>${esc(snippet(j.description, 200))}</p>
       <div class="listing-actions">${apply}
-        <a class="btn secondary" href="${prefix}index.html#/job/${esc(j.id)}">Full details on KaziWave</a>
+        <a class="btn secondary" href="${prefix}jobs/${slugify(j.county)}/${j.id}/">Full details & how to apply</a>
       </div>
     </div>`;
 }
@@ -131,7 +132,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <footer class="site-footer">
     <div class="container">
       <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
-      <p class="muted"><a href="${prefix}index.html">Browse all jobs</a> · <a href="${prefix}cv.html">Free CV Builder</a> · <a href="${prefix}guides.html">Job Guides</a> · <a href="${prefix}jobs/">Jobs by county</a> · <a href="${prefix}companies/">Companies hiring</a></p>
+      <p class="muted"><a href="${prefix}index.html">Browse all jobs</a> · <a href="${prefix}jobs/">Jobs by county</a> · <a href="${prefix}companies/">Companies hiring</a> · <a href="${prefix}cv.html">Free CV Builder</a> · <a href="${prefix}guides.html">Job Guides</a> · <a href="${prefix}faq.html">FAQ</a></p>
     </div>
   </footer>
 </body>
@@ -183,6 +184,47 @@ for (const [county, jobs] of countiesWithJobs) {
     ${crossLinks(county, countiesWithJobs, "counties", prefix)}
     <p><a href="${prefix}jobs/">← All counties with openings</a></p>`,
     ld: jobs.map((j) => jobPostingLD(j, url))
+  }));
+}
+
+for (const j of openJobs) {
+  const cs = slugify(j.county);
+  const url = `${SITE}/jobs/${cs}/${j.id}/`;
+  const prefix = "../../../";
+  const similar = openJobs.filter((x) => x.id !== j.id && x.category === j.category).slice(0, 4);
+  const apply = j.url
+    ? `<a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Apply on official portal ↗</a>`
+    : `<a class="btn primary" href="mailto:${esc(j.email)}?subject=${encodeURIComponent("Application: " + j.title)}">Apply by email ✉</a>`;
+  writePage(`jobs/${cs}/${j.id}/index.html`, pageShell({
+    title: `${j.title} — ${snippet(j.company, 40)} | KaziWave`,
+    description: `${j.title} at ${j.company}, ${j.county}. ${snippet(j.description, 130)} Apply free via the official channel.${j.deadline ? ` Deadline: ${fmtDate(j.deadline)}.` : ""}`,
+    canonical: url,
+    prefix,
+    h1: j.title,
+    intro: `${j.company} · 📍 ${j.county} · ${j.category}${j.deadline ? ` · ⏰ apply by ${fmtDate(j.deadline)}` : ""}`,
+    body: `
+    <div class="card">
+      <div class="listing-meta">
+        <span class="tag">${esc(j.category)}</span>
+        ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}
+        ${j.salary ? `<span class="tag">💰 ${esc(j.salary)}</span>` : ""}
+        ${j.featured ? `<span class="tag">⭐ Featured</span>` : ""}
+        <span class="tag">📅 Posted ${fmtDate(j.posted)}</span>
+      </div>
+      <div class="listing-details">${esc(j.description)}</div>
+      <div class="listing-actions">${apply}
+        <a class="btn secondary" href="${prefix}index.html#/job/${esc(j.id)}">Open in KaziWave app</a>
+      </div>
+      <p class="posted">Source: ${esc(j.source || "KaziWave")} · Listing ${esc(j.id)}</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.05rem;margin:0 0 .4rem;">Before you apply</h2>
+      <p>Apply only via the official channel above — never through an agent. <strong>KaziWave and ${esc(snippet(j.company, 40))} will never ask you for money</strong> to apply, interview or be shortlisted. Anyone demanding a "registration", "slot booking" or "processing" fee is a scammer — report them on <a href="https://wa.me/254799891192" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p>Need a CV? Build one free in minutes: <a href="${prefix}cv.html">KaziWave CV Builder</a>. More tips: <a href="${prefix}guides.html">Job Guides</a> · <a href="${prefix}faq.html">FAQ</a></p>
+    </div>
+    ${similar.length ? `<div class="card"><h2 style="font-size:1.05rem;margin:0 0 .4rem;">Similar verified jobs</h2><p>${similar.map((x) => `<a href="../../${slugify(x.county)}/${x.id}/">${esc(snippet(x.title, 60))} — ${esc(snippet(x.company, 30))}</a>`).join(" · ")}</p></div>` : ""}
+    <p><a href="../../">← More jobs in ${esc(j.county)}</a> · <a href="${prefix}jobs/">All counties</a> · <a href="${prefix}companies/">Companies hiring</a></p>`,
+    ld: [jobPostingLD(j, url, j.description)]
   }));
 }
 
@@ -255,6 +297,7 @@ const allUrls = [
   { loc: `${SITE}/`, priority: "1.0" },
   { loc: `${SITE}/cv.html`, priority: "0.8" },
   { loc: `${SITE}/guides.html`, priority: "0.8" },
+  { loc: `${SITE}/faq.html`, priority: "0.6" },
   { loc: `${SITE}/privacy.html`, priority: "0.3" },
   { loc: `${SITE}/terms.html`, priority: "0.3" },
   { loc: `${SITE}/jobs/`, priority: "0.9" },
@@ -262,6 +305,7 @@ const allUrls = [
 ];
 for (const [county] of countiesWithJobs) allUrls.push({ loc: `${SITE}/jobs/${slugify(county)}/`, priority: "0.8" });
 for (const [company] of companiesWithJobs) allUrls.push({ loc: `${SITE}/companies/${slugify(company)}/`, priority: "0.8" });
+for (const j of openJobs) allUrls.push({ loc: `${SITE}/jobs/${slugify(j.county)}/${j.id}/`, priority: "0.7" });
 const lastmod = TODAY.toISOString().slice(0, 10);
 fs.writeFileSync(path.join(BASE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -278,8 +322,18 @@ for (const dir of ["jobs", "companies"]) {
     if (!written.has(rel)) {
       fs.rmSync(path.join(absDir, entry.name), { recursive: true, force: true });
       console.log(`removed stale ${rel}`);
+      continue;
+    }
+    if (dir !== "jobs") continue;
+    for (const nested of fs.readdirSync(path.join(absDir, entry.name), { withFileTypes: true })) {
+      if (!nested.isDirectory()) continue;
+      const nestedRel = `${rel}${nested.name}/`;
+      if (!written.has(nestedRel)) {
+        fs.rmSync(path.join(absDir, entry.name, nested.name), { recursive: true, force: true });
+        console.log(`removed stale ${nestedRel}`);
+      }
     }
   }
 }
 
-console.log(`OK: wrote ${countiesWithJobs.length} county pages, ${companiesWithJobs.length} company pages, 2 hubs, sitemap (${allUrls.length} URLs)`);
+console.log(`OK: wrote ${countiesWithJobs.length} county pages, ${openJobs.length} job detail pages, ${companiesWithJobs.length} company pages, 2 hubs, sitemap (${allUrls.length} URLs)`);

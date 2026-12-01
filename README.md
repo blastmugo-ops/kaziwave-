@@ -74,6 +74,8 @@ posting, record the `source`, and **never** list an employer that charges candid
   index (the main jobs grid is JS-rendered, so these pages carry the SEO weight):
   - `jobs/<county>/` — one page per county with open jobs, with the full listings, evergreen
     copy, the never-pay warning and `JobPosting` JSON-LD
+  - `jobs/<county>/<job-id>/` — one crawlable detail page per open job (full description,
+    apply buttons, scam warning, similar-jobs links, full `JobPosting` JSON-LD)
   - `companies/<company>/` — one page per hiring employer ("<Company> recruitment <year>")
   - `jobs/` and `companies/` hub pages listing everything that exists
   - `sitemap.xml` — regenerated with all landing-page URLs
@@ -95,6 +97,12 @@ posting, record the `source`, and **never** list an employer that charges candid
 - "Employers" tab shows Standard (KSh 1,000) / Featured (KSh 3,500) / Bulk packages with
   `mailto:employers@kaziwave.co.ke` and WhatsApp CTAs. Payments can later be wired to M-Pesa
   (Daraja API) — not included in this static version.
+
+## Also on the site
+- **Closing-soon strip** on the homepage (jobs with deadlines within 7 days, tap to open details).
+- **🚩 Scam-report button** on every job card and in the job modal — opens WhatsApp to
+  +254 799 891 192 with the listing ref pre-filled.
+- **faq.html** — FAQ page with `FAQPage` structured data (rich results in Google).
 
 ## Posting to the WhatsApp Channel
 - WhatsApp has **no public API for posting to Channels** — auto-posting tools violate WhatsApp

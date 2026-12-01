@@ -185,6 +185,7 @@ function jobCardHTML(job) {
       <h3 class="job-title">${highlight(job.title, q)}</h3>
       <span class="card-actions">
         <button class="save-btn" data-share="${job.id}" aria-label="Share this job on WhatsApp">↗</button>
+        <button class="save-btn" data-report="${job.id}" aria-label="Report this job as a scam">🚩</button>
         <button class="save-btn" data-save="${job.id}" aria-label="${saved ? "Unsave" : "Save"} job">${saved ? "❤️" : "🤍"}</button>
       </span>
     </div>
@@ -209,6 +210,32 @@ function renderJobs() {
   const featured = jobs.filter((j) => j.featured);
   $("#featuredStrip").hidden = featured.length === 0;
   $("#featuredCards").innerHTML = featured.map(jobCardHTML).join("");
+}
+
+function renderClosingSoon() {
+  const el = $("#closingSoon");
+  if (!el) return;
+  const soon = JOBS.filter((j) => !isClosed(j) && j.deadline && daysUntil(j.deadline) <= 7)
+    .sort((a, b) => daysUntil(a.deadline) - daysUntil(b.deadline))
+    .slice(0, 6);
+  el.hidden = soon.length === 0;
+  if (!soon.length) {
+    el.innerHTML = "";
+    return;
+  }
+  const left = (j) => {
+    const d = daysUntil(j.deadline);
+    if (d <= 0) return "closes TODAY";
+    if (d === 1) return "closes tomorrow";
+    return `closes in ${d} days`;
+  };
+  el.innerHTML = `<h2 class="closing-title">⏰ Closing soon — don't miss out</h2>
+    <div class="closing-strip">${soon.map((j) => `
+      <button class="closing-chip" data-open-job="${j.id}">
+        <strong>${escapeHTML(j.title)}</strong>
+        <span>${escapeHTML(j.company)} · 📍 ${escapeHTML(j.county)}</span>
+        <em>⏰ ${left(j)} — ${new Date(j.deadline + "T00:00:00").toLocaleDateString("en-KE", { day: "numeric", month: "short" })}</em>
+      </button>`).join("")}</div>`;
 }
 
 function renderSavedJobs() {
@@ -242,6 +269,18 @@ document.addEventListener("click", (e) => {
     e.stopPropagation();
     const job = JOBS.find((j) => j.id === shareBtn.dataset.share);
     if (job) window.open(`https://wa.me/?text=${encodeURIComponent(`${job.title} — ${job.company} via KaziWave`)}%20${encodeURIComponent(jobURL(job))}`, "_blank", "noopener");
+    return;
+  }
+  const reportBtn = e.target.closest("[data-report]");
+  if (reportBtn) {
+    e.stopPropagation();
+    const job = JOBS.find((j) => j.id === reportBtn.dataset.report);
+    if (job) window.open(`${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(`🚩 SCAM REPORT\n\nJob: ${job.title}\nListing: ${job.id} (${job.company}, ${job.county})\n\nWhat happened? Describe the scam attempt:`)}`, "_blank", "noopener");
+    return;
+  }
+  const openChip = e.target.closest("[data-open-job]");
+  if (openChip) {
+    openJobModal(openChip.dataset.openJob);
     return;
   }
   const companyBtn = e.target.closest("[data-company]");
@@ -318,6 +357,7 @@ function openJobModal(id, fromHash = false) {
     <div class="share-row">
       <a class="btn ghost" href="https://wa.me/?text=${shareText}%20${encodeURIComponent(jobURL(job))}" target="_blank" rel="noopener">↗ Share on WhatsApp</a>
       <button class="btn ghost" id="copyLinkBtn" data-link="${escapeHTML(jobURL(job))}">🔗 Copy link</button>
+      <a class="btn ghost" href="${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(`🚩 SCAM REPORT\n\nJob: ${job.title}\nListing: ${job.id} (${job.company}, ${job.county})\n\nWhat happened? Describe the scam attempt:`)}" target="_blank" rel="noopener">🚩 Report scam</a>
     </div>
     <div class="track-row">
       <span class="hint">My status:</span>
@@ -643,6 +683,7 @@ async function loadEmployerListings() {
     if (jobs.length) {
       JOBS.push(...jobs);
       renderJobs();
+      renderClosingSoon();
       const live = JOBS.filter((j) => !isClosed(j)).length;
       $("#statsBar").innerHTML = `📋 <strong>${live}</strong> live jobs · 🗺 <strong>${new Set(JOBS.map((x) => x.county)).size}</strong> counties · 🆕 updated daily`;
     }
@@ -726,6 +767,7 @@ saveJSON(STORAGE_KEYS.lastVisit, Date.now());
 loadProfile();
 updateSavedBadge();
 renderJobs();
+renderClosingSoon();
 renderAlertUI();
 renderCompanyPill();
 loadEmployerListings();
