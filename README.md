@@ -126,6 +126,27 @@ posting, record the `source`, and **never** list an employer that charges candid
   publishing — a forged callback can only flip a listing to `paid`, never live.
 - **Admin page:** `noindex` + robots.txt disallow; token kept in sessionStorage only.
 
+## Custom domain (kaziwave.site)
+
+The site is wired to **https://kaziwave.site** — `CNAME` at the repo root plus canonical,
+OG, sitemap and robots URLs all point there. To activate it:
+
+1. Buy `kaziwave.site` at any registrar (Truehost / Sasahost / HostPoa take M-Pesa;
+   Namecheap / Cloudflare work with card).
+2. Add DNS records at the registrar:
+   - A records for the apex `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - CNAME record for `www` → `blastmugo-ops.github.io`
+3. GitHub repo **Settings → Pages → Custom domain** → enter `kaziwave.site` → Save.
+   Wait for the DNS check to pass, then tick **Enforce HTTPS**.
+4. GitHub Pages then 301-redirects `blastmugo-ops.github.io/kaziwave-/` to `kaziwave.site`.
+5. Update the worker secret so M-Pesa/API calls from the new domain are accepted:
+   `wrangler secret put ALLOWED_ORIGIN` → `https://kaziwave.site`, then redeploy.
+6. Search Console: add a new property `https://kaziwave.site` (the existing
+   `google66307e30e2c73b34.html` file and meta tag verify it automatically), then submit
+   `https://kaziwave.site/sitemap.xml`. Keep the old property for crawl history.
+
+Nothing was indexed under the github.io URL, so switching carries zero SEO cost.
+
 ## Notes & next steps
 - Uploads are stored in `localStorage` (on-device only, nothing uploaded to a server) — honest
   privacy, but swap for a real backend when you have hosting.
@@ -170,7 +191,7 @@ Deploy steps:
    - `wrangler secret put DARAJA_PASSKEY` (sandbox test passkey is published in the Daraja "Test Credentials" docs page)
    - `wrangler secret put CALLBACK_URL` (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev/api/callback`)
    - `wrangler secret put DARAJA_ENV` (`sandbox` now; `production` when going live)
-   - `wrangler secret put ALLOWED_ORIGIN` (`https://blastmugo-ops.github.io`)
+   - `wrangler secret put ALLOWED_ORIGIN` (`https://kaziwave.site`)
 4. (Recommended) Create a KV namespace for payment status polling — see `worker/wrangler.toml`.
 5. Set the callback URL in your Daraja app dashboard to the same `/api/callback` URL.
 6. In `js/app.js`, set `MPESA_API_BASE` to your worker URL (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev`) and redeploy the site.

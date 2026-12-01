@@ -3,7 +3,7 @@
    Secrets (wrangler secret put … or dashboard Variables and Secrets):
    DARAJA_CONSUMER_KEY, DARAJA_CONSUMER_SECRET, DARAJA_SHORTCODE, DARAJA_PASSKEY,
    CALLBACK_URL (public URL of /api/callback), DARAJA_ENV ("sandbox"|"production"),
-   ALLOWED_ORIGIN (e.g. https://blastmugo-ops.github.io), ADMIN_TOKEN (any long random string).
+   ALLOWED_ORIGIN (e.g. https://kaziwave.site), ADMIN_TOKEN (any long random string).
 
    KV binding "KV" is REQUIRED for listings/payment status (wrangler.toml or dashboard). */
 
