@@ -81,6 +81,19 @@
       <p class="hint" id="digestNote"></p>
     </div>
 
+    <div class="token-card" id="tiktokCard">
+      <h2 style="margin:0 0 .3rem;font-size:1.05rem;">🎬 TikTok post builder</h2>
+      <p class="muted">Builds a ready-to-film 15-second video script + caption with hashtags. Product videos send viewers to your Jumia links via <strong>kaziwave.site/deals</strong> (put that link in your TikTok bio). TikTok has no open auto-post API — copy, film, post.</p>
+      <div class="digest-row">
+        <button id="ttJob" class="btn primary">💼 Job video</button>
+        <button id="ttProduct" class="btn secondary">🛍️ Product video</button>
+        <button id="ttCopy" class="btn ghost">📋 Copy text</button>
+        <a class="btn ghost" href="https://www.tiktok.com/upload" target="_blank" rel="noopener">Open TikTok ↗</a>
+      </div>
+      <textarea id="ttPreview" readonly hidden></textarea>
+      <p class="hint" id="ttNote"></p>
+    </div>
+
     <div id="listingList"></div>
   </main>
 
@@ -92,6 +105,7 @@
   </footer>
 
   <script src="js/jobs.js"></script>
+  <script src="js/deals.js"></script>
   <script>
     const API = "https://kaziwave.blastmugo.workers.dev";
     const SITE_URL = "https://kaziwave.site/";
@@ -261,7 +275,112 @@
     document.addEventListener("click", async (e) => {
       if (e.target.closest("#digestCopy")) doDigest({ copy: true });
       if (e.target.closest("#digestShow")) doDigest({ copy: false });
+      if (e.target.closest("#ttJob")) doTikTok("job");
+      if (e.target.closest("#ttProduct")) doTikTok("product");
+      if (e.target.closest("#ttCopy")) copyTikTok();
     });
+
+    /* ---------- TikTok post builder ---------- */
+    const TIKTOK_TAGS_JOB = ["#KenyaJobs", "#JobsInKenya", "#KaziWave", "#JobAlert", "#KenyanTikTok", "#fyp"];
+    const TIKTOK_TAGS_DEAL = ["#JumiaKe", "#JumiaFinds", "#JumiaDeals", "#KenyaTikTok", "#KaziWave", "#fyp"];
+
+    function pickTikTokJob() {
+      const today = new Date();
+      const open = (typeof JOBS !== "undefined" ? JOBS : []).filter(
+        (j) => !j.deadline || new Date(j.deadline + "T23:59:59") > today
+      );
+      if (!open.length) return null;
+      const dayIdx = Math.floor(Date.now() / 864e5) % open.length;
+      return open.sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"))[dayIdx];
+    }
+
+    function pickTikTokDeal() {
+      if (typeof DEALS === "undefined" || !DEALS.length) return null;
+      return DEALS[Math.floor(Date.now() / 864e5) % DEALS.length];
+    }
+
+    function fmtShort(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString("en-KE", { day: "numeric", month: "short" });
+    }
+
+    function buildJobVideo() {
+      const j = pickTikTokJob();
+      if (!j) return null;
+      const hook = j.salary && j.salary !== "As per advert"
+        ? '"' + j.company + ' is hiring \u2014 ' + j.salary + '. Here\u2019s how to apply FREE."'
+        : '"' + j.company + ' is hiring in ' + j.county + ' right now. Here\u2019s how to apply FREE."';
+      return [
+        "\ud83c\udfac 15-SECOND SCRIPT",
+        "[HOOK \u2014 look at camera] " + hook,
+        "[ON-SCREEN TEXT] " + j.title,
+        '[SAY] "' + j.county + (j.deadline ? ' \u2014 closes ' + fmtShort(j.deadline) : '') + '. Apply with your CV \u2014 KaziWave shows you the full advert and the official apply link."',
+        '[SAY] "Applying is always FREE. NEVER pay anyone for a job."',
+        '[CTA \u2014 point up] "Full advert + apply link \u2014 KaziWave, link in bio."',
+        "",
+        "\ud83d\udcdd CAPTION (copy button grabs everything below the line)",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        j.title + " \u2014 " + j.company + " \ud83d\udccd" + j.county,
+        j.deadline ? "\u23f0 Closes " + fmtShort(j.deadline) + " \u00b7 \ud83d\udcbc Apply FREE" : "\ud83d\udcbc Apply FREE",
+        "\u2705 Real, verified listing \u2014 full advert on kaziwave.site (link in bio)",
+        "\ud83d\udea8 NEVER pay to get a job. Report scammers.",
+        "",
+        TIKTOK_TAGS_JOB.join(" ")
+      ].join("\n");
+    }
+
+    function buildProductVideo() {
+      const d = pickTikTokDeal();
+      if (!d) return null;
+      return [
+        "\ud83c\udfac 15-SECOND SCRIPT",
+        '[HOOK \u2014 hold the product or show a screenshot] "Job hunting in Kenya? You NEED this \u2014 ' + d.desc + '"',
+        "[ON-SCREEN TEXT] " + d.title,
+        '[SAY] "Order on Jumia, delivered to your doorstep."',
+        '[CTA \u2014 point up] "Link in bio \u2014 kaziwave.site/deals"',
+        "",
+        "\ud83d\udcdd CAPTION (copy button grabs everything below the line)",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        d.emoji + " " + d.title + " \u2014 " + d.desc,
+        "\ud83d\uded2 Order on Jumia \u2014 link in bio \ud83d\udc49 kaziwave.site/deals",
+        "\ud83c\udf0a And while you\u2019re there \u2014 KaziWave has 30+ verified FREE jobs across all 47 counties.",
+        "(affiliate \u2014 we may earn a commission at no extra cost to you)",
+        "",
+        TIKTOK_TAGS_DEAL.join(" ")
+      ].join("\n");
+    }
+
+    function doTikTok(kind) {
+      const note = $("#ttNote");
+      const box = $("#ttPreview");
+      const text = kind === "job" ? buildJobVideo() : buildProductVideo();
+      if (!text) {
+        note.textContent = "\u26a0\ufe0f Nothing to build yet \u2014 no jobs" + (kind === "product" ? " or deals" : "") + " found.";
+        return;
+      }
+      box.value = text;
+      box.hidden = false;
+      note.textContent = "\ud83c\udfac Film the script, paste the caption. Product traffic lands on kaziwave.site/deals \u2192 your Jumia links.";
+    }
+
+    async function copyTikTok() {
+      const note = $("#ttNote");
+      const box = $("#ttPreview");
+      if (!box.value) {
+        note.textContent = "\u26a0\ufe0f Build a video first (Job or Product).";
+        return;
+      }
+      const sep = "\u2500".repeat(20) + "\n";
+      const caption = box.value.split(sep).slice(1).join("").trim();
+      try {
+        await navigator.clipboard.writeText(caption);
+        note.textContent = "\u2705 Caption copied (script stays in the preview). Paste it in TikTok.";
+      } catch (_) {
+        box.focus();
+        box.select();
+        try { document.execCommand("copy"); note.textContent = "\u2705 Caption copied."; }
+        catch (_e) { note.textContent = "\u26a0\ufe0f Auto-copy blocked \u2014 select the caption text manually."; }
+      }
+    }
 
     if (sessionStorage.getItem("kw_admin")) load();
   </script>

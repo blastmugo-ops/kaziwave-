@@ -134,7 +134,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <footer class="site-footer">
     <div class="container">
       <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
-      <p class="muted"><a href="${prefix}index.html">Browse all jobs</a> · <a href="${prefix}jobs/">Jobs by county</a> · <a href="${prefix}companies/">Companies hiring</a> · <a href="${prefix}cv.html">Free CV Builder</a> · <a href="${prefix}guides.html">Job Guides</a> · <a href="${prefix}faq.html">FAQ</a></p>
+      <p class="muted"><a href="${prefix}index.html">Browse all jobs</a> · <a href="${prefix}jobs/">Jobs by county</a> · <a href="${prefix}companies/">Companies hiring</a> · <a href="${prefix}cv.html">Free CV Builder</a> · <a href="${prefix}guides.html">Job Guides</a> · <a href="${prefix}deals.html">🔥 Deals</a> · <a href="${prefix}faq.html">FAQ</a></p>
     </div>
   </footer>
 </body>
@@ -299,6 +299,7 @@ const allUrls = [
   { loc: `${SITE}/`, priority: "1.0" },
   { loc: `${SITE}/cv.html`, priority: "0.8" },
   { loc: `${SITE}/guides.html`, priority: "0.8" },
+  { loc: `${SITE}/deals.html`, priority: "0.7" },
   { loc: `${SITE}/faq.html`, priority: "0.6" },
   { loc: `${SITE}/privacy.html`, priority: "0.3" },
   { loc: `${SITE}/terms.html`, priority: "0.3" },
