@@ -14,5 +14,13 @@
     <loc>https://blastmugo-ops.github.io/kaziwave-/terms.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
+    <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/cv.html</loc>
+    <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://blastmugo-ops.github.io/kaziwave-/guides.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+</url>
 </urlset>

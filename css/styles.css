@@ -290,6 +290,39 @@ html[data-theme="dark"] .closed-tag { filter: none; }
 .legal-page p, .legal-page li { font-size: .95rem; }
 .legal-top { display: inline-block; margin-bottom: 1rem; }
 
+/* ---------- stats, alerts, tracking, company filter ---------- */
+.stats-bar { color: var(--muted); font-size: .85rem; margin: .8rem 0 0; }
+.alert-row { display: flex; gap: .6rem; align-items: center; margin-top: .7rem; flex-wrap: wrap; }
+.alert-btn.alert-on { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.alert-banner {
+  background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary);
+  border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0; font-size: .92rem;
+  display: flex; gap: .7rem; align-items: center; flex-wrap: wrap;
+}
+.company-pill {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: .45rem .9rem; margin: 0 0 1rem; font-size: .9rem;
+  display: inline-flex; gap: .5rem; align-items: center;
+}
+.pill-x { border: none; background: var(--surface-2); color: var(--text); width: 22px; height: 22px; border-radius: 999px; cursor: pointer; font-size: .7rem; }
+.card-actions { display: flex; gap: .2rem; }
+.new-badge {
+  position: absolute; top: -9px; left: 12px; background: var(--primary); color: #fff;
+  font-size: .68rem; font-weight: 800; padding: .15rem .55rem; border-radius: 999px;
+}
+button.company-link { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--primary); text-align: left; width: fit-content; }
+button.company-link:hover { text-decoration: underline; }
+.status-tag { font-weight: 700; }
+.status-applied { background: var(--primary-soft) !important; color: var(--primary) !important; border-color: var(--primary) !important; }
+.status-interviewing { background: #fff0d6 !important; color: #9a5b00 !important; border-color: var(--accent) !important; }
+.track-row { display: flex; gap: .5rem; align-items: center; margin-top: .8rem; flex-wrap: wrap; }
+.track-btn.track-on { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.similar-title { margin-top: 1.6rem; font-size: 1.05rem; }
+.similar-grid { grid-template-columns: 1fr !important; }
+mark { background: #ffe89a; color: inherit; border-radius: 3px; padding: 0 1px; }
+html[data-theme="dark"] mark { background: #6b5410; color: var(--text); }
+.cv-cta { margin: 1rem 0; }
+
 /* ---------- small screens up ---------- */
 @media (min-width: 600px) {
   .search-row { flex-direction: row; }

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CV Builder — KaziWave</title>
+  <meta name="description" content="Build a clean, professional CV in minutes — free, private, works on your phone. Your details never leave your device." />
+  <link rel="canonical" href="https://blastmugo-ops.github.io/kaziwave-/cv.html" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .cv-wrap { display: grid; gap: 1.2rem; }
+    .cv-form, .cv-preview-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.2rem;
+    }
+    .cv-form h2 { margin-top: .4rem; }
+    .cv-form label { display: block; font-size: .8rem; font-weight: 700; margin: .8rem 0 .25rem; }
+    .cv-form input, .cv-form textarea {
+      width: 100%; padding: .7rem .9rem; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface-2); color: var(--text); font-size: .95rem; font-family: inherit;
+    }
+    .cv-form textarea { resize: vertical; }
+    .cv-preview-card { background: #fff; color: #111; }
+    .cv-preview { font-family: Georgia, 'Times New Roman', serif; color: #111; }
+    .cv-preview h1 { color: #111; font-size: 1.45rem; margin: 0; }
+    .cv-preview .cv-contact { color: #444; font-size: .88rem; margin: .2rem 0 0; }
+    .cv-preview h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid #111; padding-bottom: .2rem; margin: 1.1rem 0 .5rem; color: #111; }
+    .cv-preview .cv-item { margin-bottom: .6rem; font-size: .93rem; }
+    .cv-preview .cv-item strong { display: block; }
+    .cv-preview .cv-item .cv-dates { color: #555; font-size: .85rem; }
+    .cv-preview ul { margin: .2rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
+    .cv-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 2.5rem; }
+    .cv-hint { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+    @media print {
+      .site-header, .warning-banner, .site-footer, .whatsapp-float, .cv-form, .cv-actions, .cv-note, #cvToast { display: none !important; }
+      body { background: #fff; }
+      .container { width: 100%; max-width: none; }
+      .cv-preview-card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="warning-banner">⚠️ <strong>NEVER PAY to get a job.</strong> KaziWave does not charge job seekers — anyone asking for money for "slot booking", training or processing fees is a scammer. <a href="https://wa.me/254799891192" target="_blank" rel="noopener">Report them</a></div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-text">Kazi<span>Wave</span></span></a>
+        <a class="btn ghost" href="index.html">← Back to jobs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1>🛠️ Free CV Builder</h1>
+    <p class="muted">Fill in the form — your CV builds live on the right/below. When it looks good, tap <strong>Print / Save as PDF</strong> and choose "Save as PDF". Everything stays on your device.</p>
+    <p class="cv-hint cv-note">🔒 Private: nothing is uploaded. Your draft is saved on this device only.</p>
+
+    <div class="cv-wrap">
+      <form class="cv-form" id="cvForm" autocomplete="on">
+        <h2>1. Personal details</h2>
+        <label for="cvName">Full name</label>
+        <input id="cvName" type="text" placeholder="Amina Wanjiru" />
+        <label for="cvTitle">Professional title</label>
+        <input id="cvTitle" type="text" placeholder="Sales Associate / Graduate Accountant / Driver" />
+        <label for="cvPhone">Phone</label>
+        <input id="cvPhone" type="tel" placeholder="0712 345 678" />
+        <label for="cvEmail">Email</label>
+        <input id="cvEmail" type="email" placeholder="you@gmail.com" />
+        <label for="cvCity">Location</label>
+        <input id="cvCity" type="text" placeholder="Nakuru" />
+
+        <h2>2. Profile summary</h2>
+        <label for="cvSummary">2–3 sentences about your strengths</label>
+        <textarea id="cvSummary" rows="3" placeholder="Reliable and detail-oriented sales assistant with 3 years of retail experience in busy Nairobi shops. Strong customer-service and M-Pesa till skills."></textarea>
+        <label for="cvSkills">Skills (comma-separated)</label>
+        <input id="cvSkills" type="text" placeholder="Customer service, Cash handling, POS systems, English &amp; Kiswahili" />
+        <span class="cv-hint">Tip: match the skills used in the job advert.</span>
+
+        <h2>3. Experience (most recent first)</h2>
+        <label for="cvExp1Role">Job title</label>
+        <input id="cvExp1Role" type="text" placeholder="Shop Attendant" />
+        <label for="cvExp1Org">Employer &amp; dates</label>
+        <input id="cvExp1Org" type="text" placeholder="Naivas Ltd, Nairobi — Jan 2024 to present" />
+        <label for="cvExp1Desc">What you did &amp; achieved</label>
+        <textarea id="cvExp1Desc" rows="2" placeholder="Served 80+ customers daily; managed till and stock counts with zero cash shortfalls."></textarea>
+        <label for="cvExp2Role">Job title (previous)</label>
+        <input id="cvExp2Role" type="text" placeholder="Intern" />
+        <label for="cvExp2Org">Employer &amp; dates</label>
+        <input id="cvExp2Org" type="text" placeholder="KRA attachment — Jun to Aug 2023" />
+        <label for="cvExp2Desc">What you did</label>
+        <textarea id="cvExp2Desc" rows="2" placeholder="Supported records scanning and data entry."></textarea>
+
+        <h2>4. Education</h2>
+        <label for="cvEdu1">Highest qualification</label>
+        <input id="cvEdu1" type="text" placeholder="Diploma in Business Management — Kenya Polytechnic, 2023" />
+        <label for="cvEdu2">Secondary school</label>
+        <input id="cvEdu2" type="text" placeholder="KCSE, Mean Grade B- — Nakuru Boys High, 2019" />
+
+        <h2>5. References</h2>
+        <label for="cvRefs">References line</label>
+        <input id="cvRefs" type="text" placeholder="Available on request" />
+      </form>
+
+      <div class="cv-preview-card">
+        <div class="cv-preview" id="cvPreview">
+          <h1 id="pName">Your Name</h1>
+          <p class="cv-contact" id="pContact">Phone · Email · Location</p>
+          <h2>Profile</h2>
+          <p id="pSummary" style="font-size:.93rem;margin:.2rem 0 0">Your summary will appear here.</p>
+          <h2>Skills</h2>
+          <ul id="pSkills"><li>Add your skills</li></ul>
+          <h2>Experience</h2>
+          <div id="pExp" class="cv-item">Your experience will appear here.</div>
+          <h2>Education</h2>
+          <div id="pEdu" class="cv-item">Your education will appear here.</div>
+          <h2>References</h2>
+          <p id="pRefs" style="font-size:.93rem;margin:.2rem 0 0">Available on request</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-actions">
+      <button type="button" id="cvPrint" class="btn primary">🖨️ Print / Save as PDF</button>
+      <button type="button" id="cvLoadProfile" class="btn secondary">📄 Load my KaziWave profile</button>
+      <button type="button" id="cvClear" class="btn danger">Clear everything</button>
+    </div>
+    <p class="cv-hint cv-note">💡 Employers read the top third first — keep your summary sharp and put your strongest experience first. Never include M-Pesa or ID numbers on a CV.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>KaziWave</strong> — Jobs for every Kenyan, mtaa to mtaa. 🇰🇪</p>
+      <p class="muted"><a href="index.html">Browse jobs</a> · <a href="guides.html">Job guides</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const FIELDS = ["cvName", "cvTitle", "cvPhone", "cvEmail", "cvCity", "cvSummary", "cvSkills",
+      "cvExp1Role", "cvExp1Org", "cvExp1Desc", "cvExp2Role", "cvExp2Org", "cvExp2Desc",
+      "cvEdu1", "cvEdu2", "cvRefs"];
+
+    function esc(t) {
+      return String(t || "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function render() {
+      const name = val("cvName"), title = val("cvTitle"), phone = val("cvPhone"),
+        email = val("cvEmail"), city = val("cvCity");
+      document.getElementById("pName").textContent = name || "Your Name";
+      if (title) document.title = `${title} — CV — KaziWave`;
+      const bits = [phone, email, city].filter(Boolean).join(" · ");
+      document.getElementById("pContact").textContent = bits || "Phone · Email · Location";
+      if (title) {
+        let t = document.querySelector(".cv-preview .cv-title-line");
+        if (!t) {
+          t = document.createElement("p");
+          t.className = "cv-title-line";
+          t.style.cssText = "margin:.1rem 0 0;font-size:1rem;color:#333;";
+          document.getElementById("pName").after(t);
+        }
+        t.textContent = title;
+      }
+      document.getElementById("pSummary").textContent = val("cvSummary") || "Your summary will appear here.";
+      const skills = val("cvSkills").split(",").map((x) => x.trim()).filter(Boolean);
+      document.getElementById("pSkills").innerHTML = skills.length
+        ? skills.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>Add your skills</li>";
+      const exps = [["cvExp1Role", "cvExp1Org", "cvExp1Desc"], ["cvExp2Role", "cvExp2Org", "cvExp2Desc"]]
+        .map(([r, o, d]) => ({ role: val(r), org: val(o), desc: val(d) }))
+        .filter((x) => x.role || x.org || x.desc);
+      document.getElementById("pExp").innerHTML = exps.length
+        ? exps.map((x) => `<div class="cv-item"><strong>${esc(x.role)}</strong><span class="cv-dates">${esc(x.org)}</span>${x.desc ? `<ul><li>${esc(x.desc)}</li></ul>` : ""}</div>`).join("")
+        : "Your experience will appear here.";
+      const edus = [val("cvEdu1"), val("cvEdu2")].filter(Boolean);
+      document.getElementById("pEdu").innerHTML = edus.length
+        ? edus.map((e) => `<div class="cv-item">${esc(e)}</div>`).join("") : "Your education will appear here.";
+      document.getElementById("pRefs").textContent = val("cvRefs") || "Available on request";
+      const draft = {};
+      FIELDS.forEach((f) => (draft[f] = document.getElementById(f).value));
+      localStorage.setItem("kaziwave_cv", JSON.stringify(draft));
+    }
+
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem("kaziwave_cv") || "{}");
+        FIELDS.forEach((f) => { if (draft[f]) document.getElementById(f).value = draft[f]; });
+      } catch {}
+    }
+
+    FIELDS.forEach((f) => document.getElementById(f).addEventListener("input", render));
+    document.getElementById("cvPrint").addEventListener("click", () => window.print());
+    document.getElementById("cvLoadProfile").addEventListener("click", () => {
+      try {
+        const p = JSON.parse(localStorage.getItem("kaziwave_profile") || "{}");
+        if (p.fullName) document.getElementById("cvName").value = p.fullName;
+        if (p.phone) document.getElementById("cvPhone").value = p.phone;
+        if (p.city) document.getElementById("cvCity").value = p.city;
+        render();
+      } catch {}
+    });
+    document.getElementById("cvClear").addEventListener("click", () => {
+      if (!confirm("Clear all CV details from this device?")) return;
+      localStorage.removeItem("kaziwave_cv");
+      FIELDS.forEach((f) => (document.getElementById(f).value = ""));
+      render();
+    });
+
+    loadDraft();
+    render();
+  </script>
+</body>
+</html>

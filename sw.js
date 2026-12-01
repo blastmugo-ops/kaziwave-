@@ -1,9 +1,11 @@
-const CACHE = "kaziwave-v3";
+const CACHE = "kaziwave-v4";
 const ASSETS = [
   "./",
   "index.html",
   "privacy.html",
   "terms.html",
+  "cv.html",
+  "guides.html",
   "css/styles.css",
   "js/counties.js",
   "js/jobs.js",
