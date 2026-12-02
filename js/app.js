@@ -544,7 +544,7 @@ $("#employerForm").addEventListener("submit", async (e) => {
     }
   }
   btn.disabled = false;
-  location.href = `mailto:employers@kaziwave.co.ke?subject=${
+  location.href = `mailto:blastmugo@gmail.com?subject=${
     encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${currentPackage()})`)
   }&body=${encodeURIComponent(employerRequestText())}`;
 });
@@ -573,28 +573,21 @@ function showPayStatus(text, tone) {
   el.hidden = false;
 }
 
-async function pollPayment(checkoutRequestId) {
+async function pollListing(ref) {
   const deadline = Date.now() + 100000;
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, 4000));
     try {
-      const res = await fetch(`${MPESA_API_BASE}/api/status?checkoutRequestId=${encodeURIComponent(checkoutRequestId)}`);
+      const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
       if (res.ok) {
         const data = await res.json();
-        if (data.ok && ["paid", "failed"].includes(data.status)) return data.status;
+        if (data.ok && ["published", "paid", "rejected"].includes(data.listing.status)) {
+          return data.listing.status;
+        }
       }
     } catch {}
   }
   return "unknown";
-}
-
-async function listingStatus(ref) {
-  try {
-    const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
-    const data = await res.json();
-    if (res.ok && data.ok) return data.listing.status;
-  } catch {}
-  return null;
 }
 
 $("#efPay").addEventListener("click", async () => {
@@ -617,14 +610,11 @@ $("#efPay").addEventListener("click", async () => {
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the M-Pesa prompt.");
     showPayStatus(`📱 Check your phone — enter your M-Pesa PIN to pay KSh ${amount.toLocaleString("en-KE")}. Reference ${currentListingRef}.`, "pending");
-    const outcome = await pollPayment(data.checkoutRequestId);
-    if (outcome === "paid") {
-      const status = await listingStatus(currentListingRef);
-      if (status === "published") {
-        showPayStatus(`🟢 Payment received and your listing is LIVE on KaziWave! Reference ${currentListingRef}.`, "success");
-      } else {
-        showPayStatus(`✅ Payment received! Your listing is under quick review and goes live shortly. Keep reference ${currentListingRef}.`, "success");
-      }
+    const outcome = await pollListing(currentListingRef);
+    if (outcome === "published") {
+      showPayStatus(`🟢 Payment received and your listing is LIVE on KaziWave! Reference ${currentListingRef}.`, "success");
+    } else if (outcome === "paid") {
+      showPayStatus(`✅ Payment received! Your listing is under quick review and goes live shortly. Keep reference ${currentListingRef}.`, "success");
     } else if (outcome === "failed") {
       showPayStatus("❌ The payment did not go through. You can try again or confirm on WhatsApp.", "error");
     } else {
