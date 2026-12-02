@@ -1,0 +1,32 @@
+name: M-Pesa worker diagnostic
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Worker liveness
+        run: |
+          echo "--- GET /api/listings/published ---"
+          curl -s -w "\nHTTP %{http_code}\n" https://kaziwave.blastmugo.workers.dev/api/listings/published
+          echo "--- GET /api/status ---"
+          curl -s -w "\nHTTP %{http_code}\n" "https://kaziwave.blastmugo.workers.dev/api/status?checkoutRequestId=ci-diag"
+
+      - name: STK push probe (sandbox-safe, KSh 1, no listing ref)
+        run: |
+          code=$(curl -s -o /tmp/stk.json -w "%{http_code}" -X POST \
+            https://kaziwave.blastmugo.workers.dev/api/stkpush \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"0712345678","amount":1}')
+          echo "HTTP $code"
+          cat /tmp/stk.json
+          echo
+          if [ "$code" = "503" ]; then
+            echo "::error::Worker reports payments not configured - one or more Daraja secrets are missing."
+          elif [ "$code" = "502" ]; then
+            echo "::error::Daraja rejected the request (check consumer key/secret, shortcode, passkey, DARAJA_ENV)."
+          elif [ "$code" = "200" ]; then
+            echo "::notice::STK push accepted by Daraja sandbox - credentials are live."
+          fi
