@@ -89,9 +89,9 @@ async function putListing(env, listing) {
 
 function publicListing(l) {
   const { ref, company, title, county, category, status, amount,
-    createdAt, paidAt, publishedAt, contact, email, details } = l;
+    createdAt, paidAt, publishedAt, details } = l;
   return { ref, company, title, county, category, package: l.package, status, amount,
-    createdAt, paidAt, publishedAt, contact, email, details };
+    createdAt, paidAt, publishedAt, details };
 }
 
 async function accessToken(env) {
