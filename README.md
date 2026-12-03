@@ -95,7 +95,7 @@ posting, record the `source`, and **never** list an employer that charges candid
 
 ## Employer / monetisation
 - "Employers" tab shows Standard (KSh 1,000) / Featured (KSh 3,500) / Bulk packages with
-  `mailto:employers@kaziwave.co.ke` and WhatsApp CTAs. Payments can later be wired to M-Pesa
+  `mailto:blastmugo@gmail.com` and WhatsApp CTAs. Payments can later be wired to M-Pesa
   (Daraja API) — not included in this static version.
 
 ## Also on the site
@@ -243,7 +243,36 @@ Deploy steps:
 5. Set the callback URL in your Daraja app dashboard to the same `/api/callback` URL.
 6. In `js/app.js`, set `MPESA_API_BASE` to your worker URL (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev`) and redeploy the site.
 
-Going live: create a production app on Daraja, replace the secrets with production
-values, set `DARAJA_ENV=production`, and use your real Paybill/Till shortcode + passkey.
+Going live: see "Real M-Pesa payments — step by step" below.
+
+## Real M-Pesa payments — step by step
+
+The worker code is production-ready (sandbox/production switch is built in). To take
+real payments from employers:
+
+1. **Check what mode you are in** — the "Online payments are not configured yet."
+   message appears only when Daraja secrets are missing on the worker. With sandbox
+   values set, STK pushes only reach Safaricom's *test* numbers — real employers see
+   nothing. Real money requires production mode.
+2. **Get a real collection account** — a Safaricom **Paybill or Till number** in your
+   name/business (apply via Safaricom M-Pesa or your bank; you need ID + business
+   documents for a business Paybill).
+3. **Go live on Daraja**: log in at developer.safaricom.co.ke → your app → click
+   **Go Live / Upgrade to production**. You receive **production** Consumer Key/Secret
+   (different from sandbox) and your app is tied to your Paybill/Till. The production
+   passkey is issued there too.
+4. **Update the worker secrets** (Cloudflare dashboard → Workers → kaziwave →
+   Settings → Variables & Secrets, then Deploy):
+   - `DARAJA_ENV` = `production`
+   - `DARAJA_SHORTCODE` = your real Paybill/Till number
+   - `DARAJA_CONSUMER_KEY` / `DARAJA_CONSUMER_SECRET` = production values
+   - `DARAJA_PASSKEY` = production passkey
+   - `CALLBACK_URL` = `https://kaziwave.blastmugo.workers.dev/api/callback` (unchanged)
+   - `ALLOWED_ORIGIN` = `https://kaziwave.site`
+5. **Test with KSh 1** — post a listing on the site, pay with a real phone, confirm
+   the prompt arrives and the admin console shows "Paid".
+6. Every Daraja environment change must end with **Save + Deploy** — saving alone is
+   not live.
+
 No secrets are ever committed to this repository.
 
