@@ -1,4 +1,4 @@
-const CACHE = "kaziwave-v10";
+const CACHE = "kaziwave-v11";
 const ASSETS = [
   "./",
   "index.html",
@@ -17,6 +17,9 @@ const ASSETS = [
   "js/app.js",
   "manifest.json",
   "assets/icon-192.png",
+  "assets/icon-512.png",
+  "assets/logo-mark.png",
+  "assets/favicon.png",
   "assets/icon-512.png"
 ];
 

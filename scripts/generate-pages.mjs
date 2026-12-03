@@ -110,7 +110,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="${prefix}assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="${prefix}assets/favicon.png" />
   <link rel="stylesheet" href="${prefix}css/styles.css" />
   <meta name="google-site-verification" content="Z6ZKiK97tPHVA-_iEz5wlJaJYpu-hNOgfo4UPhfdVUk" />
   ${ld ? `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }, null, 2)}\n</script>` : ""}
@@ -120,7 +120,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a class="brand" href="${prefix}index.html"><span class="brand-mark">K</span><span class="brand-text">Kazi<span>Wave</span></span></a>
+        <a class="brand" href="${prefix}index.html"><img class="brand-mark" src="${prefix}assets/logo-mark.png" alt="" width="36" height="36"><span class="brand-text">Kazi<span>Wave</span></span></a>
         <a class="btn ghost" href="${prefix}index.html">🔍 All jobs</a>
       </div>
     </div>

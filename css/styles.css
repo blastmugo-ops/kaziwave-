@@ -58,8 +58,8 @@ button { font-family: inherit; }
 .brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.25rem; }
 .brand-text span { color: var(--primary); }
 .brand-mark {
-  display: grid; place-items: center; width: 36px; height: 36px;
-  background: var(--primary); color: #fff; border-radius: 10px; font-weight: 800;
+  width: 36px; height: 36px; object-fit: contain;
+  background: #fff; border-radius: 10px;
 }
 .theme-toggle {
   border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
