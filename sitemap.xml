@@ -2,497 +2,532 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kaziwave.site/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/cv.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/guides.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/deals.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/faq.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/privacy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/terms.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/turkana/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/bomet/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/mombasa/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nakuru/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/siaya/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/cfk-africa/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/ires/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/lodwar-hills-hospital/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/techminds-technologies/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/kenya-defence-forces-ministry-of-defence/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kenya-employer-see-opportunities-for-young-kenyans/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/cfk-africa/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/ires/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/lodwar-hills-hospital/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/techminds-technologies/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/kenya-defence-forces-ministry-of-defence/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kenya-revenue-authority-kra/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/namo-hospital/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/sportpesa/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/aga-khan-health-service-kenya-aga-khan-hospital-kisumu/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/and-internship-opportunities-december-2026/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/brs/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/catholic-relief-services-crs/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/county-government-of-mombasa-public-service-board/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/county-government-of-nakuru-public-service-board/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/crossword-consulting/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/drc-danish-refugee-council/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/equity-bank-kenya/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/ilri-international-livestock-research-institute/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kenton-college/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kenya-national-council-for-population-and-development-kncpd/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kaziwave.site/companies/ketraco-kenya-electricity-transmission-co/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/kisumu-county-public-service-board/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/kra/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/matibabu-foundation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/ministry-of-labour-and-social-protection/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/multichoice/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/opportunities-applications-open-until-filled/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/petanns-kenya/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/plan-international/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/ppra/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/ppra-public-procurement-regulatory-authority/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/recruitment-client-via-myjobmag/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/the-national-treasury-and-economic-planning/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/companies/vacancies-december-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/women-s-empowerment-link-us-pharmacopeia-usp/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/companies/ywca-kenya/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kaziwave.site/jobs/nairobi/kw-031/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-047/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-034/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-032/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-033/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-036/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-045/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-046/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-048/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nakuru/kw-052/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-051/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-157/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-181/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-135/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-155/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/kw-116/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-156/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-103/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-159/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-137/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-049/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-114/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-101/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/turkana/kw-115/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/bomet/kw-131/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-183/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/kw-104/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-134/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-041/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-039/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-113/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-132/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-179/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-044/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-178/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-182/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/mombasa/kw-054/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-043/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/kw-053/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kaziwave.site/jobs/nationwide/kw-180/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/kisumu/kw-055/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-158/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/turkana/kw-117/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/turkana/kw-133/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/turkana/kw-118/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-136/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-040/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-042/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-050/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-037/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nairobi/kw-102/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-106/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/siaya/kw-038/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kaziwave.site/jobs/nationwide/kw-105/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

@@ -21,21 +21,7 @@
  */
 
 const JOBS = [
-  {
-    id: "kw-031",
-    title: "Multiple Positions: Engineers, Technical & Corporate Roles (10 Posts)",
-    company: "KETRACO — Kenya Electricity Transmission Co.",
-    county: "Nairobi",
-    category: "Government",
-    type: "Permanent & Pensionable",
-    salary: "Per KETRACO salary scales",
-    posted: "2026-11-28",
-    deadline: "2026-12-04",
-    url: "https://www.ketraco.co.ke/about-us/careers",
-    source: "MyGov / Pulse Kenya (Nov 2026)",
-    featured: true,
-    description: "KETRACO has advertised 10 vacant positions for engineers, technical specialists and corporate professionals on permanent and pensionable terms.\n\nRoles include senior legal, project planning & economic regulation, and supply chain management positions (KET 5 grades and similar).\n\nDEADLINE: Friday, 4 December 2026. Review full specifications and submit your application package via the KETRACO website portal.\n\nApplication is FREE — never pay anyone claiming to secure you a KETRACO job."
-  },
+
   {
     id: "kw-032",
     title: "35 Vacancies Across 21 Positions (Legal, ICT, Finance, Audit, HR & More)",
@@ -703,5 +689,89 @@ const JOBS = [
     source: "Opportunities for Young Kenyans (auto-fetched)",
     featured: false,
     description: "The Australian High Commission in Nairobi has announced employment opportunities for Senior Visa Processing Officers (SVPOs) at Level 4 (LE4)\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-04 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-178",
+    title: "JTL Hiring Direct Sales Agent",
+    company: "Kenya employer (see Opportunities for Young Kenyans)",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-05",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/05/jtl-hiring-direct-sales-agent-7/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-179",
+    title: "Internship Program Opportunities Open At KRA",
+    company: "KRA",
+    county: "Nationwide",
+    category: "Internship",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-05",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/05/internship-program-opportunities-open-at-kra-4/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "In support of the Government’s Youth Initiative to develop a pool of young talent for the Kenyan Labour Market, KRA\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-180",
+    title: "NDMA Hiring Secretary/Chief Executive Officer",
+    company: "Kenya employer (see Opportunities for Young Kenyans)",
+    county: "Nationwide",
+    category: "Government",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-04",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/04/ndma-hiring-secretary-chief-executive-officer/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "The National Drought Management Authority (NDMA) is a State Corporationestablished under the NDMA Act, 2016. The Act mandates the Authority\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-181",
+    title: "35 Vacancies Open At PPRA",
+    company: "PPRA",
+    county: "Nationwide",
+    category: "Government",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-04",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/04/35-vacancies-open-at-ppra-3/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "The Public Procurement Regulatory Authority is established under the PublicProcurement and Asset Disposal Act, 2015. The Authority’s mission is ‘Topromote\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-182",
+    title: "JTL Hiring Direct Sales Agent ( Coast Region)",
+    company: "Kenya employer (see Opportunities for Young Kenyans)",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-04",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/04/jtl-hiring-direct-sales-agent-coast-region-3/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "We are looking for driven Sales Agents to promote our Faiba Fixed products and services, engagecustomers to understand their needs,\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-183",
+    title: "Durham International School Kenya Hiring: 20 Teaching, Leadership and Support Job Vacancies – December 2026",
+    company: "Vacancies – December 2026",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-04",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/04/durham-international-school-kenya-hiring-20-teaching-leadership-and-support-job-vacancies-december-2026/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Durham International School Kenya has announced multiple employment opportunities for experienced educators, school leaders, administrative professionals and support staff interested\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
   }
 ];
