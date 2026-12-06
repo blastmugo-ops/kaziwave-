@@ -243,6 +243,27 @@ Deploy steps:
 5. Set the callback URL in your Daraja app dashboard to the same `/api/callback` URL.
 6. In `js/app.js`, set `MPESA_API_BASE` to your worker URL (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev`) and redeploy the site.
 
+### Admin WhatsApp alerts on paid listings
+
+Whenever Daraja reports a successful payment, the worker sends your WhatsApp a message with the
+reference, package, amount, employer and a link to admin.html — so you know instantly what to publish.
+
+Setup (one-time):
+
+1. `wrangler secret put ADMIN_WHATSAPP` — your number in international format without `+`, e.g. `254799891192`.
+2. Pick one delivery provider:
+   - **CallMeBot (fastest, free for personal use):** add the CallMeBot number shown at
+     <https://www.callmebot.com/blog/free-api-whatsapp-messages/> to your contacts, send it
+     "I allow callmebot to send me messages", then `wrangler secret put CALLMEBOT_APIKEY`
+     with the API key it replies with.
+   - **Meta WhatsApp Cloud API (official):** create an app at <https://developers.facebook.com>,
+     add the WhatsApp product, then `wrangler secret put WA_TOKEN` (permanent access token)
+     and `wrangler secret put WA_PHONE_NUMBER_ID`. Note: text messages are only deliverable
+     inside a 24-hour customer-service window unless you register an approved message template —
+     for a single admin who messages the business number once, the window stays open.
+3. Redeploy the worker (`cd worker && npx wrangler deploy`). Alerts are optional — with no
+   `ADMIN_WHATSAPP` set the worker behaves exactly as before.
+
 Going live: see "Real M-Pesa payments — step by step" below.
 
 ## Real M-Pesa payments — step by step
