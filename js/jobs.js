@@ -224,21 +224,7 @@ const JOBS = [
     featured: false,
     description: "Two more KRA 2027 opportunities:\n\n• Pupillage Programme (Ref KRAPPL 01-2027): law graduates enrolled in the Advocates Training Programme at the Kenya School of Law between January 2024 and December 2026. 12-month placement.\n\n• Industrial Attachment Programme (Jan–Mar 2027 intake): continuing students with a valid introduction letter from a recognised university or college. 3-month placement.\n\nDEADLINE for both: Monday, 14 December 2026, via erecruitment.kra.go.ke.\n\nKRA recruitment is FREE at every stage."
   },
-  {
-    id: "kw-047",
-    title: "Kazi Majuu: Overseas Jobs Recruitment — Nurses, Drivers, Security, Riders, Construction & More",
-    company: "Ministry of Labour and Social Protection",
-    county: "Nairobi",
-    category: "Casual",
-    type: "Overseas employment",
-    salary: "Varies by country & role",
-    posted: "2026-11-30",
-    deadline: "2026-12-05",
-    url: "https://www.labour.go.ke/",
-    source: "CS Alfred Mutua announcement (29 Nov 2026)",
-    featured: true,
-    description: "The Government's Kazi Majuu programme has thousands of overseas vacancies in Germany, Belgium, Qatar, UAE, Serbia, Saudi Arabia, Bahrain and Oman.\n\nRoles include: nurses, caregivers, drivers, construction workers, security personnel, motorcycle riders, baristas, aircraft cleaners and farm workers.\n\nRecruitment days: 2, 3 and 5 December 2026 at the KICC, Nairobi — carried certificates, professional qualifications and a valid Kenyan passport (or a slip confirming pending passport biometrics).\n\n⚠️ Use ONLY government-approved recruitment agencies. Some positions may attract transport/visa costs set by agencies — confirm everything in writing first, and never pay for a 'job slot'.\n\nBefore paying ANY fee or signing any contract, verify the agency on the official National Employment Authority (NEA) register: https://neaims.go.ke/EmploymentAgencyList.aspx (also at https://diaspora.go.ke/verify). A legitimate agency will give you its NEA registration number — if it refuses, walk away. Report fraud: +254 799 891 192."
-  },
+
   {
     id: "kw-048",
     title: "15 Full-Time Roles: Commercial, Risk, Credit & Foundation (incl. Regional Coordinator)",
@@ -773,5 +759,89 @@ const JOBS = [
     source: "Opportunities for Young Kenyans (auto-fetched)",
     featured: false,
     description: "Durham International School Kenya has announced multiple employment opportunities for experienced educators, school leaders, administrative professionals and support staff interested\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-05 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-202",
+    title: "10 Vacancies Open At Britam",
+    company: "Britam",
+    county: "Nairobi",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/10-vacancies-open-at-britam-7/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Requisition Title Location Posting Date Actions Corporate Sales Executive – IFA Channel Kenya-Nairobi 02-12-2026 Apply‌ Corporate Sales Executive – FA\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-203",
+    title: "37 Vacancies Open At KPMG One Africa",
+    company: "KPMG One Africa",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/37-vacancies-open-at-kpmg-one-africa/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Open Opportunities at KPMG One Africa Alliance Market Lead – Microsoft – Africa Alliance Market Lead ServiceNow – Africa Complex\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-204",
+    title: "6 Vacancies Open At IOM",
+    company: "IOM",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/6-vacancies-open-at-iom-5/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Posting Date Apply Job Updates Channel https://whatsapp.com/channel/0029VaQyVGkCsU9W0mNAAq2I\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-205",
+    title: "7 Vacancies Open At SBM Bank",
+    company: "SBM Bank",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/7-vacancies-open-at-sbm-bank-5/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Explore available jobs Select department\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-206",
+    title: "Jobs Opportunities Open At University Of Nairobi",
+    company: "University Of Nairobi",
+    county: "Nairobi",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/jobs-opportunities-open-at-university-of-nairobi/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Jobs Do you… Then you have what it takes to help UoN achieve excellence! No matter where you start your\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
+  },
+  {
+    id: "kw-207",
+    title: "7 Vacancies Open At Zetech University",
+    company: "Zetech University",
+    county: "Nationwide",
+    category: "Corporate",
+    type: "See advert",
+    salary: "As per advert",
+    posted: "2026-12-06",
+    url: "https://opportunitiesforyoungkenyans.co.ke/2026/12/06/7-vacancies-open-at-zetech-university-7/",
+    source: "Opportunities for Young Kenyans (auto-fetched)",
+    featured: false,
+    description: "Zetech University Careers Current open vacancies Graduate Assistant – Law [ Ref :ZU/10/Adv/214/2026 ] Date Posted: Nov 24th, 2026 16:02\n\nDuties, requirements and application steps are in the full advert — open the link above and apply directly via the employer's official portal or address before the stated deadline.\n\nImported automatically from Opportunities for Young Kenyans on 2026-12-06 — always open the advert to verify details before applying.\n\nApplication is FREE — never pay any fee to apply for a job."
   }
 ];
