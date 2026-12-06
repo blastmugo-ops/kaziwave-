@@ -4,6 +4,9 @@
    DARAJA_CONSUMER_KEY, DARAJA_CONSUMER_SECRET, DARAJA_SHORTCODE, DARAJA_PASSKEY,
    CALLBACK_URL (public URL of /api/callback), DARAJA_ENV ("sandbox"|"production"),
    ALLOWED_ORIGIN (e.g. https://kaziwave.site), ADMIN_TOKEN (any long random string).
+   Optional admin WhatsApp alerts on paid listings: ADMIN_WHATSAPP (e.g. 254799891192)
+   plus CALLMEBOT_APIKEY (free self-notification bot) or WA_TOKEN + WA_PHONE_NUMBER_ID
+   (official Meta WhatsApp Cloud API).
 
    KV binding "KV" is REQUIRED for listings/payment status (wrangler.toml or dashboard). */
 
@@ -315,7 +318,36 @@ async function handleStkPush(request, env) {
   }, 200, env);
 }
 
-async function handleCallback(request, env) {
+function paymentAlertText(listing) {
+  return [
+    `💰 KaziWave payment received — ${listing.ref}`,
+    `${listing.package} · KSh ${(listing.amount || 0).toLocaleString("en-KE")}`,
+    `${listing.company} — "${listing.title}" (${listing.county})`,
+    `Contact: ${listing.contact || "—"} · ${listing.phone || "no phone"}`,
+    "Open admin.html to review & publish: https://kaziwave.site/admin.html"
+  ].join("\n");
+}
+
+async function notifyAdmin(env, text) {
+  const to = String(env.ADMIN_WHATSAPP || "").replace(/\D/g, "");
+  if (!to) return;
+  try {
+    if (env.WA_TOKEN && env.WA_PHONE_NUMBER_ID) {
+      await fetch(`https://graph.facebook.com/v21.0/${env.WA_PHONE_NUMBER_ID}/messages`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.WA_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body: text } })
+      });
+    } else if (env.CALLMEBOT_APIKEY) {
+      await fetch(
+        `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent("+" + to)}` +
+        `&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(env.CALLMEBOT_APIKEY)}`
+      );
+    }
+  } catch {}
+}
+
+async function handleCallback(request, env, ctx) {
   const cb = await request.json().catch(() => null);
   const stk = cb && cb.Body && cb.Body.stkCallback;
   if (stk && env.KV && stk.CheckoutRequestID) {
@@ -327,6 +359,7 @@ async function handleCallback(request, env) {
         listing.status = "paid";
         listing.paidAt = new Date().toISOString();
         await putListing(env, listing);
+        if (ctx) ctx.waitUntil(notifyAdmin(env, paymentAlertText(listing)));
       }
     }
   }
@@ -350,7 +383,7 @@ async function handleStatus(url, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
@@ -372,7 +405,7 @@ export default {
       return handleStkPush(request, env).catch((e) =>
         json({ ok: false, message: e.message || "Server error" }, 500, env));
     }
-    if (path === "/api/callback" && request.method === "POST") return handleCallback(request, env);
+    if (path === "/api/callback" && request.method === "POST") return handleCallback(request, env, ctx);
     if (path === "/api/status" && request.method === "GET") return handleStatus(url, env);
     return json({ ok: false, error: "not_found" }, 404, env);
   }
