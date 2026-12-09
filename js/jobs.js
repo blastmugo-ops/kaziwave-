@@ -52,21 +52,7 @@ const JOBS = [
     featured: false,
     description: "State agencies under the National Treasury have opened 41 job opportunities spanning project management, commercial enterprise, administration, finance, procurement regulation and transport.\n\nRoles range from senior management to administrative and support positions. Applications close between 30 November and 10 December 2026 depending on the agency — check each advert.\n\nApply via the Treasury vacancies page. Hard-copy rules and document requirements (including CUE-equated foreign certificates) are stated in each advert."
   },
-  {
-    id: "kw-034",
-    title: "Senior Finance & Accounts Officer / Office Administrators (3 Posts)",
-    company: "Kenya National Council for Population and Development (KNCPD)",
-    county: "Nairobi",
-    category: "Government",
-    type: "Permanent & Pensionable",
-    salary: "Per KNCPD scales",
-    posted: "2026-11-27",
-    deadline: "2026-12-08",
-    url: "https://www.treasury.go.ke/vacancies/",
-    source: "KNCPD advert 07-09/2026",
-    featured: false,
-    description: "KNCPD, a semi-autonomous government agency under the National Treasury, is recruiting:\n\n• Senior Finance and Accounts Officer (Ref 07/2026)\n• Senior Office Administrator (Ref 08/2026)\n• Assistant Office Administrator (Ref 09/2026)\n\nApplications by email as directed in the advert or delivered to the Director General, Chancery Building, 4th floor, Nairobi. DEADLINE: 8 December 2026, 5:00 PM.\n\nApplicants are warned against using unofficial email addresses — follow the advert exactly. Canvassing leads to automatic disqualification."
-  },
+
   {
     id: "kw-036",
     title: "KDF December Recruitment: GSO Cadets, Specialist Officers, Tradesmen & General Duty Recruits",
