@@ -22,36 +22,8 @@
 
 const JOBS = [
 
-  {
-    id: "kw-032",
-    title: "35 Vacancies Across 21 Positions (Legal, ICT, Finance, Audit, HR & More)",
-    company: "PPRA — Public Procurement Regulatory Authority",
-    county: "Nairobi",
-    category: "Government",
-    type: "Permanent & Pensionable",
-    salary: "Per PPRA salary scales",
-    posted: "2026-11-28",
-    deadline: "2026-12-10",
-    url: "https://www.ppra.go.ke/",
-    source: "PPRA advert (Nov 2026)",
-    featured: false,
-    description: "PPRA has announced 35 job vacancies across 21 positions covering legal services, compliance, ICT, finance, internal audit, records management, human resource management and corporate communications.\n\nDEADLINE: Thursday, 10 December 2026, 5:00 PM EAT.\n\nPPRA is an equal opportunity employer — youth, women, persons with disabilities and candidates from marginalised communities are encouraged to apply.\n\nApplication is FREE. Report anyone soliciting money for these positions."
-  },
-  {
-    id: "kw-033",
-    title: "41 Job Opportunities Across Treasury, NYS & State Agencies",
-    company: "The National Treasury & Economic Planning",
-    county: "Nairobi",
-    category: "Government",
-    type: "Permanent & Pensionable / Contract",
-    salary: "Per advertised scales",
-    posted: "2026-11-27",
-    deadline: "2026-12-10",
-    url: "https://www.treasury.go.ke/vacancies/",
-    source: "The Star (17 Nov 2026)",
-    featured: false,
-    description: "State agencies under the National Treasury have opened 41 job opportunities spanning project management, commercial enterprise, administration, finance, procurement regulation and transport.\n\nRoles range from senior management to administrative and support positions. Applications close between 30 November and 10 December 2026 depending on the agency — check each advert.\n\nApply via the Treasury vacancies page. Hard-copy rules and document requirements (including CUE-equated foreign certificates) are stated in each advert."
-  },
+
+
 
   {
     id: "kw-036",
