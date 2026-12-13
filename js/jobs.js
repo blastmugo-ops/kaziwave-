@@ -25,21 +25,7 @@ const JOBS = [
 
 
 
-  {
-    id: "kw-036",
-    title: "KDF December Recruitment: GSO Cadets, Specialist Officers, Tradesmen & General Duty Recruits",
-    company: "Kenya Defence Forces — Ministry of Defence",
-    county: "Nationwide",
-    category: "Government",
-    type: "Uniformed service (Permanent)",
-    salary: "KDF scales + training",
-    posted: "2026-11-25",
-    deadline: "2026-12-12",
-    url: "https://www.mod.go.ke/",
-    source: "MoD advert (12 Nov 2026)",
-    featured: true,
-    description: "KDF has announced its December 2026 recruitment:\n\n• GSO Cadets, Specialist Officers (chaplaincy, legal, medical) and Tradesmen/women — apply ONLINE at recruit.mod.go.ke by 12 December 2026.\n• General Duty Recruits — walk-in physical recruitment at 432 centres across all 47 counties, 14–28 December 2026.\n\nRequirements: Kenyan citizen with valid National ID, no criminal record, medically fit. Shortlists appear on www.mod.go.ke 21–25 December. Identification is biometric only — KDF issues NO calling letters.\n\nKDF RECRUITMENT IS 100% FREE. Anyone selling a 'calling letter' or 'slot' is committing a crime. Anti-corruption hotline: 0183749488."
-  },
+
   {
     id: "kw-037",
     title: "Sports Coordinator / Sports Manager / YDN Director",
