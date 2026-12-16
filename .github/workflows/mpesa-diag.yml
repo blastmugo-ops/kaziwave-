@@ -1,4 +1,4 @@
-name: M-Pesa worker diagnostic
+name: Payments worker diagnostic
 
 on:
   workflow_dispatch:
@@ -24,9 +24,9 @@ jobs:
           cat /tmp/stk.json
           echo
           if [ "$code" = "503" ]; then
-            echo "::error::Worker reports payments not configured - one or more Daraja secrets are missing."
+            echo "::error::Worker reports payments not configured - one or more SasaPay secrets are missing."
           elif [ "$code" = "502" ]; then
-            echo "::error::Daraja rejected the request (check consumer key/secret, shortcode, passkey, DARAJA_ENV)."
+            echo "::error::SasaPay rejected the request (check client ID/secret, merchant code, SASAPAY_ENV)."
           elif [ "$code" = "200" ]; then
-            echo "::notice::STK push accepted by Daraja sandbox - credentials are live."
+            echo "::notice::Payment request accepted by SasaPay sandbox - credentials are live."
           fi
