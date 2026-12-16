@@ -1,8 +1,11 @@
-/* KaziWave M-Pesa backend — Daraja STK Push + employer listings on Cloudflare Workers.
+/* KaziWave payments backend — SasaPay C2B (request-payment) + employer listings on Cloudflare Workers.
+
+   Collects from M-PESA, Airtel Money, T-Kash and SasaPay wallet — the channel is picked
+   automatically from the payer's phone prefix (NetworkCode).
 
    Secrets (wrangler secret put … or dashboard Variables and Secrets):
-   DARAJA_CONSUMER_KEY, DARAJA_CONSUMER_SECRET, DARAJA_SHORTCODE, DARAJA_PASSKEY,
-   CALLBACK_URL (public URL of /api/callback), DARAJA_ENV ("sandbox"|"production"),
+   SASAPAY_CLIENT_ID, SASAPAY_CLIENT_SECRET, SASAPAY_MERCHANT_CODE (Paybill/Till),
+   CALLBACK_URL (public URL of /api/callback), SASAPAY_ENV ("sandbox"|"production"),
    ALLOWED_ORIGIN (e.g. https://kaziwave.site), ADMIN_TOKEN (any long random string).
    Optional admin WhatsApp alerts on paid listings: ADMIN_WHATSAPP (e.g. 254799891192)
    plus CALLMEBOT_APIKEY (free self-notification bot) or WA_TOKEN + WA_PHONE_NUMBER_ID
@@ -10,8 +13,8 @@
 
    KV binding "KV" is REQUIRED for listings/payment status (wrangler.toml or dashboard). */
 
-const SANDBOX_BASE = "https://sandbox.safaricom.co.ke";
-const PRODUCTION_BASE = "https://api.safaricom.co.ke";
+const SANDBOX_BASE = "https://sandbox.sasapay.app";
+const PRODUCTION_BASE = "https://api.sasapay.app";
 const PACKAGE_AMOUNTS = { "Standard Listing": 1000, "Featured Listing": 3500 };
 
 let cachedToken = null;
@@ -62,16 +65,14 @@ function clientIp(request) {
 }
 
 function baseUrl(env) {
-  return env.DARAJA_ENV === "production" ? PRODUCTION_BASE : SANDBOX_BASE;
+  return env.SASAPAY_ENV === "production" ? PRODUCTION_BASE : SANDBOX_BASE;
 }
 
-function timestamp() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return (
-    `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}` +
-    `${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`
-  );
+function networkCodeFor(phone) {
+  const n = Number(String(phone).slice(3, 5));
+  if ((n >= 30 && n <= 39) || (n >= 50 && n <= 56) || (n >= 80 && n <= 89)) return "63903";
+  if (n >= 70 && n <= 79) return "63907";
+  return "63902";
 }
 
 function generateRef() {
@@ -99,11 +100,11 @@ function publicListing(l) {
 
 async function accessToken(env) {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 30000) return cachedToken.token;
-  const creds = btoa(`${env.DARAJA_CONSUMER_KEY}:${env.DARAJA_CONSUMER_SECRET}`);
-  const res = await fetch(`${baseUrl(env)}/oauth/v1/generate?grant_type=client_credentials`, {
+  const creds = btoa(`${env.SASAPAY_CLIENT_ID}:${env.SASAPAY_CLIENT_SECRET}`);
+  const res = await fetch(`${baseUrl(env)}/api/v1/auth/token/?grant_type=client_credentials`, {
     headers: { Authorization: `Basic ${creds}` }
   });
-  if (!res.ok) throw new Error("Could not authenticate with Daraja");
+  if (!res.ok) throw new Error("Could not authenticate with SasaPay");
   const data = await res.json();
   cachedToken = {
     token: data.access_token,
@@ -234,14 +235,13 @@ async function handleAdminStatus(request, env, ref) {
   return json({ ok: true, listing: publicListing(listing) }, 200, env);
 }
 
-/* ---------- Daraja STK push ---------- */
+/* ---------- payment request (SasaPay C2B / STK push) ---------- */
 
 async function handleStkPush(request, env) {
   for (const key of [
-    "DARAJA_CONSUMER_KEY",
-    "DARAJA_CONSUMER_SECRET",
-    "DARAJA_SHORTCODE",
-    "DARAJA_PASSKEY",
+    "SASAPAY_CLIENT_ID",
+    "SASAPAY_CLIENT_SECRET",
+    "SASAPAY_MERCHANT_CODE",
     "CALLBACK_URL"
   ]) {
     if (!env[key]) return json({ ok: false, message: "Online payments are not configured yet." }, 503, env);
@@ -268,36 +268,33 @@ async function handleStkPush(request, env) {
     amount = listing.amount;
   }
   if (!phone) {
-    return json({ ok: false, message: "Enter a valid Safaricom number, e.g. 0712 345 678." }, 400, env);
+    return json({ ok: false, message: "Enter a valid Kenyan mobile number, e.g. 0712 345 678." }, 400, env);
   }
   if (!Number.isFinite(amount) || amount < 1 || amount > 1000000) {
     return json({ ok: false, message: "Amount must be between KSh 1 and KSh 1,000,000." }, 400, env);
   }
 
-  const ts = timestamp();
   const token = await accessToken(env);
-  const res = await fetch(`${baseUrl(env)}/mpesa/stkpush/v1/processrequest`, {
+  const res = await fetch(`${baseUrl(env)}/api/v1/payments/request-payment/`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      BusinessShortCode: env.DARAJA_SHORTCODE,
-      Password: btoa(`${env.DARAJA_SHORTCODE}${env.DARAJA_PASSKEY}${ts}`),
-      Timestamp: ts,
-      TransactionType: "CustomerPayBillOnline",
-      Amount: amount,
-      PartyA: phone,
-      PartyB: env.DARAJA_SHORTCODE,
+      MerchantCode: env.SASAPAY_MERCHANT_CODE,
+      NetworkCode: networkCodeFor(phone),
       PhoneNumber: phone,
+      Amount: String(amount),
+      Currency: "KES",
       CallBackURL: env.CALLBACK_URL,
       AccountReference: sanitizeReference(ref || (body && body.reference)),
       TransactionDesc: "KaziWave listing"
     })
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.errorCode || data.errorMessage) {
+  const accepted = res.ok && (data.ResponseCode === "0" || data.ResponseCode === 0);
+  if (!accepted) {
     return json({
       ok: false,
-      message: data.errorMessage || "Safaricom rejected the request. Please try again shortly."
+      message: data.detail || data.ResponseDescription || "SasaPay rejected the request. Please try again shortly."
     }, 502, env);
   }
 
@@ -306,6 +303,7 @@ async function handleStkPush(request, env) {
     if (listing) {
       listing.status = "paying";
       listing.checkoutRequestId = data.CheckoutRequestID;
+      listing.paymentReference = data.TransactionReference || null;
       await putListing(env, listing);
     }
     await env.KV.put(`pay:${data.CheckoutRequestID}`, ref, { expirationTtl: 60 * 60 * 24 });
@@ -349,15 +347,17 @@ async function notifyAdmin(env, text) {
 
 async function handleCallback(request, env, ctx) {
   const cb = await request.json().catch(() => null);
-  const stk = cb && cb.Body && cb.Body.stkCallback;
-  if (stk && env.KV && stk.CheckoutRequestID) {
-    await env.KV.put(`stk:${stk.CheckoutRequestID}`, JSON.stringify(cb), { expirationTtl: 86400 });
-    const ref = await env.KV.get(`pay:${stk.CheckoutRequestID}`);
-    if (ref && stk.ResultCode === 0) {
+  const id = cb && cb.CheckoutRequestID;
+  if (cb && env.KV && id) {
+    await env.KV.put(`stk:${id}`, JSON.stringify(cb), { expirationTtl: 86400 });
+    const ref = await env.KV.get(`pay:${id}`);
+    const paid = (cb.ResultCode === 0 || cb.ResultCode === "0") && cb.Paid !== false;
+    if (ref && paid) {
       const listing = await getListing(env, ref);
       if (listing && listing.status !== "published") {
         listing.status = "paid";
         listing.paidAt = new Date().toISOString();
+        listing.receipt = cb.TransactionCode || cb.TransID || null;
         await putListing(env, listing);
         if (ctx) ctx.waitUntil(notifyAdmin(env, paymentAlertText(listing)));
       }
@@ -372,13 +372,12 @@ async function handleStatus(url, env) {
   if (!id) return json({ ok: false, error: "bad_request" }, 400, env);
   const raw = await env.KV.get(`stk:${id}`);
   if (!raw) return json({ ok: false, error: "pending" }, 200, env);
-  const result = (JSON.parse(raw).Body || {}).stkCallback || {};
-  const paid = result.ResultCode === 0;
-  const items = (result.CallbackMetadata || {}).Item || [];
+  const result = JSON.parse(raw);
+  const paid = (result.ResultCode === 0 || result.ResultCode === "0") && result.Paid !== false;
   return json({
     ok: true,
     status: paid ? "paid" : "failed",
-    receipt: (items.find((i) => i.Name === "MpesaReceiptNumber") || {}).Value || null
+    receipt: result.TransactionCode || result.TransID || null
   }, 200, env);
 }
 

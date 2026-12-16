@@ -3,9 +3,9 @@
 const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C";
 const WHATSAPP_CHAT_URL = "https://wa.me/254799891192";
 
-/* Set after deploying worker/ (see README "M-Pesa payments"): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
-const MPESA_API_BASE = "https://kaziwave.blastmugo.workers.dev";
-const MPESA_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
+/* Set after deploying worker/ (see README "SasaPay payments"): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
+const PAY_API_BASE = "https://kaziwave.blastmugo.workers.dev";
+const PAY_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
 
 const STORAGE_KEYS = {
   saved: "kaziwave_saved_jobs",
@@ -517,7 +517,7 @@ function employerRequestText() {
 }
 
 async function createListing() {
-  const res = await fetch(`${MPESA_API_BASE}/api/listings`, {
+  const res = await fetch(`${PAY_API_BASE}/api/listings`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(listingPayload())
@@ -532,11 +532,11 @@ $("#employerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("#employerForm button[type=submit]");
   btn.disabled = true;
-  if (MPESA_API_BASE && !currentListingRef && currentPackage() !== "Bulk / Agency") {
+  if (PAY_API_BASE && !currentListingRef && currentPackage() !== "Bulk / Agency") {
     try {
       const data = await createListing();
       $("#payRow").hidden = false;
-      showPayStatus(`📋 Request saved — your reference is ${data.ref}. Tap Pay with M-Pesa, or continue by email/WhatsApp.`, "success");
+      showPayStatus(`📋 Request saved — your reference is ${data.ref}. Tap Pay, or continue by email/WhatsApp.`, "success");
     } catch (err) {
       if (!String(err.message).includes("not configured")) {
         showPayStatus(`⚠️ ${err.message}`, "error");
@@ -553,9 +553,9 @@ $("#efWhatsapp").addEventListener("click", () => {
   window.open(`${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(employerRequestText())}`, "_blank", "noopener");
 });
 
-/* ---------- M-Pesa STK push (employer payments) ---------- */
+/* ---------- Payment request via SasaPay (employer payments) ---------- */
 function mpesaAmount() {
-  return MPESA_PRICES[currentPackage()] || null;
+  return PAY_PRICES[currentPackage()] || null;
 }
 
 function normalizeMpesaPhone(raw) {
@@ -578,7 +578,7 @@ async function pollListing(ref) {
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, 4000));
     try {
-      const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
+      const res = await fetch(`${PAY_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
       if (res.ok) {
         const data = await res.json();
         if (data.ok && ["published", "paid", "rejected"].includes(data.listing.status)) {
@@ -601,15 +601,15 @@ $("#efPay").addEventListener("click", async () => {
   showPayStatus("Saving your request…");
   try {
     if (!currentListingRef) await createListing();
-    showPayStatus(`📋 Reference ${currentListingRef} — sending M-Pesa prompt…`);
-    const res = await fetch(`${MPESA_API_BASE}/api/stkpush`, {
+    showPayStatus(`📋 Reference ${currentListingRef} — sending payment prompt…`);
+    const res = await fetch(`${PAY_API_BASE}/api/stkpush`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone, amount, ref: currentListingRef })
     });
     const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the M-Pesa prompt.");
-    showPayStatus(`📱 Check your phone — enter your M-Pesa PIN to pay KSh ${amount.toLocaleString("en-KE")}. Reference ${currentListingRef}.`, "pending");
+    if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the payment prompt.");
+    showPayStatus(`📱 Check your phone — enter your PIN to pay KSh ${amount.toLocaleString("en-KE")}. Reference ${currentListingRef}.`, "pending");
     const outcome = await pollListing(currentListingRef);
     if (outcome === "published") {
       showPayStatus(`🟢 Payment received and your listing is LIVE on KaziWave! Reference ${currentListingRef}.`, "success");
@@ -638,13 +638,13 @@ $("#trackBtn").addEventListener("click", async () => {
   }
   out.textContent = "Checking…";
   try {
-    const res = await fetch(`${MPESA_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
+    const res = await fetch(`${PAY_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error("Reference not found — check it and try again.");
     const l = data.listing;
     out.textContent = {
-      awaiting_payment: `⏳ Awaiting payment (KSh ${(l.amount || 0).toLocaleString("en-KE")}). Submit the form again and tap Pay with M-Pesa.`,
-      paying: "📱 Payment prompt sent — enter your M-Pesa PIN on your phone.",
+      awaiting_payment: `⏳ Awaiting payment (KSh ${(l.amount || 0).toLocaleString("en-KE")}). Submit the form again and tap Pay.`,
+      paying: "📱 Payment prompt sent — enter your PIN on your phone.",
       paid: "✅ Payment received — your listing is being reviewed and goes live shortly.",
       published: "🟢 Your listing is LIVE on KaziWave!",
       rejected: "❌ This listing was not approved. Contact us on WhatsApp for details."
@@ -674,9 +674,9 @@ function listingToJob(l) {
 }
 
 async function loadEmployerListings() {
-  if (!MPESA_API_BASE) return;
+  if (!PAY_API_BASE) return;
   try {
-    const res = await fetch(`${MPESA_API_BASE}/api/listings/published`);
+    const res = await fetch(`${PAY_API_BASE}/api/listings/published`);
     if (!res.ok) return;
     const data = await res.json();
     const jobs = (data.listings || []).map(listingToJob).filter((j) => !JOBS.some((x) => x.id === j.id));
@@ -804,7 +804,7 @@ KENYA_COUNTIES.forEach((c) => {
   opt.value = c; opt.textContent = c;
   $("#efCounty").appendChild(opt);
 });
-if (MPESA_API_BASE) $("#payRow").hidden = false;
+if (PAY_API_BASE) $("#payRow").hidden = false;
 
 renderStatsBar();
 renderAlertBanner();

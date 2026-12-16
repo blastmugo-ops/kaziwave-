@@ -95,8 +95,7 @@ posting, record the `source`, and **never** list an employer that charges candid
 
 ## Employer / monetisation
 - "Employers" tab shows Standard (KSh 1,000) / Featured (KSh 3,500) / Bulk packages with
-  `mailto:blastmugo@gmail.com` and WhatsApp CTAs. Payments can later be wired to M-Pesa
-  (Daraja API) — not included in this static version.
+  `mailto:blastmugo@gmail.com` and WhatsApp CTAs. Payments run through SasaPay — see "SasaPay payments" below.
 
 ## Also on the site
 - **Closing-soon strip** on the homepage (jobs with deadlines within 7 days, tap to open details).
@@ -114,14 +113,14 @@ posting, record the `source`, and **never** list an employer that charges candid
   3. **Open channel ↗**, paste, post. Takes ~10 seconds a day.
 
 ## Security
-- **No secrets in the repo.** All Daraja/admin credentials live as Cloudflare Worker secrets
+- **No secrets in the repo.** All payment/admin credentials live as Cloudflare Worker secrets
   (`wrangler secret put …`). If a secret was ever pasted into a chat, rotate it.
 - **Worker hardening:** constant-time admin-token comparison, KV-based rate limits
   (STK push: 10/hour per IP, 3/hour per phone; listing creation: 5/day per IP), server-side
   email validation, `nosniff`/`no-referrer`/`no-store` headers on every API response.
 - **CSP + referrer policy** on every page (strict `script-src 'self'` on the job site and
   landing pages; `unsafe-inline` only where inline JS is required: cv.html, admin.html).
-- **Payment trust chain:** Daraja callbacks mark listings `paid`, but only an admin token can
+- **Payment trust chain:** SasaPay callbacks mark listings `paid`, but only an admin token can
   publish. Admins should confirm the payment actually arrived (M-Pesa statement/CODE) before
   publishing — a forged callback can only flip a listing to `paid`, never live.
 - **Admin page:** `noindex` + robots.txt disallow; token kept in sessionStorage only.
@@ -205,47 +204,50 @@ Nothing was indexed under the github.io URL, so switching carries zero SEO cost.
 Paid listings are now stored in the worker's KV store and flow automatically:
 
 1. Employer fills the Hire form → worker saves it and returns a reference (e.g. `KW-AB12CD`)
-2. Employer taps **Pay with M-Pesa** → STK Push for the package amount (server-side amount, from the stored listing)
-3. Safaricom calls `/api/callback` → listing marked **paid**
+2. Employer taps **Pay** → SasaPay payment request for the package amount (server-side amount, from the stored listing)
+3. SasaPay calls `/api/callback` → listing marked **paid**
 4. You open **[admin.html](admin.html)**, enter your `ADMIN_TOKEN`, review and tap **Publish**
 5. The published listing is served by `GET /api/listings/published` and appears on the site instantly (merged into the job grid at runtime) — no code change or redeploy needed
 
 Employers can check status any time via **"Track your listing"** with their reference.
 
-Worker requirements (beyond the Daraja secrets):
+Worker requirements (beyond the SasaPay secrets):
 - **KV binding named `KV`** — wrangler: `npx wrangler kv namespace create PAYMENTS`, then set the id in `worker/wrangler.toml` (uncomment the block). Dashboard: Workers → kaziwave → Settings → Bindings → KV namespace, variable name `KV`.
 - **`ADMIN_TOKEN` secret** — any long random string; you paste it into admin.html to approve listings. Keep it private.
 - `admin.html` is `noindex` and blocked in robots.txt; all admin endpoints require the `X-Admin-Token` header.
 - Payment amounts are enforced server-side from the stored listing package — the client cannot pay a different amount.
 
-## M-Pesa payments (Daraja STK Push)
+## SasaPay payments (C2B payment request)
 
-Employer listing payments run through Safaricom Daraja STK Push. The backend is a
-Cloudflare Worker in `worker/` — credentials never touch the static site.
+Employer listing payments run through **SasaPay** (developer portal:
+<https://developer.sasapay.app>). One endpoint collects from **M-PESA, Airtel Money,
+T-Kash and SasaPay wallet** — the worker picks the channel automatically from the
+payer's phone prefix. The backend is a Cloudflare Worker in `worker/` — credentials
+never touch the static site.
 
 Architecture:
-- Site (GitHub Pages) → `POST https://<worker>/api/stkpush` → Daraja STK Push → employer's phone gets an M-Pesa prompt
-- Daraja → `POST https://<worker>/api/callback` (payment result)
-- Optional KV store enables `GET /api/status` polling so the page shows "Payment received"
+- Site (GitHub Pages) → `POST https://<worker>/api/stkpush` → SasaPay `request-payment` → payer's phone gets a prompt
+- SasaPay → `POST https://<worker>/api/callback` (payment result)
+- KV store backs `GET /api/status` polling so the page shows "Payment received"
 
 Deploy steps:
 1. Install Wrangler: `npm install -g wrangler`, then `wrangler login`.
-2. From `worker/`: `wrangler deploy` (uses `wrangler.toml`).
-3. Add secrets (get sandbox values from https://developer.safaricom.co.ke):
-   - `wrangler secret put DARAJA_CONSUMER_KEY`
-   - `wrangler secret put DARAJA_CONSUMER_SECRET`
-   - `wrangler secret put DARAJA_SHORTCODE` (sandbox: `174379`)
-   - `wrangler secret put DARAJA_PASSKEY` (sandbox test passkey is published in the Daraja "Test Credentials" docs page)
-   - `wrangler secret put CALLBACK_URL` (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev/api/callback`)
-   - `wrangler secret put DARAJA_ENV` (`sandbox` now; `production` when going live)
+2. From `worker/`: `npx wrangler deploy` (uses `wrangler.toml`).
+3. Create an app at <https://developer.sasapay.app> (sandbox first) and add secrets:
+   - `wrangler secret put SASAPAY_CLIENT_ID`
+   - `wrangler secret put SASAPAY_CLIENT_SECRET`
+   - `wrangler secret put SASAPAY_MERCHANT_CODE` (your Paybill/Till — SasaPay gives you a sandbox merchant code)
+   - `wrangler secret put CALLBACK_URL` (e.g. `https://kaziwave.blastmugo.workers.dev/api/callback`)
+   - `wrangler secret put SASAPAY_ENV` (`sandbox` now; `production` when going live)
    - `wrangler secret put ALLOWED_ORIGIN` (`https://kaziwave.site`)
-4. (Recommended) Create a KV namespace for payment status polling — see `worker/wrangler.toml`.
-5. Set the callback URL in your Daraja app dashboard to the same `/api/callback` URL.
-6. In `js/app.js`, set `MPESA_API_BASE` to your worker URL (e.g. `https://kaziwave-pay.<your-subdomain>.workers.dev`) and redeploy the site.
+4. Create a KV namespace for payment status polling — see `worker/wrangler.toml`.
+5. In `js/app.js`, set `PAY_API_BASE` to your worker URL and redeploy the site.
+
+Old Daraja secrets (`DARAJA_*`) can be deleted from the worker after this deploy.
 
 ### Admin WhatsApp alerts on paid listings
 
-Whenever Daraja reports a successful payment, the worker sends your WhatsApp a message with the
+Whenever SasaPay reports a successful payment, the worker sends your WhatsApp a message with the
 reference, package, amount, employer and a link to admin.html — so you know instantly what to publish.
 
 Setup (one-time):
@@ -264,36 +266,32 @@ Setup (one-time):
 3. Redeploy the worker (`cd worker && npx wrangler deploy`). Alerts are optional — with no
    `ADMIN_WHATSAPP` set the worker behaves exactly as before.
 
-Going live: see "Real M-Pesa payments — step by step" below.
+Going live: see "Going live with real payments" below.
 
-## Real M-Pesa payments — step by step
+## Going live with real payments — step by step
 
 The worker code is production-ready (sandbox/production switch is built in). To take
 real payments from employers:
 
 1. **Check what mode you are in** — the "Online payments are not configured yet."
-   message appears only when Daraja secrets are missing on the worker. With sandbox
-   values set, STK pushes only reach Safaricom's *test* numbers — real employers see
+   message appears only when SasaPay secrets are missing on the worker. With sandbox
+   values set, prompts only reach SasaPay's *test* environment — real employers see
    nothing. Real money requires production mode.
-2. **Get a real collection account** — a Safaricom **Paybill or Till number** in your
-   name/business (apply via Safaricom M-Pesa or your bank; you need ID + business
-   documents for a business Paybill).
-3. **Go live on Daraja**: log in at developer.safaricom.co.ke → your app → click
-   **Go Live / Upgrade to production**. You receive **production** Consumer Key/Secret
-   (different from sandbox) and your app is tied to your Paybill/Till. The production
-   passkey is issued there too.
+2. **Get a real SasaPay merchant account** — register at <https://sasapay.co.ke>
+   (or via the SasaPay app); you get a merchant code (Paybill/Till) your Working
+   Account settles to. KYC requires ID + business documents for an organisation.
+3. **Create a production app** on <https://developer.sasapay.app> — you receive
+   production Client ID / Client Secret, and link your real merchant code.
 4. **Update the worker secrets** (Cloudflare dashboard → Workers → kaziwave →
    Settings → Variables & Secrets, then Deploy):
-   - `DARAJA_ENV` = `production`
-   - `DARAJA_SHORTCODE` = your real Paybill/Till number
-   - `DARAJA_CONSUMER_KEY` / `DARAJA_CONSUMER_SECRET` = production values
-   - `DARAJA_PASSKEY` = production passkey
+   - `SASAPAY_ENV` = `production`
+   - `SASAPAY_MERCHANT_CODE` = your real Paybill/Till number
+   - `SASAPAY_CLIENT_ID` / `SASAPAY_CLIENT_SECRET` = production values
    - `CALLBACK_URL` = `https://kaziwave.blastmugo.workers.dev/api/callback` (unchanged)
    - `ALLOWED_ORIGIN` = `https://kaziwave.site`
 5. **Test with KSh 1** — post a listing on the site, pay with a real phone, confirm
-   the prompt arrives and the admin console shows "Paid".
-6. Every Daraja environment change must end with **Save + Deploy** — saving alone is
-   not live.
+   the prompt arrives, the WhatsApp alert lands and the admin console shows "Paid".
+6. Every worker change must end with **Deploy** — saving alone is not live.
 
 No secrets are ever committed to this repository.
 
