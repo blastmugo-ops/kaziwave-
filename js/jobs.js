@@ -138,36 +138,8 @@ const JOBS = [
     featured: false,
     description: "Two current Nairobi NGO-sector openings:\n\n• IT Support Officer — Women's Empowerment Link: helpdesk support, user account management, system troubleshooting, IT asset administration; IT/Computer Science degree or diploma with 2–3 years' experience.\n\n• Senior Financial Officer — US Pharmacopeial Convention (USP): accounting, payables, payroll, tax compliance, month-end close and donor reporting; accounting/finance degree with 5+ years' experience, NGO/donor-funded preferred.\n\nSee the full adverts on Corporate Staffing Services and apply as directed."
   },
-  {
-    id: "kw-045",
-    title: "KRA Internship Programme 2027 (Paid: KSh 25,000/18,000 monthly)",
-    company: "Kenya Revenue Authority (KRA)",
-    county: "Nationwide",
-    category: "Internship",
-    type: "Internship (12 months: Jan–Dec 2027)",
-    salary: "KSh 25,000 (degree) / KSh 18,000 (diploma) monthly stipend",
-    posted: "2026-11-30",
-    deadline: "2026-12-14",
-    url: "https://www.kra.go.ke/careers/2420-internship-program-opportunities-january-2027-to-december-2027-intake",
-    source: "MyGov (24 Nov 2026) / KRA careers",
-    featured: true,
-    description: "KRA is seeking Bachelor's Degree and Diploma graduates for its January–December 2027 Internship Programme across 50+ disciplines (finance, ICT, law, engineering, media and more).\n\nRequirements: graduated between January 2024 and December 2026 from a recognised institution; full-time availability for the entire 12 months; no previous internship undertaken. Persons with disability are encouraged to apply.\n\nDEADLINE: Monday, 14 December 2026. Apply online via erecruitment.kra.go.ke (register, complete your profile, select the internship listing and submit).\n\nKRA does NOT charge any fee at any stage of recruitment — application, shortlisting, interview or offer. Report anyone asking for money."
-  },
-  {
-    id: "kw-046",
-    title: "KRA Pupillage Programme & Industrial Attachment (Jan–Mar 2027 Intake)",
-    company: "Kenya Revenue Authority (KRA)",
-    county: "Nairobi",
-    category: "Internship",
-    type: "Pupillage (12 months) / Attachment (3 months)",
-    salary: "Stipend per KRA policy",
-    posted: "2026-11-30",
-    deadline: "2026-12-14",
-    url: "https://www.kra.go.ke/careers",
-    source: "MyGov (24 Nov 2026) / KRA careers",
-    featured: false,
-    description: "Two more KRA 2027 opportunities:\n\n• Pupillage Programme (Ref KRAPPL 01-2027): law graduates enrolled in the Advocates Training Programme at the Kenya School of Law between January 2024 and December 2026. 12-month placement.\n\n• Industrial Attachment Programme (Jan–Mar 2027 intake): continuing students with a valid introduction letter from a recognised university or college. 3-month placement.\n\nDEADLINE for both: Monday, 14 December 2026, via erecruitment.kra.go.ke.\n\nKRA recruitment is FREE at every stage."
-  },
+
+
 
   {
     id: "kw-048",
