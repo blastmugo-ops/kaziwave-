@@ -141,21 +141,7 @@ const JOBS = [
 
 
 
-  {
-    id: "kw-048",
-    title: "15 Full-Time Roles: Commercial, Risk, Credit & Foundation (incl. Regional Coordinator)",
-    company: "Equity Bank Kenya",
-    county: "Nationwide",
-    category: "Corporate",
-    type: "Full-time",
-    salary: "Equity Bank scales",
-    posted: "2026-11-26",
-    deadline: "2026-12-17",
-    url: "https://equitygroupholdings.co.ke/careers",
-    source: "Tuko.co.ke (Nov 2026) / Equity careers portal",
-    featured: true,
-    description: "Equity Bank Kenya has advertised 15 full-time positions across commercial, risk, credit and Equity Foundation functions — all based in Kenya.\n\nMost roles closed in late November, but several remain open: the Regional Coordinator role closes 17 December 2026, with others closing 5 December.\n\nApply through Equity Bank's official careers portal. Equity never charges recruitment fees — report anyone demanding payment."
-  },
+
   {
     id: "kw-049",
     title: "Casual Waiters & Waitresses (On-Call Staff Pool)",
