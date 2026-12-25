@@ -185,21 +185,7 @@ const JOBS = [
     featured: true,
     description: "The Kenya Defence Forces is recruiting General Service Officer (GSO) Cadets (Regular and Graduate), Specialist Officers, General Duty Recruits and Tradesmen/women in December 2026.\n\nONLINE applications (cadets, specialist officers, tradesmen/women) via recruit.mod.go.ke close 12 December 2026. Help desk: rms-helpdesk@mod.go.ke.\n\nGENERAL DUTY recruits: walk-in recruitment at 432 designated centres in ALL 47 counties from 14\u201328 December 2026 \u2014 check the official advert PDF on mod.go.ke for your sub-county date and venue.\n\nRecruitment is FREE. KDF does not use agents; nobody can secure you a slot for payment. Report anyone demanding money to the nearest police station."
   },
-  {
-    id: "kw-052",
-    title: "Multiple Positions: Medical, Administrative, Technical & Support Roles (123 Posts)",
-    company: "County Government of Nakuru \u2014 Public Service Board",
-    county: "Nakuru",
-    category: "Government",
-    type: "Permanent & pensionable / contract",
-    salary: "Per NCPSB salary scales (Job Groups H\u2013Q)",
-    posted: "2026-11-28",
-    deadline: "2026-12-24",
-    url: "https://nakuruhrmis.nakuru.go.ke/jobs",
-    source: "Nakuru CPSB adverts via The Kenya Times",
-    featured: false,
-    description: "Nakuru County Public Service Board invites qualified Kenyan citizens to apply for 123 vacancies across health (e.g. dermatologist, anaesthesiologist, nursing, dental), administration, Gilgil Municipality roles, transport, ICT, public health and support functions (Job Groups H\u2013Q).\n\nApply online via the Nakuru County HRMIS recruitment portal: log in, complete NCPSB Form 2, attach an updated CV and copies of academic/professional certificates and registrations (e.g. KMPDC). Deadline: before 5:00 PM on 24 December.\n\nMerit-based and FREE to apply \u2014 the board warns against anyone soliciting payment or favours for placement."
-  },
+
   {
     id: "kw-053",
     title: "Multiple Positions: ECDE Teachers, Health & Support Staff (7 Posts)",
