@@ -181,7 +181,7 @@ for (const [county, jobs] of countiesWithJobs) {
     <div class="card">
       <h2 style="font-size:1.05rem;margin:0 0 .4rem;">About finding work in ${county}</h2>
       <p>${evergreen}</p>
-      <p>New verified openings are posted daily on our <a href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">WhatsApp Channel</a>. Employers in ${county}: <a href="${prefix}index.html#employers">publish a listing from KSh 1,000</a>.</p>
+      <p>New verified openings are posted daily on our <a href="https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C" target="_blank" rel="noopener">WhatsApp Channel</a>. Employers in ${county}: <a href="${prefix}index.html#employers">post a job free</a>.</p>
     </div>
     ${crossLinks(county, countiesWithJobs, "counties", prefix)}
     <p><a href="${prefix}jobs/">← All counties with openings</a></p>`,

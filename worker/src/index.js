@@ -1,7 +1,10 @@
-/* KaziWave payments backend — SasaPay C2B (request-payment) + employer listings on Cloudflare Workers.
+/* KaziWave backend — employer listings (FREE to post) + SasaPay C2B payments on Cloudflare Workers.
 
-   Collects from M-PESA, Airtel Money, T-Kash and SasaPay wallet — the channel is picked
-   automatically from the payer's phone prefix (NetworkCode).
+   Employer listings are FREE: the form creates a listing straight into the review
+   queue (status "paid" = approved for review) and the admin gets a WhatsApp alert.
+   The SasaPay C2B endpoints below are kept for optional future paid packages —
+   they collect from M-PESA, Airtel Money, T-Kash and SasaPay wallet, picking the
+   channel automatically from the payer's phone prefix (NetworkCode).
 
    Secrets (wrangler secret put … or dashboard Variables and Secrets):
    SASAPAY_CLIENT_ID, SASAPAY_CLIENT_SECRET, SASAPAY_MERCHANT_CODE (Paybill/Till),
@@ -128,7 +131,7 @@ function sanitizeReference(raw) {
 
 /* ---------- employer listings ---------- */
 
-async function handleCreateListing(request, env) {
+async function handleCreateListing(request, env, ctx) {
   if (!env.KV) return json({ ok: false, message: "Listings storage is not configured yet." }, 503, env);
   if (!await rateLimit(env, `create:${clientIp(request)}`, 5, 86400)) {
     return json({ ok: false, message: "Too many listings from this network today. Contact us on WhatsApp if you need more." }, 429, env);
@@ -143,10 +146,10 @@ async function handleCreateListing(request, env) {
     return json({ ok: false, message: "Enter a valid email address." }, 400, env);
   }
   const pkg = String(b.package || "");
-  const amount = PACKAGE_AMOUNTS[pkg];
-  if (!amount) {
+  if (!PACKAGE_AMOUNTS[pkg]) {
     return json({ ok: false, message: "Choose Standard or Featured — Bulk is quoted separately on WhatsApp." }, 400, env);
   }
+  const amount = 0; // posting is FREE — SasaPay kept for optional future paid packages
   const listing = {
     ref: generateRef(),
     company: String(b.company).trim().slice(0, 120),
@@ -159,10 +162,12 @@ async function handleCreateListing(request, env) {
     details: String(b.details).trim().slice(0, 4000),
     package: pkg,
     amount,
-    status: "awaiting_payment",
+    status: "paid", /* review queue — admin publishes from admin.html */
+    paidAt: new Date().toISOString(),
     createdAt: new Date().toISOString()
   };
   await putListing(env, listing);
+  if (ctx) ctx.waitUntil(notifyAdmin(env, listingAlertText(listing)));
   return json({ ok: true, ref: listing.ref, amount }, 201, env);
 }
 
@@ -326,6 +331,15 @@ function paymentAlertText(listing) {
   ].join("\n");
 }
 
+function listingAlertText(listing) {
+  return [
+    `🆓 New FREE listing submitted — ${listing.ref}`,
+    `${listing.package} · ${listing.company} — "${listing.title}" (${listing.county})`,
+    `Contact: ${listing.contact || "—"} · ${listing.phone || "no phone"} · ${listing.email || ""}`,
+    "Open admin.html to review & publish: https://kaziwave.site/admin.html"
+  ].join("\n");
+}
+
 async function notifyAdmin(env, text) {
   const to = String(env.ADMIN_WHATSAPP || "").replace(/\D/g, "");
   if (!to) return;
@@ -388,7 +402,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
 
     if (path === "/api/listings" && request.method === "POST") {
-      return handleCreateListing(request, env).catch((e) =>
+      return handleCreateListing(request, env, ctx).catch((e) =>
         json({ ok: false, message: e.message || "Server error" }, 500, env));
     }
     if (path === "/api/listings/published" && request.method === "GET") return handlePublished(env);

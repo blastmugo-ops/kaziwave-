@@ -94,8 +94,11 @@ posting, record the `source`, and **never** list an employer that charges candid
   that username (or update the two hrefs in `index.html`).
 
 ## Employer / monetisation
-- "Employers" tab shows Standard (KSh 1,000) / Featured (KSh 3,500) / Bulk packages with
-  `mailto:blastmugo@gmail.com` and WhatsApp CTAs. Payments run through SasaPay — see "SasaPay payments" below.
+- Posting a listing is **FREE**: "Employers" tab shows Standard / Featured (both free) / Bulk
+  packages. Standard & Featured submissions are saved straight into the review queue and the
+  admin gets a WhatsApp alert; Bulk / Agency goes out by email/WhatsApp for a custom quote.
+  SasaPay payment endpoints remain deployed (unused) for optional future paid packages — see
+  "SasaPay payments" below.
 
 ## Also on the site
 - **Closing-soon strip** on the homepage (jobs with deadlines within 7 days, tap to open details).
@@ -201,13 +204,12 @@ Nothing was indexed under the github.io URL, so switching carries zero SEO cost.
 
 ## Employer dashboard & self-publishing
 
-Paid listings are now stored in the worker's KV store and flow automatically:
+Listings (free) are stored in the worker's KV store and flow automatically:
 
-1. Employer fills the Hire form → worker saves it and returns a reference (e.g. `KW-AB12CD`)
-2. Employer taps **Pay** → SasaPay payment request for the package amount (server-side amount, from the stored listing)
-3. SasaPay calls `/api/callback` → listing marked **paid**
-4. You open **[admin.html](admin.html)**, enter your `ADMIN_TOKEN`, review and tap **Publish**
-5. The published listing is served by `GET /api/listings/published` and appears on the site instantly (merged into the job grid at runtime) — no code change or redeploy needed
+1. Employer fills the Hire form → worker saves it FREE and returns a reference (e.g. `KW-AB12CD`) — no payment step
+2. The worker sends a WhatsApp alert to `ADMIN_WHATSAPP` with the submission details
+3. You open **[admin.html](admin.html)**, enter your `ADMIN_TOKEN`, review and tap **Publish**
+4. The published listing is served by `GET /api/listings/published` and appears on the site instantly (merged into the job grid at runtime) — no code change or redeploy needed
 
 Employers can check status any time via **"Track your listing"** with their reference.
 
@@ -217,9 +219,9 @@ Worker requirements (beyond the SasaPay secrets):
 - `admin.html` is `noindex` and blocked in robots.txt; all admin endpoints require the `X-Admin-Token` header.
 - Payment amounts are enforced server-side from the stored listing package — the client cannot pay a different amount.
 
-## SasaPay payments (C2B payment request)
+## SasaPay payments (C2B payment request) — kept for optional paid packages
 
-Employer listing payments run through **SasaPay** (developer portal:
+Posting is free, so this flow is dormant. The SasaPay integration (developer portal:
 <https://developer.sasapay.app>). One endpoint collects from **M-PESA, Airtel Money,
 T-Kash and SasaPay wallet** — the worker picks the channel automatically from the
 payer's phone prefix. The backend is a Cloudflare Worker in `worker/` — credentials
