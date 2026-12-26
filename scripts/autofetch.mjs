@@ -7,6 +7,11 @@
  * js/jobs.js. Landing pages + sitemap are regenerated afterwards by
  * scripts/generate-pages.mjs (CI runs it right after this script).
  *
+ * AUTO-SOURCED JOB LIFETIME: an auto-fetched job never stays live longer than
+ * MAX_AGE_DAYS (15) calendar days — each import gets a deadline of posted+14
+ * (posted day counts as day 1), and entries older than that are pruned on the
+ * next run even if they carried no deadline.
+ *
  * Safety rails:
  * - NEVER adds a job whose title/excerpt mentions application, registration or
  *   processing fees (KaziWave rule: job seekers never pay).
@@ -29,6 +34,19 @@ const args = process.argv.slice(2);
 const DRY_RUN = args.includes("--dry-run");
 const limitArg = args.find((a) => a.startsWith("--limit="));
 const LIMIT = limitArg ? Math.max(1, parseInt(limitArg.split("=")[1], 10) || 6) : 6;
+
+/* Auto-fetched jobs disappear at most 15 calendar days after they were posted. */
+const MAX_AGE_DAYS = 15;
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function isAutoFetched(j) {
+  return /auto-fetched/i.test(String(j.source || ""));
+}
 
 const SOURCES = [
   {
@@ -179,6 +197,8 @@ function postToJob(post, source, counties, idGen, today) {
     type: "See advert",
     salary: "As per advert",
     posted,
+    /* hard lifetime cap: posted day counts as day 1, so posted+14 = 15 days max */
+    deadline: addDays(posted, MAX_AGE_DAYS - 1),
     url,
     source: source.name + " (auto-fetched)",
     featured: false,
@@ -245,10 +265,12 @@ async function main() {
   }
 
   const expired = existing.filter(
-    (j) => j.deadline && j.deadline < today
+    (j) =>
+      (j.deadline && j.deadline < today) ||
+      (isAutoFetched(j) && addDays(j.posted, MAX_AGE_DAYS) <= today)
   );
   if (expired.length) {
-    console.log(`Pruning ${expired.length} job(s) past deadline: ${expired.map((j) => j.id).join(", ")}`);
+    console.log(`Pruning ${expired.length} expired job(s) (past deadline or older than ${MAX_AGE_DAYS} days): ${expired.map((j) => j.id).join(", ")}`);
   }
 
   if (!newJobs.length && !expired.length) {
@@ -262,7 +284,11 @@ async function main() {
     return;
   }
 
-  const kept = existing.filter((j) => !(j.deadline && j.deadline < today));
+  const kept = existing.filter(
+    (j) =>
+      !((j.deadline && j.deadline < today) ||
+        (isAutoFetched(j) && addDays(j.posted, MAX_AGE_DAYS) <= today))
+  );
   let raw = fs.readFileSync(JOBS_FILE, "utf8");
   if (newJobs.length) raw = appendJobs(raw, newJobs);
   if (expired.length) {

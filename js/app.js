@@ -3,9 +3,8 @@
 const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDp5Z1HwXbJkeZTAa0C";
 const WHATSAPP_CHAT_URL = "https://wa.me/254799891192";
 
-/* Set after deploying worker/ (see README "SasaPay payments"): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
+/* Set after deploying worker/ (see README): e.g. "https://kaziwave-pay.your-subdomain.workers.dev" */
 const PAY_API_BASE = "https://kaziwave.blastmugo.workers.dev";
-const PAY_PRICES = { "Standard Listing": 1000, "Featured Listing": 3500 };
 
 const STORAGE_KEYS = {
   saved: "kaziwave_saved_jobs",
@@ -528,104 +527,45 @@ async function createListing() {
   return data;
 }
 
+/* Posting is FREE — Standard/Featured listings are saved directly into the review
+   queue; Bulk / Agency still goes out by email for a custom quote. */
 $("#employerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("#employerForm button[type=submit]");
   btn.disabled = true;
-  if (PAY_API_BASE && !currentListingRef && currentPackage() !== "Bulk / Agency") {
-    try {
+  try {
+    if (currentPackage() === "Bulk / Agency") {
+      location.href = `mailto:blastmugo@gmail.com?subject=${
+        encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${currentPackage()})`)
+      }&body=${encodeURIComponent(employerRequestText())}`;
+    } else if (PAY_API_BASE && !currentListingRef) {
       const data = await createListing();
-      $("#payRow").hidden = false;
-      showPayStatus(`📋 Request saved — your reference is ${data.ref}. Tap Pay, or continue by email/WhatsApp.`, "success");
-    } catch (err) {
-      if (!String(err.message).includes("not configured")) {
-        showPayStatus(`⚠️ ${err.message}`, "error");
-      }
+      showPayStatus(`🆓 Listing saved — it's FREE. Your reference is ${data.ref}. Our team reviews new listings quickly and publishes them live. Track it below with your reference.`, "success");
     }
+  } catch (err) {
+    if (String(err.message).includes("not configured")) {
+      location.href = `mailto:blastmugo@gmail.com?subject=${
+        encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${currentPackage()})`)
+      }&body=${encodeURIComponent(employerRequestText())}`;
+    } else {
+      showPayStatus(`⚠️ ${err.message}`, "error");
+    }
+  } finally {
+    btn.disabled = false;
   }
-  btn.disabled = false;
-  location.href = `mailto:blastmugo@gmail.com?subject=${
-    encodeURIComponent(`Listing request — ${$("#efCompany").value.trim()} (${currentPackage()})`)
-  }&body=${encodeURIComponent(employerRequestText())}`;
 });
 
 $("#efWhatsapp").addEventListener("click", () => {
   window.open(`${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(employerRequestText())}`, "_blank", "noopener");
 });
 
-/* ---------- Payment request via SasaPay (employer payments) ---------- */
-function mpesaAmount() {
-  return PAY_PRICES[currentPackage()] || null;
-}
-
-function normalizeMpesaPhone(raw) {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (/^0[17]\d{8}$/.test(digits)) return `254${digits.slice(1)}`;
-  if (/^254[17]\d{8}$/.test(digits)) return digits;
-  if (/^[17]\d{8}$/.test(digits)) return `254${digits}`;
-  return null;
-}
-
+/* ---------- listing status messages ---------- */
 function showPayStatus(text, tone) {
   const el = $("#payStatus");
   el.textContent = text;
   el.className = `pay-status${tone ? ` ${tone}` : ""}`;
   el.hidden = false;
 }
-
-async function pollListing(ref) {
-  const deadline = Date.now() + 100000;
-  while (Date.now() < deadline) {
-    await new Promise((r) => setTimeout(r, 4000));
-    try {
-      const res = await fetch(`${PAY_API_BASE}/api/listings/${encodeURIComponent(ref)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.ok && ["published", "paid", "rejected"].includes(data.listing.status)) {
-          return data.listing.status;
-        }
-      }
-    } catch {}
-  }
-  return "unknown";
-}
-
-$("#efPay").addEventListener("click", async () => {
-  if (!$("#employerForm").reportValidity()) return;
-  const amount = mpesaAmount();
-  if (!amount) return showPayStatus("For Bulk / Agency packages we will invoice you on WhatsApp or email.");
-  const phone = normalizeMpesaPhone($("#efPhone").value);
-  if (!phone) return showPayStatus("Enter a valid Safaricom number in the phone field (e.g. 0712 345 678).", "error");
-  const btn = $("#efPay");
-  btn.disabled = true;
-  showPayStatus("Saving your request…");
-  try {
-    if (!currentListingRef) await createListing();
-    showPayStatus(`📋 Reference ${currentListingRef} — sending payment prompt…`);
-    const res = await fetch(`${PAY_API_BASE}/api/stkpush`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ phone, amount, ref: currentListingRef })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.message || "Could not send the payment prompt.");
-    showPayStatus(`📱 Check your phone — enter your PIN to pay KSh ${amount.toLocaleString("en-KE")}. Reference ${currentListingRef}.`, "pending");
-    const outcome = await pollListing(currentListingRef);
-    if (outcome === "published") {
-      showPayStatus(`🟢 Payment received and your listing is LIVE on KaziWave! Reference ${currentListingRef}.`, "success");
-    } else if (outcome === "paid") {
-      showPayStatus(`✅ Payment received! Your listing is under quick review and goes live shortly. Keep reference ${currentListingRef}.`, "success");
-    } else if (outcome === "failed") {
-      showPayStatus("❌ The payment did not go through. You can try again or confirm on WhatsApp.", "error");
-    } else {
-      showPayStatus(`⏳ If you completed the payment, keep reference ${currentListingRef} — track it any time in "Track your listing" below. We publish paid listings after a quick review.`);
-    }
-  } catch (err) {
-    showPayStatus(`⚠️ ${err.message}`, "error");
-  } finally {
-    btn.disabled = false;
-  }
-});
 
 /* ---------- track listing ---------- */
 $("#trackBtn").addEventListener("click", async () => {
@@ -643,9 +583,9 @@ $("#trackBtn").addEventListener("click", async () => {
     if (!res.ok || !data.ok) throw new Error("Reference not found — check it and try again.");
     const l = data.listing;
     out.textContent = {
-      awaiting_payment: `⏳ Awaiting payment (KSh ${(l.amount || 0).toLocaleString("en-KE")}). Submit the form again and tap Pay.`,
+      awaiting_payment: "⏳ Awaiting payment — this reference is from before free posting. Submit the form again and it will be saved free.",
       paying: "📱 Payment prompt sent — enter your PIN on your phone.",
-      paid: "✅ Payment received — your listing is being reviewed and goes live shortly.",
+      paid: "✅ Received — your listing is being reviewed and goes live shortly.",
       published: "🟢 Your listing is LIVE on KaziWave!",
       rejected: "❌ This listing was not approved. Contact us on WhatsApp for details."
     }[l.status] || `Status: ${l.status}`;
@@ -804,8 +744,6 @@ KENYA_COUNTIES.forEach((c) => {
   opt.value = c; opt.textContent = c;
   $("#efCounty").appendChild(opt);
 });
-if (PAY_API_BASE) $("#payRow").hidden = false;
-
 renderStatsBar();
 renderAlertBanner();
 saveJSON(STORAGE_KEYS.lastVisit, Date.now());
