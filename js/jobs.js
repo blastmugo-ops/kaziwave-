@@ -170,21 +170,7 @@ const JOBS = [
     featured: false,
     description: "Petanns Kenya (Nairobi training institution) is hiring: Transport Manager, Accounts Clerk, Receptionist, IT Trainer and Cosmetology Trainer.\n\nRequirements vary by role — trainers need relevant professional qualifications and teaching ability; accounts/clerical roles need certification and computer literacy.\n\nSee the full adverts via MyJobMag's Nairobi jobs listing and apply as directed."
   },
-  {
-    id: "kw-051",
-    title: "KDF Mass Recruitment December 2026: GSO Cadets, Specialists, General Duty Recruits & Tradesmen/women",
-    company: "Kenya Defence Forces \u2014 Ministry of Defence",
-    county: "Nationwide",
-    category: "Government",
-    type: "Uniformed service \u2014 permanent terms on successful enlistment",
-    salary: "Per KDF terms of service",
-    posted: "2026-11-12",
-    deadline: "2026-12-28",
-    url: "https://recruit.mod.go.ke",
-    source: "mod.go.ke official advert (12 Nov 2026)",
-    featured: true,
-    description: "The Kenya Defence Forces is recruiting General Service Officer (GSO) Cadets (Regular and Graduate), Specialist Officers, General Duty Recruits and Tradesmen/women in December 2026.\n\nONLINE applications (cadets, specialist officers, tradesmen/women) via recruit.mod.go.ke close 12 December 2026. Help desk: rms-helpdesk@mod.go.ke.\n\nGENERAL DUTY recruits: walk-in recruitment at 432 designated centres in ALL 47 counties from 14\u201328 December 2026 \u2014 check the official advert PDF on mod.go.ke for your sub-county date and venue.\n\nRecruitment is FREE. KDF does not use agents; nobody can secure you a slot for payment. Report anyone demanding money to the nearest police station."
-  },
+
 
   {
     id: "kw-053",
