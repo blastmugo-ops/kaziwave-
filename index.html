@@ -208,8 +208,8 @@
     <p class="muted">Reach thousands of job seekers across all 47 counties.</p>
 
     <div class="employer-form-card">
-      <h2>✍️ Request a listing</h2>
-      <p class="muted">Fill this in and we'll send your listing live — usually within 24 hours.</p>
+      <h2>✍️ Post a listing — FREE</h2>
+      <p class="muted">Posting a job on KaziWave is free. Fill this in and we'll review &amp; publish it — usually within 24 hours.</p>
       <form id="employerForm">
         <input id="efCompany" type="text" placeholder="Company / Organisation name" required />
         <input id="efContact" type="text" placeholder="Contact person" required />
@@ -230,27 +230,23 @@
           </select>
         </div>
         <select id="efPackage" required>
-          <option value="Standard Listing (KSh 1,000)">Standard Listing — KSh 1,000 (30 days)</option>
-          <option value="Featured Listing (KSh 3,500)">⭐ Featured Listing — KSh 3,500 (top of page + WhatsApp)</option>
+          <option value="Standard Listing (free)">Standard Listing — FREE (30 days)</option>
+          <option value="Featured Listing (free)">⭐ Featured Listing — FREE (top of page + WhatsApp)</option>
           <option value="Bulk / Agency (custom)">Bulk / Agency — custom quote</option>
         </select>
         <textarea id="efDetails" rows="4" placeholder="Job title(s), county/counties, key requirements, how candidates should apply…" required></textarea>
         <div class="form-actions">
-          <button type="submit" class="btn primary">✉️ Send request by Email</button>
+          <button type="submit" class="btn primary">🆓 Post listing — it's free</button>
           <button type="button" id="efWhatsapp" class="btn secondary">💬 Send via WhatsApp</button>
-        </div>
-        <div class="pay-row" id="payRow" hidden>
-          <button type="button" id="efPay" class="btn mpesa">📱 Pay with SasaPay</button>
-          <p class="hint" id="payAmountHint">You'll receive a payment prompt on your phone — M-Pesa, Airtel Money, T-Kash or SasaPay wallet.</p>
         </div>
         <p class="pay-status" id="payStatus" hidden></p>
       </form>
-      <p class="hint">Payment is arranged only after we confirm your listing. Job seekers: applying is always free.</p>
+      <p class="hint">Posting is 100% free — submit the form and we review &amp; publish your listing, usually within 24 hours. Job seekers: applying is always free.</p>
     </div>
 
     <div class="employer-form-card">
       <h2>🔎 Track your listing</h2>
-      <p class="muted">Enter your reference (e.g. KW-AB12CD) to check payment and publication status.</p>
+      <p class="muted">Enter your reference (e.g. KW-AB12CD) to check your listing's review and publication status.</p>
       <div class="ef-row">
         <input id="trackRef" type="text" placeholder="KW-AB12CD" />
         <button type="button" id="trackBtn" class="btn secondary">Check status</button>
@@ -261,25 +257,25 @@
     <div class="pricing-grid">
       <div class="price-card">
         <h3>Standard Listing</h3>
-        <p class="price">KSh 1,000</p>
+        <p class="price">FREE</p>
         <ul>
           <li>30 days online</li>
           <li>County + category listing</li>
           <li>Email applications</li>
         </ul>
-        <a class="btn secondary" href="mailto:blastmugo@gmail.com?subject=Standard%20Listing%20Request">Post a job</a>
+        <a class="btn secondary" href="#employerForm">Post a job — free</a>
       </div>
       <div class="price-card featured-price">
         <span class="ribbon">MOST POPULAR</span>
         <h3>⭐ Featured Listing</h3>
-        <p class="price">KSh 3,500</p>
+        <p class="price">FREE</p>
         <ul>
           <li>Everything in Standard</li>
           <li>Top of page + ⭐ badge</li>
           <li>Highlighted in WhatsApp Channel</li>
           <li>Social media shout-out</li>
         </ul>
-        <a class="btn primary" href="mailto:blastmugo@gmail.com?subject=Featured%20Listing%20Request">Get featured</a>
+        <a class="btn primary" href="#employerForm">Get featured — free</a>
       </div>
       <div class="price-card">
         <h3>Bulk / Agency</h3>
