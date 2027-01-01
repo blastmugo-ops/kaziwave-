@@ -102,7 +102,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://kaziwave.blastmugo.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://www.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://kaziwave.blastmugo.workers.dev https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net; base-uri 'self'; form-action 'self'; object-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -114,6 +114,7 @@ function pageShell({ title, description, canonical, prefix, h1, intro, body, ld 
   <link rel="stylesheet" href="${prefix}css/styles.css" />
   <meta name="google-site-verification" content="Z6ZKiK97tPHVA-_iEz5wlJaJYpu-hNOgfo4UPhfdVUk" />
   ${ld ? `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }, null, 2)}\n</script>` : ""}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6354083626599162" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="warning-banner">⚠️ <strong>Never pay to get a job.</strong> Every listing here is free to apply for. Report anything else.</div>
